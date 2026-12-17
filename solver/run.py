@@ -251,6 +251,23 @@ def observe(work, step, action, record, deadline):
     return value
 
 
+def search_card_pair(spec):
+    card = spec.get("idea_card")
+    if not isinstance(card, dict) or "candidate_pair" not in card:
+        return None
+    if not all(isinstance(card.get(k), str) and card[k].strip() for k in ("research_question", "method")):
+        raise ValueError("A configuration card requires research_question and method")
+    if spec.get("search_profile", "direct") != "direct":
+        raise ValueError("A candidate_pair requires the direct search profile")
+    pair = card["candidate_pair"]
+    if not isinstance(pair, dict) or not all(isinstance(pair.get(k), str) and pair[k] in spec["candidates"]
+                                             for k in ("control", "method")):
+        raise ValueError("Card must name two available candidate IDs")
+    if pair["control"] == pair["method"] or spec["max_probes"] < 2:
+        raise ValueError("Card comparison requires two distinct candidates and two probes")
+    return pair
+
+
 def configuration_search(work, spec, chat, record, deadline):
     robust = spec.get("search_profile") == "robust-hypothesis"
     prompt = ('Choose one configuration at a time to optimize the stated metric on new data. '
@@ -269,6 +286,9 @@ def configuration_search(work, spec, chat, record, deadline):
                    'the result. A tie refutes either strict prediction. Prefer changing one setting. '
                    'After a refutation, use the evidence to revise the next hypothesis.')
     public = {key: spec[key] for key in ("instruction", "metric", "direction", "default", "candidates", "max_probes")}
+    pair = search_card_pair(spec)
+    if pair is not None:
+        public["idea_card"] = spec["idea_card"]
     messages = [{"role": "system", "content": prompt}, user_message(public)]
     scores = {}
     stable_winner = None
@@ -283,7 +303,10 @@ def configuration_search(work, spec, chat, record, deadline):
         messages.append(user_message({"available": remaining, "observed": scores, "probes_left": spec["max_probes"] - len(scores)}))
         action = {"action": "probe"}
         try:
-            answer = propose(chat, messages, deadline - 2)
+            if pair is not None and step <= 2:
+                answer = {"candidate": pair["control" if step == 1 else "method"]}
+            else:
+                answer = propose(chat, messages, deadline - 2)
             if answer.get("finish") is True and scores:
                 break
             name = answer.get("candidate")
@@ -337,6 +360,14 @@ def configuration_search(work, spec, chat, record, deadline):
     final = {"action": "finish", "candidate": winner}
     details = dict(selected=winner, config=spec["candidates"][winner],
                    probes=len(scores), development_score=scores[winner])
+    if pair is not None:
+        method_score, control_score = scores[pair["method"]], scores[pair["control"]]
+        gain = (method_score - control_score) * (1 if spec["direction"] == "max" else -1)
+        details.update(idea_card=spec["idea_card"], card_comparison={
+            "status": "measured", "split": "development", "metric": spec["metric"], "direction": spec["direction"],
+            "method_candidate": pair["method"], "control_candidate": pair["control"],
+            "method_score": method_score, "control_score": control_score, "gain": gain,
+            "outcome": "better" if gain > 0 else "worse" if gain < 0 else "tie"})
     if robust:
         details["unfiltered_dev_winner"] = raw_winner
     return len(scores) + 1, final, details
@@ -390,7 +421,21 @@ def research(work, spec, chat, record, deadline):
                 if a.get("action") == "finish" and str(a.get("conclusion", "")).strip():
                     v = a.get("predicted_loss")
                     if type(v) in (int, float) and math.isfinite(v) and v >= 0:
-                        return step, a, dict(selected=name, predicted_loss=v, probes=len(seen))
+                        observations = [t["observation"] for t in record["trials"] if t["observation"]["candidate"] == name]
+                        details = dict(selected=name, predicted_loss=v, probes=len(seen))
+                        if observations:
+                            highest = max(observations, key=lambda o: o["level"])
+                            reference, method = recovery_forecast(spec, observations, highest)
+                            if method == "power_law_two_point":
+                                calibration = {"planner": v, "reference": reference, "planner_weight": 0.5,
+                                               "reference_method": method}
+                                v = (v + reference) / 2
+                                record["forecast_calibration"] = calibration
+                                details.update(predicted_loss=v, forecast_calibration=calibration)
+                                conclusion = (f"Selected {name}. At {highest['level']} training examples its observed "
+                                              f"loss was {highest['loss']:.8g}. The combined target forecast is {v:.8g}.")
+                                a = dict(a, predicted_loss=v, conclusion=conclusion)
+                        return step, a, details
                 if (
                     a.get("action") == "probe"
                     and a.get("level") in spec["cheap_levels"]
@@ -513,6 +558,15 @@ def main():
     except Exception as exc:
         record.update(status="failed", error=type(exc).__name__, elapsed_s=time.monotonic() - start)
         save(work / "solver_record.json", record)
+        if "card_progress" in record:
+            card = spec["idea_card"]
+            from code_research import interrupted_card_result
+            partial = {"status": "interrupted", "error": type(exc).__name__, "idea_card": card,
+                       "trace": "solver_record.json", "model": model,
+                       "card_ablation": interrupted_card_result(spec, record),
+                       "execution": {"elapsed_s": record["elapsed_s"], "probes_observed": len(record["trials"]),
+                                     "budget_s": spec.get("budget_s", 240)}}
+            save(work / "partial_handoff.json", partial)
         raise
 
 

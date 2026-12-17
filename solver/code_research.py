@@ -1,6 +1,8 @@
 """Four model-authored experiments, with either live feedback or a precommitted batch."""
 
 import ast
+import io
+import tokenize
 import json
 import subprocess
 import time
@@ -55,6 +57,36 @@ def use_provided_numpy(source):
     return "".join(lines)
 
 
+def align_control_edit(source, edits):
+    """Align one uniquely identifiable statement without changing any tokens in the anchor."""
+    if not isinstance(source, str) or len(edits) != 1 or not isinstance(edits[0], dict):
+        return edits
+    old, new = edits[0].get("old"), edits[0].get("new")
+    if not isinstance(old, str) or not isinstance(new, str) or not old.strip() or old in source:
+        return edits
+    if len(old.splitlines()) != 1 or len(new.splitlines()) != 1:
+        return edits
+
+    def tokens(statement):
+        return [(t.type, t.string) for t in tokenize.generate_tokens(io.StringIO(statement).readline)
+                if t.type not in (tokenize.ENDMARKER, tokenize.NEWLINE)]
+
+    try:
+        tree = ast.parse(source)
+        target = tokens(old.strip())
+    except (SyntaxError, ValueError, tokenize.TokenError):
+        return edits
+    matches = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Assign, ast.Return)) and node.lineno == node.end_lineno:
+            segment = ast.get_source_segment(source, node)
+            if tokens(segment) == target:
+                matches.append(segment)
+    if len(matches) == 1 and source.count(matches[0]) == 1:
+        return [{"old": matches[0], "new": new.strip()}]
+    return edits
+
+
 def prepare_card_control(proposal, trial, remaining, observation):
     """Reserve the next existing probe for a control specified in the method proposal."""
     if "error" in observation:
@@ -68,6 +100,7 @@ def prepare_card_control(proposal, trial, remaining, observation):
     if (not isinstance(edits, list) or not edits or not isinstance(hypothesis, str)
             or not hypothesis.strip() or expected not in ("better", "worse")):
         return None, "invalid_control_plan"
+    edits = align_control_edit(proposal.get("source"), edits)
     # The runner applies literal edits to this exact parent and validates the resulting program.
     return {"parent": trial, "kind": "ablation", "edits": edits, "expected": expected,
             "hypothesis": hypothesis, "evidence": "Control declared in the parent proposal before scoring."}, None
@@ -92,6 +125,22 @@ def card_ablation_result(spec, development, method, control, reason):
                           "missing_measurement")
         result["reason"] = reason
     return result
+
+
+def interrupted_card_result(spec, record):
+    """Summarize only observations disclosed to this solver before termination."""
+    development = []
+    if "baseline_score" in spec:
+        development.append({"index": 0, "score": spec["baseline_score"]})
+    for trial in record["trials"]:
+        observation = trial["observation"]
+        if "development" in observation:
+            development = observation["development"]
+            break
+        development.append({"index": observation["trial"], **observation})
+    progress = record.get("card_progress", {})
+    return card_ablation_result(spec, development, progress.get("method_trial"),
+                                progress.get("control_trial"), progress.get("reason") or "run_interrupted")
 
 
 def run(work, spec, chat, record, deadline, observe, propose):
@@ -146,6 +195,8 @@ def run(work, spec, chat, record, deadline, observe, propose):
             " Implement the card's method early enough to leave one probe for its specified control. "
             "In the method proposal include paired_control with edits (literal replacements on that method), "
             "hypothesis and expected (better or worse for the control relative to the method). "
+            "Alternatively set paired_control to {existing_trial: N} if that earlier program is the card's "
+            "exact control on this run (0 is the supplied baseline). "
             "The first declaration fixes the comparison. The solver uses the next probe to run that control. "
             "Distinct benchmark winners can be explored within the remaining budget."
         )
@@ -178,7 +229,18 @@ def run(work, spec, chat, record, deadline, observe, propose):
         )
         if pair_enabled and method_trial is None and "paired_control" in action:
             method_trial = i
-            pending_control, pair_reason = prepare_card_control(action, i, spec["max_probes"] - i, observation)
+            plan = action["paired_control"]
+            if isinstance(plan, dict) and "existing_trial" in plan:
+                ref = plan["existing_trial"]
+                if set(plan) == {"existing_trial"} and type(ref) is int and 0 <= ref < i:
+                    control_trial, pair_reason = ref, None
+                else:
+                    pair_reason = "invalid_control_reference"
+            else:
+                pending_control, pair_reason = prepare_card_control(action, i, spec["max_probes"] - i, observation)
+        if ablation:
+            record["card_progress"] = {"method_trial": method_trial, "control_trial": control_trial,
+                                       "reason": pair_reason}
         messages.extend([message(action, "assistant"), message(observation)])
     card_result = None
     if ablation:
