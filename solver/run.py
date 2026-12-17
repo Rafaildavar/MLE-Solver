@@ -7,6 +7,7 @@ import json
 import math
 import os
 from pathlib import Path
+import subprocess
 import sys
 import time
 from urllib.parse import urlsplit
@@ -59,6 +60,9 @@ def propose(chat, messages, deadline):
             )
 
 
+PLANNER_ERRORS = (ValueError, RuntimeError, TimeoutError, subprocess.TimeoutExpired)
+
+
 def tabular(work, spec, chat, record, deadline):
     from tabular import Table
 
@@ -67,7 +71,14 @@ def tabular(work, spec, chat, record, deadline):
     trials = record["trials"]
     seen = set()
     for round_no in range(1, 3):
-        proposal = propose(chat, messages, deadline)
+        incumbent = any("score" in t for t in trials)
+        try:
+            proposal = propose(chat, messages, deadline - 5 if incumbent else deadline)
+        except PLANNER_ERRORS as exc:
+            if not incumbent:
+                raise
+            record["recovery"] = {"strategy": "best_validated_recipe", "cause": type(exc).__name__}
+            break
         if proposal.get("finish") is True and any("score" in t for t in trials):
             break
         candidates = proposal.get("candidates", [])
@@ -123,9 +134,29 @@ def research(work, spec, chat, record, deadline):
     public = {k: spec[k] for k in ("candidates", "cheap_levels", "target_level", "loss", "max_probes")}
     messages = [{"role": "system", "content": RESEARCH_PROMPT}, user_message(public)]
     seen = set()
+
+    def finish_from_observations(cause):
+        observations = [t["observation"] for t in record["trials"]]
+        level = max(obs["level"] for obs in observations)
+        best = min((obs for obs in observations if obs["level"] == level), key=lambda obs: obs["loss"])
+        record["recovery"] = {"strategy": "lowest_loss_at_highest_observed_level", "cause": cause}
+        answer = {"action": "finish", "candidate": best["candidate"], "predicted_loss": best["loss"],
+                  "conclusion": f"At observed level {level}, this candidate had the lowest loss. Forecast carries its measured loss forward."}
+        return len(seen) + 1, answer, dict(selected=best["candidate"], predicted_loss=best["loss"], probes=len(seen))
+
     for step in range(1, spec["max_probes"] + 2):
+        remaining = spec["max_probes"] - len(seen)
+        allowed = [[name, level] for name in spec["candidates"] for level in spec["cheap_levels"]
+                   if remaining and (name, level) not in seen]
+        messages.append(user_message({"remaining_probes": remaining, "allowed_probes": allowed,
+                                      "allowed_actions": ["probe", "finish"] if allowed else ["finish"]}))
         for retry in range(2):
-            a = propose(chat, messages, deadline)
+            try:
+                a = propose(chat, messages, deadline - 2 if seen else deadline)
+            except PLANNER_ERRORS as exc:
+                if not seen:
+                    raise
+                return finish_from_observations(type(exc).__name__)
             name = a.get("candidate")
             if name in spec["candidates"]:
                 if a.get("action") == "finish" and str(a.get("conclusion", "")).strip():
@@ -146,6 +177,8 @@ def research(work, spec, chat, record, deadline):
                 )
             )
         else:
+            if seen:
+                return finish_from_observations("invalid_research_action")
             raise ValueError("No valid research action")
         seen.add((name, a["level"]))
         save(work / f"action-{step}.json", a)
@@ -230,6 +263,8 @@ def main():
             raise TimeoutError("Solver budget exhausted")
         record["elapsed_s"] = time.monotonic() - start
         record["status"] = "ok"
+        if "recovery" in record:
+            details["recovery"] = record["recovery"]
         save(work / "solver_record.json", record)
         save(
             work / "handoff.json",
