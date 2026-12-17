@@ -198,6 +198,59 @@ def curve_forecast(spec, observations, best):
     return max(0.0, latest - (earlier - latest) * ratio), "inverse_sqrt_two_point"
 
 
+def observe(work, step, action, record, deadline):
+    save(work / f"action-{step}.json", action)
+    path = work / f"observation-{step}.json"
+    while not path.exists():
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Timed out waiting for observation")
+        time.sleep(0.025)
+    value = json.loads(path.read_text())
+    record["trials"].append({"action": action, "observation": value})
+    save(work / "solver_record.json", record)
+    return value
+
+
+def configuration_search(work, spec, chat, record, deadline):
+    prompt = ('Choose one configuration at a time to optimize the stated metric on new data. '
+              'Return {"candidate":"ID"} from the available list, or {"finish":true} after a probe. '
+              'The runner returns dev scores and submits the best measured configuration.')
+    public = {key: spec[key] for key in ("instruction", "metric", "direction", "default", "candidates", "max_probes")}
+    messages = [{"role": "system", "content": prompt}, user_message(public)]
+    scores = {}
+    for step in range(1, spec["max_probes"] + 1):
+        remaining = [name for name in spec["candidates"] if name not in scores]
+        if not remaining:
+            break
+        messages.append(user_message({"available": remaining, "observed": scores, "probes_left": spec["max_probes"] - len(scores)}))
+        try:
+            answer = propose(chat, messages, deadline - 2)
+            if answer.get("finish") is True and scores:
+                break
+            name = answer.get("candidate")
+            if not isinstance(name, str) or name not in remaining:
+                raise ValueError("Invalid search proposal")
+        except PLANNER_ERRORS as exc:
+            record["recovery"] = {"strategy": "best_observed" if scores else "probe_default",
+                                  "cause": type(exc).__name__}
+            if scores:
+                break
+            name = spec["default"]
+        action = {"action": "probe", "candidate": name}
+        observation = observe(work, step, action, record, deadline)
+        if observation.get("candidate") != name or not math.isfinite(observation["value"]):
+            raise ValueError("Invalid search observation")
+        scores[name] = observation["value"]
+        messages.append({"role": "assistant", "content": json.dumps({"candidate": name})})
+        if "recovery" in record:
+            break
+    choose = max if spec["direction"] == "max" else min
+    winner = choose(scores, key=scores.get)
+    final = {"action": "finish", "candidate": winner}
+    return len(scores) + 1, final, dict(selected=winner, config=spec["candidates"][winner],
+                                        probes=len(scores), development_score=scores[winner])
+
+
 def research(work, spec, chat, record, deadline):
     public = {k: spec[k] for k in ("candidates", "cheap_levels", "target_level", "loss", "max_probes")}
     if "level_unit" in spec:
@@ -253,15 +306,7 @@ def research(work, spec, chat, record, deadline):
                 return finish_from_observations("invalid_research_action")
             raise ValueError("No valid research action")
         seen.add((name, a["level"]))
-        save(work / f"action-{step}.json", a)
-        observation = work / f"observation-{step}.json"
-        while not observation.exists():
-            if time.monotonic() >= deadline:
-                raise TimeoutError("Timed out waiting for observation")
-            time.sleep(0.025)
-        value = json.loads(observation.read_text())
-        record["trials"].append({"action": a, "observation": value})
-        save(work / "solver_record.json", record)
+        value = observe(work, step, a, record, deadline)
         feedback = dict(value)
         forecast, method = curve_forecast(spec, [t["observation"] for t in record["trials"]], value)
         if method != "last_observation":
@@ -334,7 +379,9 @@ def main():
         "trials": [],
     }
     try:
-        if spec["kind"] == "research":
+        if spec["kind"] == "search":
+            step, answer, details = configuration_search(work, spec, chat, record, deadline)
+        elif spec["kind"] == "research":
             step, answer, details = research(work, spec, chat, record, deadline)
         elif spec["kind"] == "tabular":
             step, answer, details = tabular(work, spec, chat, record, deadline)
