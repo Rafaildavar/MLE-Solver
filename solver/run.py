@@ -272,6 +272,7 @@ def configuration_search(work, spec, chat, record, deadline):
     messages = [{"role": "system", "content": prompt}, user_message(public)]
     scores = {}
     stable_winner = None
+    duplicate_retried = False
     choose = max if spec["direction"] == "max" else min
     for step in range(1, spec["max_probes"] + 1):
         remaining = [name for name in spec["candidates"] if name not in scores]
@@ -286,6 +287,16 @@ def configuration_search(work, spec, chat, record, deadline):
             if answer.get("finish") is True and scores:
                 break
             name = answer.get("candidate")
+            if isinstance(name, str) and name in scores and not duplicate_retried and time.monotonic() < deadline - 3:
+                duplicate_retried = True
+                record["repeated_proposal"] = {"candidate": name, "step": step}
+                messages.extend([{"role": "assistant", "content": json.dumps(answer)},
+                                 user_message({"error": "Candidate already measured. Choose an available ID or finish.",
+                                               "available": remaining})])
+                answer = propose(chat, messages, deadline - 2)
+                if answer.get("finish") is True:
+                    break
+                name = answer.get("candidate")
             if not isinstance(name, str) or name not in remaining:
                 raise ValueError("Invalid search proposal")
             if hypothesis and scores:
@@ -331,6 +342,18 @@ def configuration_search(work, spec, chat, record, deadline):
     return len(scores) + 1, final, details
 
 
+def recovery_forecast(spec, observations, best):
+    forecast, method = curve_forecast(spec, observations, best)
+    if method != "inverse_sqrt_two_point":
+        return forecast, method
+    high, latest = best["level"], best["loss"]
+    prior = max((o for o in observations if o["candidate"] == best["candidate"] and o["level"] < high),
+                key=lambda o: o["level"])
+    ratio = high / prior["level"]
+    horizon = min(spec["target_level"] / high, ratio)
+    return latest * (latest / prior["loss"]) ** (math.log(horizon) / math.log(ratio)), "power_law_two_point"
+
+
 def research(work, spec, chat, record, deadline):
     public = {k: spec[k] for k in ("candidates", "cheap_levels", "target_level", "loss", "max_probes")}
     if "level_unit" in spec:
@@ -342,7 +365,7 @@ def research(work, spec, chat, record, deadline):
         observations = [t["observation"] for t in record["trials"]]
         level = max(obs["level"] for obs in observations)
         best = min((obs for obs in observations if obs["level"] == level), key=lambda obs: obs["loss"])
-        forecast, method = curve_forecast(spec, observations, best)
+        forecast, method = recovery_forecast(spec, observations, best)
         record["recovery"] = {"strategy": "lowest_loss_at_highest_observed_level", "cause": cause,
                               "forecast_method": method}
         answer = {"action": "finish", "candidate": best["candidate"], "predicted_loss": forecast,
