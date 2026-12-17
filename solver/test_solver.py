@@ -4,16 +4,32 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 import pandas as pd
 
 from provider import Chat
-from run import research, tabular
+from run import refit_validated, research, tabular
 from tabular import Table
 
 
 class SolverTests(unittest.TestCase):
+    def test_refit_tries_validated_fallbacks_in_development_order(self):
+        table = Mock(binary=False)
+        table.submit.side_effect = [ValueError("refit capacity"), TypeError("refit failure"), None]
+        first = {"family": "polynomial"}
+        second = {"family": "trees"}
+        last = {"family": "linear"}
+        trials = [{"recipe": last, "score": 3.0}, {"recipe": first, "score": 1.0},
+                  {"recipe": second, "score": 2.0}]
+        record = {"ensemble_selection": {}}
+        actual = refit_validated(table, first, 1.0, trials, record, time.monotonic() + 10)
+        self.assertEqual(actual, (last, 3.0))
+        self.assertEqual(table.submit.call_args_list, [call(first), call(second), call(last)])
+        self.assertEqual(record["recovery"]["strategy"], "next_validated_recipe_after_refit")
+        self.assertEqual([entry["recipe"] for entry in record["ensemble_selection"]["refit_failures"]],
+                         [first, second])
+
     def test_https_retries_once_within_budget_and_keeps_reasoning_out_of_trace(self):
         from io import BytesIO
         from urllib.error import HTTPError

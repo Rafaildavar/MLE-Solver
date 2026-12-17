@@ -110,7 +110,7 @@ def tabular(work, spec, chat, record, deadline):
     table = Table(work, spec)
     messages = [{"role": "system", "content": TABLE_PROMPT}, user_message(table.profile())]
     trials = record["trials"]
-    seen = set()
+    seen = {}
     predictions = {}
     leader = None
 
@@ -118,10 +118,11 @@ def tabular(work, spec, chat, record, deadline):
         trial = {"id": len(trials) + 1, "round": round_no, "recipe": raw}
         try:
             recipe = table.validate_candidate(raw)
-            key = json.dumps(recipe, sort_keys=True)
+            key = table.recipe_key(recipe)
             if key in seen:
+                trial["duplicate_of"] = seen[key]
                 raise ValueError("Recipe already evaluated")
-            seen.add(key)
+            seen[key] = trial["id"]
             started = time.monotonic()
             if started >= deadline:
                 raise TimeoutError("Solver budget exhausted")
@@ -180,6 +181,27 @@ def tabular(work, spec, chat, record, deadline):
         if "score" not in fallback:
             raise ValueError(f"Local fallback failed validation: {fallback['error']}")
         valid = [fallback]
+    if "recovery" not in record:
+        local = []
+        if not any(t["recipe"]["family"] == "linear" and
+                   t["recipe"].get("strength", 1) == 1 and "top_k" not in t["recipe"] for t in valid):
+            local.append(("linear_reference", {"family": "linear"}))
+        if (not table.binary and not table.cat and len(table.cols) <= 12
+                and math.comb(len(table.cols) + 4, 4) * (len(table.fit) + len(table.dev)) <= 5_000_000):
+            local.append(("smooth_interactions", {"family": "polynomial", "degree": 4}))
+        local.extend(("refit_capacity", recipe) for recipe in table.refit_alternatives(valid))
+        for source, candidate in local:
+            candidate_key = table.recipe_key(candidate)
+            if candidate_key in seen:
+                continue
+            required_s = 2 * max(t["fit_s"] for t in valid) + 3
+            if deadline - time.monotonic() <= required_s:
+                record.setdefault("skipped_local", []).append({"recipe": candidate, "reason": "refit_budget"})
+                continue
+            trial = evaluate(candidate, round_no + 1)
+            trial["source"] = source
+            if "score" in trial:
+                valid.append(trial)
     recipe, score, audit = table.select_submission(valid, predictions, deadline - time.monotonic())
     record["ensemble_selection"] = audit
     recipe, score = refit_validated(table, recipe, score, valid, record, deadline)

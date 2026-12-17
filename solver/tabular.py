@@ -62,9 +62,14 @@ class Table:
     def validate(self, recipe):
         if isinstance(recipe, dict) and recipe.get("family") == "blend":
             members = recipe.get("members")
-            if set(recipe) != {"family", "members"} or not isinstance(members, list) or len(members) != 2:
+            if set(recipe) - {"family", "members", "weight"} or not isinstance(members, list) or len(members) != 2:
                 raise ValueError("A blend requires exactly two base recipes")
-            return {"family": "blend", "members": [self.validate_candidate(member) for member in members]}
+            parsed = {"family": "blend", "members": [self.validate_candidate(member) for member in members]}
+            if "weight" in recipe:
+                if recipe["weight"] not in (0.5, 0.75):
+                    raise ValueError("Invalid blend weight")
+                parsed["weight"] = recipe["weight"]
+            return parsed
         return self.validate_candidate(recipe)
 
     def validate_candidate(self, recipe):
@@ -104,6 +109,17 @@ class Table:
                 raise ValueError("strength must be between 0.001 and 1000 for a linear head")
             cleaned["strength"] = float(v)
         return cleaned
+
+    @staticmethod
+    def recipe_key(recipe):
+        effective = dict(recipe)
+        defaults = {"strength": 1.0, "degree": 2, "depth": 4}
+        for key, default in defaults.items():
+            if key == "depth" and recipe["family"] != "boosting":
+                continue
+            if effective.get(key) == default:
+                del effective[key]
+        return tuple(sorted(effective.items()))
 
     def pipeline(self, recipe, train):
         family = recipe["family"]
@@ -166,10 +182,28 @@ class Table:
             )
         return make_pipeline(*steps, model)
 
+    def refit_alternatives(self, trials):
+        polynomials = [t["recipe"] for t in trials if t["recipe"]["family"] == "polynomial"]
+        if not polynomials:
+            return
+        train = pd.concat([self.fit[self.cat], self.dev[self.cat]])
+        for recipe in polynomials:
+            original = recipe.get("degree", 2)
+            for degree in range(original, 1, -1):
+                candidate = dict(recipe, degree=degree)
+                try:
+                    self.pipeline(candidate, train)
+                except ValueError:
+                    continue
+                if degree < original:
+                    yield candidate
+                break
+
     def predict(self, recipe, train, x):
         if recipe["family"] == "blend":
             first, second = recipe["members"]
-            return (self.predict(first, train, x) + self.predict(second, train, x)) * 0.5
+            weight = recipe.get("weight", 0.5)
+            return self.predict(first, train, x) * weight + self.predict(second, train, x) * (1 - weight)
         model = self.pipeline(recipe, train).fit(train[self.cols], train[self.target])
         pred = model.predict_proba(x)[:, 1] if self.binary else model.predict(x)
         if not np.isfinite(pred).all():
@@ -202,22 +236,25 @@ class Table:
                 continue
             # Full refits include dev and need headroom before the caller's deadline.
             estimate = 2 * (best["fit_s"] + other["fit_s"]) + 2
-            check = {"partner_id": other["id"], "estimated_refit_s": estimate}
-            audit["comparisons"].append(check)
-            if estimate >= remaining_s:
-                check["decision"] = "refit_budget"
-                continue
-            blend = (base + predictions[other["id"]]) * 0.5
-            candidate = self.score(y, blend)
-            gains = [direction * (self.score(y[h], blend[h]) - reference)
-                     for h, reference in zip(halves, references)]
-            check.update(dev_score=candidate, half_gains=gains)
-            eligible = min(gains) > 1e-12 and direction * (candidate - best["score"]) > 1e-12
-            check["decision"] = "eligible" if eligible else "insufficient_gain"
-            if eligible and direction * (candidate - score) > 1e-12:
-                selected = {"family": "blend", "members": [best["recipe"], other["recipe"]]}
-                score = candidate
-                audit["partner_id"] = other["id"]
+            for weight in (0.5, 0.75):
+                check = {"weight": weight, "partner_id": other["id"], "estimated_refit_s": estimate}
+                audit["comparisons"].append(check)
+                if estimate >= remaining_s:
+                    check["decision"] = "refit_budget"
+                    continue
+                blend = weight * base + (1 - weight) * predictions[other["id"]]
+                candidate = self.score(y, blend)
+                gains = [direction * (self.score(y[h], blend[h]) - reference)
+                         for h, reference in zip(halves, references)]
+                check.update(dev_score=candidate, half_gains=gains)
+                eligible = min(gains) > 1e-12 and direction * (candidate - best["score"]) > 1e-12
+                check["decision"] = "eligible" if eligible else "insufficient_gain"
+                if eligible and direction * (candidate - score) > 1e-12:
+                    selected = {"family": "blend", "members": [best["recipe"], other["recipe"]]}
+                    if weight != 0.5:
+                        selected["weight"] = weight
+                    score = candidate
+                    audit["partner_id"] = other["id"]
         return selected, score, audit
 
     def submit(self, recipe):

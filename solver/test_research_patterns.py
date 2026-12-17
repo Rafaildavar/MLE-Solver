@@ -8,6 +8,37 @@ from tabular import Table
 
 
 class ResearchPatternTests(unittest.TestCase):
+    def test_duplicates_match_only_effective_defaults(self):
+        key = Table.recipe_key
+        for family, options in (("linear", {"strength": 1.0}), ("polynomial", {"degree": 2, "strength": 1}),
+                                ("boosting", {"depth": 4})):
+            self.assertEqual(key({"family": family}), key({"family": family, **options}))
+        self.assertNotEqual(key({"family": "trees"}), key({"family": "trees", "depth": 4}))
+        self.assertNotEqual(key({"family": "linear"}), key({"family": "linear", "strength": .5}))
+
+    def test_refit_capacity_counts_categories_seen_only_on_dev(self):
+        table = Table.__new__(Table)
+        table.cat, table.numeric, table.binary, table.seed = ["group"], ["x"], False, 7
+        table.fit = pd.DataFrame({"group": ["g0"] * 40})
+        table.dev = pd.DataFrame({"group": [f"g{i}" for i in range(24)]})
+        recipe = {"family": "polynomial", "degree": 4, "strength": .5}
+        trials = [{"recipe": recipe}, {"recipe": dict(recipe, top_k=2)}]
+        self.assertEqual(list(table.refit_alternatives(trials)), [dict(recipe, degree=3)])
+
+    def test_quarter_blend_roundtrips_with_its_weight(self):
+        table = Table.__new__(Table)
+        table.binary, table.target, table.seed, table.cols = False, "y", 7, ["x"]
+        table.dev = pd.DataFrame({"y": np.zeros(16)})
+        members = [{"family": "linear"}, {"family": "trees"}]
+        trials = [{"id": i, "recipe": recipe, "score": score, "fit_s": 1}
+                  for i, recipe, score in zip((1, 2), members, (1, 3))]
+        preds = {1: np.ones(16), 2: np.full(16, -3.)}
+        selected, score, _ = table.select_submission(trials, preds, 60)
+        self.assertEqual(score, 0)
+        self.assertEqual(table.validate(selected), {"family": "blend", "members": members, "weight": .75})
+        with self.assertRaises(ValueError):
+            table.validate(dict(selected, weight=.9))
+
     def test_refinement_only_attributes_one_effective_change(self):
         parent = {"id": 1, "recipe": {"family": "rbf"}, "score": 3.0}
         trial = {"recipe": {"family": "rbf", "strength": 0.5}, "score": 2.0}
