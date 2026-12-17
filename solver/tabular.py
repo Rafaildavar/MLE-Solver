@@ -16,6 +16,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.kernel_approximation import Nystroem
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import roc_auc_score, mean_squared_error
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, StandardScaler
 from functools import partial
@@ -59,6 +60,14 @@ class Table:
         }
 
     def validate(self, recipe):
+        if isinstance(recipe, dict) and recipe.get("family") == "blend":
+            members = recipe.get("members")
+            if set(recipe) != {"family", "members"} or not isinstance(members, list) or len(members) != 2:
+                raise ValueError("A blend requires exactly two base recipes")
+            return {"family": "blend", "members": [self.validate_candidate(member) for member in members]}
+        return self.validate_candidate(recipe)
+
+    def validate_candidate(self, recipe):
         if not isinstance(recipe, dict) or set(recipe) - {
             "family",
             "degree",
@@ -158,19 +167,55 @@ class Table:
         return make_pipeline(*steps, model)
 
     def predict(self, recipe, train, x):
+        if recipe["family"] == "blend":
+            first, second = recipe["members"]
+            return (self.predict(first, train, x) + self.predict(second, train, x)) * 0.5
         model = self.pipeline(recipe, train).fit(train[self.cols], train[self.target])
         pred = model.predict_proba(x)[:, 1] if self.binary else model.predict(x)
         if not np.isfinite(pred).all():
             raise ValueError("Non-finite predictions")
         return pred
 
+    def score(self, y, pred):
+        return float(roc_auc_score(y, pred) if self.binary else mean_squared_error(y, pred) ** 0.5)
+
     def evaluate(self, recipe):
-        pred = self.predict(recipe, self.fit, self.dev[self.cols])
-        return float(
-            roc_auc_score(self.dev[self.target], pred)
-            if self.binary
-            else mean_squared_error(self.dev[self.target], pred) ** 0.5
-        )
+        return self.score(self.dev[self.target], self.predict(recipe, self.fit, self.dev[self.cols]))
+
+    def select_submission(self, trials, predictions, remaining_s):
+        best = (max if self.binary else min)(trials, key=lambda trial: trial["score"])
+        base = predictions[best["id"]]
+        y = self.dev[self.target].to_numpy()
+        audit = {"single_id": best["id"], "single_score": best["score"], "comparisons": []}
+        selected, score = best["recipe"], best["score"]
+        if len(trials) < 2 or len(y) < 8 or (self.binary and min(np.unique(y, return_counts=True)[1]) < 4):
+            return selected, score, audit
+        halves = train_test_split(np.arange(len(y)), test_size=0.5, random_state=self.seed,
+                                  stratify=y if self.binary else None)
+        references = [self.score(y[h], base[h]) for h in halves]
+        direction = 1 if self.binary else -1
+        for other in trials:
+            if other is best:
+                continue
+            # Full refits include dev and need headroom before the caller's deadline.
+            estimate = 2 * (best["fit_s"] + other["fit_s"]) + 2
+            check = {"partner_id": other["id"], "estimated_refit_s": estimate}
+            audit["comparisons"].append(check)
+            if estimate >= remaining_s:
+                check["decision"] = "refit_budget"
+                continue
+            blend = (base + predictions[other["id"]]) * 0.5
+            candidate = self.score(y, blend)
+            gains = [direction * (self.score(y[h], blend[h]) - reference)
+                     for h, reference in zip(halves, references)]
+            check.update(dev_score=candidate, half_gains=gains)
+            eligible = min(gains) > 1e-12 and direction * (candidate - best["score"]) > 1e-12
+            check["decision"] = "eligible" if eligible else "insufficient_gain"
+            if eligible and direction * (candidate - score) > 1e-12:
+                selected = {"family": "blend", "members": [best["recipe"], other["recipe"]]}
+                score = candidate
+                audit["partner_id"] = other["id"]
+        return selected, score, audit
 
     def submit(self, recipe):
         pred = self.predict(recipe, pd.concat([self.fit, self.dev]), self.test)

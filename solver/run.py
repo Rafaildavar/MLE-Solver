@@ -63,6 +63,22 @@ def propose(chat, messages, deadline):
 PLANNER_ERRORS = (ValueError, RuntimeError, TimeoutError, subprocess.TimeoutExpired)
 
 
+def refinement_evidence(parent, trial, binary):
+    """Attribute a dev difference only when one effective setting changed within a family."""
+    before, after = parent["recipe"], trial["recipe"]
+    if before["family"] != after["family"]:
+        return None
+    defaults = {"strength": 1.0, "degree": 2, "depth": 4 if before["family"] == "boosting" else None}
+    changed = [k for k in before.keys() | after.keys()
+               if before.get(k, defaults.get(k)) != after.get(k, defaults.get(k))]
+    if len(changed) != 1:
+        return None
+    k = changed[0]
+    return {"parent_id": parent["id"], "parameter": k,
+            "before": before.get(k, defaults.get(k)), "after": after.get(k, defaults.get(k)),
+            "dev_gain": (trial["score"] - parent["score"]) * (1 if binary else -1)}
+
+
 def tabular(work, spec, chat, record, deadline):
     from tabular import Table
 
@@ -70,6 +86,8 @@ def tabular(work, spec, chat, record, deadline):
     messages = [{"role": "system", "content": TABLE_PROMPT}, user_message(table.profile())]
     trials = record["trials"]
     seen = set()
+    predictions = {}
+    leader = None
     for round_no in range(1, 3):
         incumbent = any("score" in t for t in trials)
         try:
@@ -87,42 +105,64 @@ def tabular(work, spec, chat, record, deadline):
             results.append({"error": "Expected a non-empty candidates array"})
         else:
             for raw in candidates[:3]:
-                trial = {"round": round_no, "recipe": raw}
+                trial = {"id": len(trials) + 1, "round": round_no, "recipe": raw}
                 try:
-                    recipe = table.validate(raw)
+                    recipe = table.validate_candidate(raw)
                     key = json.dumps(recipe, sort_keys=True)
                     if key in seen:
                         raise ValueError("Recipe already evaluated")
                     seen.add(key)
                     if time.monotonic() >= deadline:
                         raise TimeoutError("Solver budget exhausted")
-                    trial.update(recipe=recipe, score=table.evaluate(recipe))
+                    started = time.monotonic()
+                    pred = table.predict(recipe, table.fit, table.dev[table.cols])
+                    trial.update(recipe=recipe, score=table.score(table.dev[table.target], pred),
+                                 fit_s=time.monotonic() - started)
+                    predictions[trial["id"]] = pred
+                    if leader is not None:
+                        evidence = refinement_evidence(leader, trial, table.binary)
+                        if evidence:
+                            trial["comparison"] = evidence
                 except (ValueError, TypeError) as exc:
                     trial["error"] = str(exc)[:220]
                 trials.append(trial)
                 results.append(trial)
         save(work / "solver_record.json", record)
+        valid = [t for t in trials if "score" in t]
+        feedback = {"development": results}
+        if valid:
+            leader = (max if table.binary else min)(valid, key=lambda t: t["score"])
+            feedback.update(incumbent={"id": leader["id"], "recipe": leader["recipe"], "score": leader["score"]},
+                            next_experiment="Propose a variant changing one setting of the incumbent. "
+                            "Use other slots for different families or improvements. Avoid earlier rejected recipes.")
         messages.extend(
             [
                 {"role": "assistant", "content": json.dumps(proposal)},
-                user_message({"development": results}),
+                user_message(feedback),
             ]
         )
     valid = [t for t in trials if "score" in t]
     if not valid:
         raise ValueError("No proposed recipe produced a valid development score")
-    best = (max if table.binary else min)(valid, key=lambda t: t["score"])
-    table.submit(best["recipe"])
-    recipe = best["recipe"]
+    recipe, score, audit = table.select_submission(valid, predictions, deadline - time.monotonic())
+    record["ensemble_selection"] = audit
+    try:
+        table.submit(recipe)
+    except (ValueError, TypeError) as exc:
+        if recipe["family"] != "blend":
+            raise
+        recipe, score = recipe["members"][0], audit["single_score"]
+        audit["refit_fallback"] = type(exc).__name__
+        table.submit(recipe)
     save(work / "recipe.json", recipe)
     submission_hash = hashlib.sha256((work / "submission.csv").read_bytes()).hexdigest()
-    answer = {"action": "finish", "selected": recipe, "development_score": best["score"]}
+    answer = {"action": "finish", "selected": recipe, "development_score": score}
     return (
         1,
         answer,
         dict(
             selected=recipe,
-            development_score=best["score"],
+            development_score=score,
             submission="submission.csv",
             submission_sha256=submission_hash,
             recipe="recipe.json",
@@ -130,8 +170,27 @@ def tabular(work, spec, chat, record, deadline):
     )
 
 
+def curve_forecast(spec, observations, best):
+    """Conservative two-point extrapolation for sample-count learning curves."""
+    high, latest = best["level"], best["loss"]
+    prior = [o for o in observations if o["candidate"] == best["candidate"] and o["level"] < high]
+    target = spec["target_level"]
+    if spec.get("level_unit") != "training_examples" or not prior or target <= high:
+        return latest, "last_observation"
+    prev = max(prior, key=lambda o: o["level"])
+    low, earlier = prev["level"], prev["loss"]
+    if low <= 0 or earlier <= latest or latest <= 0:
+        return latest, "last_observation"
+    # L(n) = a + b/sqrt(n); extrapolate at most one observed log interval.
+    horizon = min(target, high * (high / low))
+    ratio = (1 / math.sqrt(high) - 1 / math.sqrt(horizon)) / (1 / math.sqrt(low) - 1 / math.sqrt(high))
+    return max(0.0, latest - (earlier - latest) * ratio), "inverse_sqrt_two_point"
+
+
 def research(work, spec, chat, record, deadline):
     public = {k: spec[k] for k in ("candidates", "cheap_levels", "target_level", "loss", "max_probes")}
+    if "level_unit" in spec:
+        public["level_unit"] = spec["level_unit"]
     messages = [{"role": "system", "content": RESEARCH_PROMPT}, user_message(public)]
     seen = set()
 
@@ -139,10 +198,12 @@ def research(work, spec, chat, record, deadline):
         observations = [t["observation"] for t in record["trials"]]
         level = max(obs["level"] for obs in observations)
         best = min((obs for obs in observations if obs["level"] == level), key=lambda obs: obs["loss"])
-        record["recovery"] = {"strategy": "lowest_loss_at_highest_observed_level", "cause": cause}
-        answer = {"action": "finish", "candidate": best["candidate"], "predicted_loss": best["loss"],
-                  "conclusion": f"At observed level {level}, this candidate had the lowest loss. Forecast carries its measured loss forward."}
-        return len(seen) + 1, answer, dict(selected=best["candidate"], predicted_loss=best["loss"], probes=len(seen))
+        forecast, method = curve_forecast(spec, observations, best)
+        record["recovery"] = {"strategy": "lowest_loss_at_highest_observed_level", "cause": cause,
+                              "forecast_method": method}
+        answer = {"action": "finish", "candidate": best["candidate"], "predicted_loss": forecast,
+                  "conclusion": f"Lowest observed loss at level {level}; forecast method: {method}."}
+        return len(seen) + 1, answer, dict(selected=best["candidate"], predicted_loss=forecast, probes=len(seen))
 
     for step in range(1, spec["max_probes"] + 2):
         remaining = spec["max_probes"] - len(seen)
@@ -190,7 +251,11 @@ def research(work, spec, chat, record, deadline):
         value = json.loads(observation.read_text())
         record["trials"].append({"action": a, "observation": value})
         save(work / "solver_record.json", record)
-        messages.extend([{"role": "assistant", "content": json.dumps(a)}, user_message(value)])
+        feedback = dict(value)
+        forecast, method = curve_forecast(spec, [t["observation"] for t in record["trials"]], value)
+        if method != "last_observation":
+            feedback.update(reference_target_loss=forecast, reference_method=method)
+        messages.extend([{"role": "assistant", "content": json.dumps(a)}, user_message(feedback)])
     raise ValueError("No final research decision")
 
 
