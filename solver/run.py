@@ -501,6 +501,9 @@ def main():
         record["status"] = "ok"
         if "recovery" in record:
             details["recovery"] = record["recovery"]
+        if "idea_card" in details:
+            details["execution"] = {"budget_s": spec.get("budget_s", 240), "elapsed_s": record["elapsed_s"],
+                                    "probes_used": len(record["trials"])}
         save(work / "solver_record.json", record)
         save(
             work / "handoff.json",

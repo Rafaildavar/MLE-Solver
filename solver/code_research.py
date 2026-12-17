@@ -55,6 +55,45 @@ def use_provided_numpy(source):
     return "".join(lines)
 
 
+def prepare_card_control(proposal, trial, remaining, observation):
+    """Reserve the next existing probe for a control specified in the method proposal."""
+    if "error" in observation:
+        return None, "method_failed"
+    if not remaining:
+        return None, "probe_budget_exhausted"
+    plan = proposal["paired_control"]
+    if not isinstance(plan, dict):
+        return None, "invalid_control_plan"
+    edits, hypothesis, expected = (plan.get(k) for k in ("edits", "hypothesis", "expected"))
+    if (not isinstance(edits, list) or not edits or not isinstance(hypothesis, str)
+            or not hypothesis.strip() or expected not in ("better", "worse")):
+        return None, "invalid_control_plan"
+    # The runner applies literal edits to this exact parent and validates the resulting program.
+    return {"parent": trial, "kind": "ablation", "edits": edits, "expected": expected,
+            "hypothesis": hypothesis, "evidence": "Control declared in the parent proposal before scoring."}, None
+
+
+def card_ablation_result(spec, development, method, control, reason):
+    result = {"status": "unmeasured", "split": "development", "metric": spec["metric"],
+              "direction": spec["direction"], "method_trial": method, "control_trial": control}
+    rows = {r["index"]: r for r in development}
+    for role, index in (("method", method), ("control", control)):
+        row = rows.get(index, {})
+        if "score" in row:
+            result[f"{role}_score"] = row["score"]
+        elif "error" in row:
+            result[f"{role}_error"] = row["error"]
+    if "method_score" in result and "control_score" in result:
+        gain = (result["method_score"] - result["control_score"]) * (1 if spec["direction"] == "max" else -1)
+        result.update(status="measured", gain=gain, outcome="better" if gain > 0 else "worse" if gain < 0 else "tie")
+    else:
+        if reason is None:
+            reason = next((f"{role}_failed" for role in ("method", "control") if f"{role}_error" in result),
+                          "missing_measurement")
+        result["reason"] = reason
+    return result
+
+
 def run(work, spec, chat, record, deadline, observe, propose):
     instructions = (
         "You are the research engineer. Write executable algorithms for the task using solve(train, query). "
@@ -92,6 +131,26 @@ def run(work, spec, chat, record, deadline, observe, propose):
             "and keep the mechanism fixed where possible. In this profile repair takes priority "
             "over the default ablation request. Consider variable grid sizes and empty object sets."
         )
+    card = spec.get("idea_card")
+    if card is not None:
+        if not isinstance(card, dict) or not all(isinstance(card.get(k), str) and card[k].strip()
+                                                 for k in ("research_question", "method")):
+            raise ValueError("idea_card requires a research_question and method")
+        instructions += " Implement the one selected idea_card within its stated question, method and experiment plan."
+    ablation = card is not None and "ablation" in card
+    pair_enabled = ablation and profile in (None, "adaptive")
+    if ablation and (not isinstance(card["ablation"], str) or not card["ablation"].strip()):
+        raise ValueError("idea_card.ablation must describe the requested control")
+    if pair_enabled:
+        instructions += (
+            " Implement the card's method early enough to leave one probe for its specified control. "
+            "In the method proposal include paired_control with edits (literal replacements on that method), "
+            "hypothesis and expected (better or worse for the control relative to the method). "
+            "The first declaration fixes the comparison. The solver uses the next probe to run that control. "
+            "Distinct benchmark winners can be explored within the remaining budget."
+        )
+    method_trial = control_trial = pending_control = None
+    pair_reason = "control_not_declared" if pair_enabled else "profile_manages_probes"
     messages = [{"role": "system", "content": instructions}, message(spec)]
     for i in range(1, spec["max_probes"] + 1):
         messages.append(
@@ -102,7 +161,10 @@ def run(work, spec, chat, record, deadline, observe, propose):
                 }
             )
         )
-        if i == 1 and "initial_proposal" in spec:
+        if pending_control is not None:
+            action, pending_control = pending_control, None
+            control_trial = i
+        elif i == 1 and "initial_proposal" in spec:
             action = spec["initial_proposal"]
         else:
             action = propose(chat, messages, deadline)
@@ -114,7 +176,15 @@ def run(work, spec, chat, record, deadline, observe, propose):
         observation = observe(
             work, i, {"action": "experiment", "proposal": action}, record, deadline
         )
+        if pair_enabled and method_trial is None and "paired_control" in action:
+            method_trial = i
+            pending_control, pair_reason = prepare_card_control(action, i, spec["max_probes"] - i, observation)
         messages.extend([message(action, "assistant"), message(observation)])
+    card_result = None
+    if ablation:
+        card_result = card_ablation_result(spec, observation["development"], method_trial, control_trial, pair_reason)
+        messages.append(message({"card_ablation": card_result,
+                                 "reporting_instruction": "Report this comparison for the selected card, including a missing measurement."}))
     messages.append(
         message(
             {
@@ -143,6 +213,19 @@ def run(work, spec, chat, record, deadline, observe, propose):
         "conclusion": answer["conclusion"],
         "limitation": answer["limitation"],
     }
+    if card_result is not None:
+        if card_result["status"] == "measured":
+            finish["conclusion"] = (
+                f"On development, the card method (trial {method_trial}) scored {card_result['method_score']:.8g} "
+                f"and its control (trial {control_trial}) scored {card_result['control_score']:.8g} "
+                f"on {spec['metric']}. The method's gain in the favorable direction was {card_result['gain']:.8g}."
+            )
+        else:
+            finish["conclusion"] = f"The card comparison has no paired development result ({card_result['reason']})."
     handoff = {k: v for k, v in finish.items() if k != "action"}
     handoff["experiment_comparisons"] = compare_experiments(record["trials"], observation["development"], spec["direction"])
+    if card is not None:
+        handoff["idea_card"] = card
+    if card_result is not None:
+        handoff["card_ablation"] = card_result
     return i + 1, finish, handoff
