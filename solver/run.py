@@ -398,7 +398,8 @@ def main():
     key = os.getenv("MLE_API_KEY") or (os.getenv("NEURALDEEP_API_KEY") if neural else None)
     if neural and not command and not key:
         ap.error("Set NEURALDEEP_API_KEY for NeuralDeep")
-    chat = Chat(model, url, key, command, os.getenv("MLE_REASONING_EFFORT"), work / "planner_calls")
+    chat = Chat(model, url, key, command, os.getenv("MLE_REASONING_EFFORT"), work / "planner_calls",
+                command_timeout=420 if spec["kind"] == "code-research" else 120)
     start = time.monotonic()
     deadline = start + spec.get("budget_s", 240)
     if args.deadline_monotonic is not None:
@@ -419,7 +420,11 @@ def main():
         "trials": [],
     }
     try:
-        if spec["kind"] == "search":
+        if spec["kind"] == "code-research":
+            import code_research
+            record["source_sha256"]["code_research.py"] = hashlib.sha256(Path(code_research.__file__).read_bytes()).hexdigest()
+            step, answer, details = code_research.run(work, spec, chat, record, deadline, observe, propose)
+        elif spec["kind"] == "search":
             step, answer, details = configuration_search(work, spec, chat, record, deadline)
         elif spec["kind"] == "research":
             step, answer, details = research(work, spec, chat, record, deadline)

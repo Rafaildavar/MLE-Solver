@@ -46,7 +46,7 @@ def post_json(request, deadline):
 
 
 class Chat:
-    def __init__(self, model, url, key, command=None, effort=None, trace_dir=None):
+    def __init__(self, model, url, key, command=None, effort=None, trace_dir=None, command_timeout=120):
         parts = urlsplit(url)
         if (
             (
@@ -61,6 +61,7 @@ class Chat:
             raise ValueError("Use an HTTPS base URL or a loopback HTTP endpoint")
         self.model, self.url, self.key = model, url.rstrip("/"), key
         self.command, self.effort = command, effort
+        self.command_timeout = command_timeout
         self.calls = []
         self.trace_dir = Path(trace_dir) if trace_dir else None
         self.sequence = 0
@@ -96,7 +97,7 @@ class Chat:
 
     def complete(self, payload, deadline, result):
         encoded = json.dumps(payload, ensure_ascii=False).encode()
-        timeout = min(120, deadline - time.monotonic())
+        timeout = min(self.command_timeout if self.command else 120, deadline - time.monotonic())
         if timeout <= 0:
             raise TimeoutError("Solver budget exhausted before model call")
         started = time.monotonic()
