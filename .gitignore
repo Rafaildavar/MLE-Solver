@@ -1,0 +1,43 @@
+# Local credentials and IDE settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.idea/
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage*
+.venv*/
+venv/
+catboost_info/
+*.egg-info/
+dist/
+build/
+
+# New experiments stay local
+/harness/runs/
+/workspace/
+/runs/
+/data/
+/outputs/
+planner_calls/
+*.log
+*.npz
+*.pkl
+*.parquet
+*.joblib
+fit.csv
+dev.csv
+test.csv
+labels.csv
+submission.csv
+card_predictions.json
+solver_record.json
+*.zip
+*.bundle
