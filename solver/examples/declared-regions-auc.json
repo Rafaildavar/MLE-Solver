@@ -1,0 +1,16 @@
+{
+  "dev_sampling": "temporal",
+  "idea_card": {
+    "id": "declared-regions-auc",
+    "research_question": "Does native categorical boosting improve future AUC versus histogram boosting?",
+    "method": "Train the fixed native categorical booster and compare against a fixed histogram booster.",
+    "recipe_pair": {
+      "method": {
+        "family": "catboost"
+      },
+      "control": {
+        "family": "boosting"
+      }
+    }
+  }
+}

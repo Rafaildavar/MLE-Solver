@@ -1,0 +1,24 @@
+{
+  "idea_card": {
+    "id": "blend-diabetes",
+    "research_question": "Does the proposed recipe beat the linear reference on dev?",
+    "method": "{\"family\": \"blend\", \"members\": [{\"family\": \"linear\"}, {\"family\": \"trees\"}], \"weight\": 0.65}",
+    "recipe_pair": {
+      "control": {
+        "family": "linear"
+      },
+      "method": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear"
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.65
+      }
+    }
+  }
+}

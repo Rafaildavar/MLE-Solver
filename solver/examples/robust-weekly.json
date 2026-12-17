@@ -1,0 +1,15 @@
+{
+  "idea_card": {
+    "id": "weekly",
+    "research_question": "Can level8-trend13-annual0 improve over level8-trend0-annual0?",
+    "method": "level8-trend13-annual0",
+    "candidate_pair": {
+      "method": "level8-trend13-annual0",
+      "control": "level8-trend0-annual0",
+      "expected": "better",
+      "reason": "A damped trend may improve the smoothed weekly forecast.",
+      "control_expected": "better",
+      "control_reason": "A smoothed reference can average out level noise."
+    }
+  }
+}

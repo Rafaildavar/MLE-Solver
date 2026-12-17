@@ -1,0 +1,10 @@
+{
+  "idea_card": {
+    "id": "hourly-level-correction",
+    "title": "Damped daily level adjustment",
+    "research_question": "Does a decaying correction for the recent change in level reduce 48-hour forecast OWA?",
+    "method": "Repeat the last day and add the median day-over-day change over the latest six hourly observations, comparing each hour to the same hour one day ago. Decay the shift with a 24-hour time constant.",
+    "experiment_plan": "Use the same observed prefix and horizon. Compare on matched series/windows.",
+    "ablation": "Keep the repeated daily profile and replace the level shift by zero."
+  }
+}

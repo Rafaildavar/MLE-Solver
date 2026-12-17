@@ -1,7 +1,6 @@
 """Standalone MLE solver. Read a benchmark workspace and emit its submission and handoff."""
 
 import argparse
-from datetime import datetime, timezone
 import hashlib
 import json
 import math
@@ -20,6 +19,10 @@ the local runner trains them and returns development scores. Optimize ROC AUC up
 Only provide JSON, e.g. {"candidates":[{"family":"linear"},{"family":"boosting","depth":4}]}.
 Supported families: linear (regularized logistic/ridge), polynomial (numeric expansion + linear),
 rbf (approximate kernel + linear), boosting (histogram trees), trees (extra trees).
+sparse_poly (numeric regression, L1 degree four) takes no parameters.
+catboost (optional native categorical boosting) requires categorical columns and takes no parameters.
+linear_missing adds numeric missingness indicators when fit has missing values. No parameters.
+linear_wide is a memory-limited logistic reference for repeated categories with over 24 levels. No parameters.
 Optional top_k is a positive integer up to the number of original features: mutual-information selection.
 For polynomial you can use degree 2, 3 or 4. For boosting/trees optional depth is 2 through 6.
 For linear/polynomial/rbf optional strength is regularization 0.001 to 1000. Omit irrelevant parameters.
@@ -66,7 +69,7 @@ PLANNER_ERRORS = (ValueError, RuntimeError, TimeoutError, subprocess.TimeoutExpi
 def refinement_evidence(parent, trial, binary):
     """Attribute a dev difference only when one effective setting changed within a family."""
     before, after = parent["recipe"], trial["recipe"]
-    if before["family"] != after["family"]:
+    if before["family"] != after["family"] or before["family"] == "blend":
         return None
     defaults = {"strength": 1.0, "degree": 2, "depth": 4 if before["family"] == "boosting" else None}
     changed = [k for k in before.keys() | after.keys()
@@ -112,7 +115,12 @@ def recipe_pair(card, table):
     pair = card["recipe_pair"]
     if not isinstance(pair, dict) or set(pair) != {"method", "control"}:
         raise ValueError("A recipe_pair requires method and control recipes")
-    recipes = {role: table.validate_candidate(pair[role]) for role in ("control", "method")}
+    recipes = {role: table.validate(pair[role]) for role in ("control", "method")}
+    for recipe in recipes.values():
+        if recipe["family"] == "blend":
+            left, right = recipe["members"]
+            if table.recipe_key(left) == table.recipe_key(right):
+                raise ValueError("A card blend requires two distinct members")
     if table.recipe_key(recipes["control"]) == table.recipe_key(recipes["method"]):
         raise ValueError("The method and control must have different effective recipes")
     return recipes
@@ -128,10 +136,10 @@ def tabular(work, spec, chat, record, deadline):
     predictions = {}
     leader = None
 
-    def evaluate(raw, round_no):
+    def evaluate(raw, round_no, *, card_recipe=False):
         trial = {"id": len(trials) + 1, "round": round_no, "recipe": raw}
         try:
-            recipe = table.validate_candidate(raw)
+            recipe = table.validate(raw) if card_recipe else table.validate_candidate(raw)
             key = table.recipe_key(recipe)
             if key in seen:
                 trial["duplicate_of"] = seen[key]
@@ -160,7 +168,7 @@ def tabular(work, spec, chat, record, deadline):
         comparison = {"status": "unmeasured", "split": "development", "metric": spec["metric"],
                       "direction": "max" if table.binary else "min"}
         for role, recipe in pair.items():
-            trial = evaluate(recipe, 1)
+            trial = evaluate(recipe, 1, card_recipe=True)
             trial["source"] = "card_" + role
             comparison[role + "_trial"] = trial["id"]
             if "score" in trial:
@@ -170,6 +178,18 @@ def tabular(work, spec, chat, record, deadline):
         if "method_score" in comparison and "control_score" in comparison:
             gain = (comparison["method_score"] - comparison["control_score"]) * (1 if table.binary else -1)
             comparison.update(status="measured", gain=gain, outcome="better" if gain > 0 else "worse" if gain < 0 else "tie")
+            if spec.get("dev_sampling", "iid") == "iid":
+                method_pred = predictions[comparison["method_trial"]]
+                control_pred = predictions[comparison["control_trial"]]
+                interval = table.paired_interval(method_pred, control_pred, deadline - time.monotonic())
+                if interval["status"] == "estimated":
+                    path = work / "card_predictions.json"
+                    save(path, {"dev_sha256": hashlib.sha256((work / "dev.csv").read_bytes()).hexdigest(),
+                                "order": "dev.csv", "method": method_pred.tolist(), "control": control_pred.tolist()})
+                    interval.update(predictions=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+                comparison["gain_interval"] = interval
+            else:
+                comparison["gain_interval"] = {"status": "unavailable", "reason": "non_iid_dev"}
         record["card_comparison"] = comparison
         save(work / "solver_record.json", record)
         messages.append(user_message({"idea_card": card, "comparison": comparison,
@@ -218,24 +238,59 @@ def tabular(work, spec, chat, record, deadline):
         if "score" not in fallback:
             raise ValueError(f"Local fallback failed validation: {fallback['error']}")
         valid = [fallback]
+        # A first-round outage may still leave ample time for a nonlinear comparison.
+        remaining_s = deadline - time.monotonic()
+        if (300 <= len(table.fit) <= 25_000 and len(table.cols) <= 100
+                and remaining_s > max(10, 4 * fallback["fit_s"] + 3)):
+            extra = evaluate({"family": "boosting"}, round_no)
+            extra["source"] = "local_nonlinear_fallback"
+            if "score" in extra:
+                valid.append(extra)
+                record["recovery"]["strategy"] = "local_validated_portfolio"
+            save(work / "solver_record.json", record)
     if "recovery" not in record:
         local = []
         if not any(t["recipe"]["family"] == "linear" and
                    t["recipe"].get("strength", 1) == 1 and "top_k" not in t["recipe"] for t in valid):
             local.append(("linear_reference", {"family": "linear"}))
-        if (not table.binary and not table.cat and len(table.cols) <= 12
-                and math.comb(len(table.cols) + 4, 4) * (len(table.fit) + len(table.dev)) <= 5_000_000):
+        compact = not table.binary and not table.cat and len(table.cols) <= 12
+        rows = len(table.fit) + len(table.dev)
+        degree_four = compact and math.comb(len(table.cols) + 4, 4) * rows <= 5_000_000
+        if degree_four:
             local.append(("smooth_interactions", {"family": "polynomial", "degree": 4}))
-        if (not table.binary and not table.cat and len(table.cols) <= 12
-                and math.comb(len(table.cols) + 3, 3) * (len(table.fit) + len(table.dev)) <= 5_000_000):
+        if compact and math.comb(len(table.cols) + 3, 3) * rows <= 5_000_000:
             local.append(("cubic_interactions", {"family": "polynomial", "degree": 3}))
         local.append(("regularized_linear", {"family": "linear", "strength": 10.0}))
+        if degree_four and len(table.fit) >= 500:
+            local.append(("sparse_interactions", {"family": "sparse_poly"}))
+        temporal = spec.get("dev_sampling") in ("temporal", "time_series")
+        # A single past window need not rank categorical recipes correctly under drift.
+        # Preserve explicitly requested methods. Suppress only the automatic additions.
+        def category_candidate(label, family, available=True):
+            recipe = {"family": family}
+            if table.recipe_key(recipe) in seen:
+                return
+            if temporal or not available:
+                reason = "temporal_requires_explicit_recipe" if temporal else "missing_optional_dependency"
+                record.setdefault("skipped_local", []).append({"recipe": recipe, "reason": reason})
+            else:
+                local.append((label, recipe))
+
+        if table.can_widen_categories():
+            category_candidate("wide_categories", "linear_wide")
+        if table.cat and len(table.fit) <= 50_000 and len(table.cols) <= 100:
+            from importlib.util import find_spec
+            category_candidate("native_categories", "catboost", find_spec("catboost") is not None)
+        if table.has_numeric_missing():
+            local.append(("missing_indicators", {"family": "linear_missing"}))
         local.extend(("refit_capacity", recipe) for recipe in table.refit_alternatives(valid))
         for source, candidate in local:
             candidate_key = table.recipe_key(candidate)
             if candidate_key in seen:
                 continue
             required_s = 2 * max(t["fit_s"] for t in valid) + 3
+            if candidate["family"] in ("sparse_poly", "catboost"):
+                required_s = max(required_s, 12.0)
             if deadline - time.monotonic() <= required_s:
                 record.setdefault("skipped_local", []).append({"recipe": candidate, "reason": "refit_budget"})
                 continue
@@ -300,18 +355,46 @@ def search_card_pair(spec):
     if not all(isinstance(card.get(k), str) and card[k].strip() for k in ("research_question", "method")):
         raise ValueError("A configuration card requires research_question and method")
     profile = spec.get("search_profile", "direct")
-    if profile not in ("direct", "hypothesis"):
-        raise ValueError("A candidate_pair requires a direct or hypothesis search profile")
+    if profile not in ("direct", "hypothesis", "robust-hypothesis"):
+        raise ValueError("Unknown configuration search profile")
     pair = card["candidate_pair"]
     if not isinstance(pair, dict) or not all(isinstance(pair.get(k), str) and pair[k] in spec["candidates"]
                                              for k in ("control", "method")):
         raise ValueError("Card must name two available candidate IDs")
     if pair["control"] == pair["method"] or spec["max_probes"] < 2:
         raise ValueError("Card comparison requires two distinct candidates and two probes")
-    if profile == "hypothesis" and (pair.get("expected") not in ("better", "worse")
+    if profile != "direct" and (pair.get("expected") not in ("better", "worse")
                                     or not isinstance(pair.get("reason"), str) or not pair["reason"].strip()):
         raise ValueError("A hypothesis pair requires the method's expected direction and reason")
+    if profile == "robust-hypothesis":
+        anchor = spec.get("default")
+        if anchor not in spec["candidates"]:
+            raise ValueError("Missing robust anchor")
+        if anchor not in (pair["control"], pair["method"]):
+            if (spec["max_probes"] < 3 or pair.get("control_expected") not in ("better", "worse")
+                    or not isinstance(pair.get("control_reason"), str) or not pair["control_reason"].strip()):
+                raise ValueError("A non-anchor pair needs three probes and a control prediction versus default")
     return pair
+
+
+def scheduled_candidates(spec, pair):
+    if not pair:
+        return []
+    control, method = pair["control"], pair["method"]
+    order = [control, method]
+    robust = spec.get("search_profile") == "robust-hypothesis"
+    if robust:
+        order = list(dict.fromkeys([spec["default"], control, method]))
+    schedule = [{"candidate": order[0]}]
+    if spec.get("search_profile", "direct") == "direct":
+        return schedule + [{"candidate": method}]
+    if order[0] == method:
+        # The benchmark requires the method first if it is the default.
+        inverse = "worse" if pair["expected"] == "better" else "better"
+        return schedule + [dict(candidate=control, expected=inverse, reason=pair["reason"])]
+    if order[0] != control:
+        schedule.append(dict(candidate=control, expected=pair["control_expected"], reason=pair["control_reason"]))
+    return schedule + [dict(candidate=method, expected=pair["expected"], reason=pair["reason"])]
 
 
 def configuration_search(work, spec, chat, record, deadline):
@@ -333,6 +416,7 @@ def configuration_search(work, spec, chat, record, deadline):
                    'After a refutation, use the evidence to revise the next hypothesis.')
     public = {key: spec[key] for key in ("instruction", "metric", "direction", "default", "candidates", "max_probes")}
     pair = search_card_pair(spec)
+    schedule = scheduled_candidates(spec, pair)
     if pair is not None:
         public["idea_card"] = spec["idea_card"]
     messages = [{"role": "system", "content": prompt}, user_message(public)]
@@ -349,10 +433,8 @@ def configuration_search(work, spec, chat, record, deadline):
         messages.append(user_message({"available": remaining, "observed": scores, "probes_left": spec["max_probes"] - len(scores)}))
         action = {"action": "probe"}
         try:
-            if pair is not None and step <= 2:
-                answer = {"candidate": pair["control" if step == 1 else "method"]}
-                if hypothesis and step == 2:
-                    answer.update(expected=pair["expected"], reason=pair["reason"])
+            if step <= len(schedule):
+                answer = schedule[step - 1]
             else:
                 answer = propose(chat, messages, deadline - 2)
             if answer.get("finish") is True and scores:
@@ -374,7 +456,8 @@ def configuration_search(work, spec, chat, record, deadline):
                 reason, expected = answer.get("reason"), answer.get("expected")
                 if expected not in ("better", "worse") or not isinstance(reason, str) or not reason.strip():
                     raise ValueError("Missing prospective search prediction")
-                action["hypothesis"] = dict(parent=choose(scores, key=scores.get), expected=expected,
+                parent = schedule[step - 2]["candidate"] if step <= len(schedule) else choose(scores, key=scores.get)
+                action["hypothesis"] = dict(parent=parent, expected=expected,
                                             reason=reason.strip())
         except PLANNER_ERRORS as exc:
             record["recovery"] = {"strategy": "best_observed" if scores else "probe_default",
@@ -433,12 +516,101 @@ def recovery_forecast(spec, observations, best):
     return latest * (latest / prior["loss"]) ** (math.log(horizon) / math.log(ratio)), "power_law_two_point"
 
 
+def rescue_probes(work, spec, record, deadline, seen):
+    """Use a two-rung successive-halving schedule after a provider failure."""
+    levels = sorted(set(spec["cheap_levels"]))
+    limit = spec["max_probes"]
+    if (len(levels) != 2 or not 0 < levels[0] < levels[1] < spec["target_level"]
+            or limit < 2 or len(seen) >= limit or any(level == levels[1] for _, level in seen)):
+        return
+    low, high = levels
+    screen = min(len(spec["candidates"]), max(1, (limit * 2) // 3))
+    # Bound new work relative to both the deadline and the last measured probe.
+    reserve = 3.0
+
+    def probe(name, level, hypothesis):
+        nonlocal reserve
+        if len(seen) >= limit or time.monotonic() + reserve >= deadline or (name, level) in seen:
+            return False
+        start = time.monotonic()
+        action = {"action": "probe", "candidate": name, "level": level, "hypothesis": hypothesis}
+        value = observe(work, len(seen) + 1, action, record, deadline)
+        if (value.get("candidate") != name or value.get("level") != level
+                or not math.isfinite(value["loss"])):
+            raise ValueError("Invalid fallback observation")
+        seen.add((name, level))
+        reserve = max(reserve, 2 + 3 * (time.monotonic() - start))
+        record.setdefault("fallback_probes", []).append({"candidate": name, "level": level})
+        return True
+
+    for name in spec["candidates"]:
+        if len(seen) >= screen:
+            break
+        if (name, low) not in seen and not probe(name, low, "Screen this candidate at the lower cheap level."):
+            break
+    screened = sorted((t["observation"] for t in record["trials"] if t["observation"]["level"] == low),
+                      key=lambda row: row["loss"])
+    for row in screened:
+        if not probe(row["candidate"], high, "Check whether a low-loss survivor remains competitive at higher cost."):
+            break
+
+
+def curve_plan(spec):
+    card = spec.get("idea_card")
+    if not isinstance(card, dict) or "curve_pair" not in card:
+        return None
+    pair = card["curve_pair"]
+    if (not all(isinstance(card.get(k), str) and card[k].strip() for k in ("research_question", "method"))
+            or not isinstance(pair, dict) or set(pair) != {"method", "control", "levels"}
+            or any(not isinstance(pair[k], str) or pair[k] not in spec["candidates"] for k in ("method", "control"))
+            or pair["method"] == pair["control"]):
+        raise ValueError("A curve pair requires a question, method and two distinct candidates")
+    levels = pair["levels"]
+    if (not isinstance(levels, list) or not levels or len(levels) * 2 > spec["max_probes"]
+            or any(type(v) is not int or v not in spec["cheap_levels"] or v >= spec["target_level"] for v in levels)
+            or levels != sorted(set(levels))):
+        raise ValueError("Expected distinct ascending cheap levels within the probe budget")
+    return pair
+
+
+def probe_curve_pair(work, spec, pair, messages, record, deadline, seen):
+    result = {"split": "development", "direction": "min", "metric": spec["loss"],
+              "method_candidate": pair["method"], "control_candidate": pair["control"],
+              "levels": [], "status": "unmeasured"}
+    record["curve_comparison"] = result
+    for level in pair["levels"]:
+        row = {"level": level, "status": "unmeasured"}
+        result["levels"].append(row)
+        for role in ("control", "method"):
+            name = pair[role]
+            action = {"action": "probe", "candidate": name, "level": level,
+                      "hypothesis": f"Measure card {role} at the matched level {level}."}
+            observation = observe(work, len(seen) + 1, action, record, deadline)
+            if (observation.get("candidate") != name or observation.get("level") != level
+                    or not math.isfinite(observation["loss"])):
+                raise ValueError("Observation does not match the card probe")
+            seen.add((name, level))
+            row[role + "_score"] = observation["loss"]
+            messages.extend([{"role": "assistant", "content": json.dumps(action)}, user_message(observation)])
+        gain = row["control_score"] - row["method_score"]
+        row.update(status="measured", gain=gain, outcome="better" if gain > 0 else "worse" if gain < 0 else "tie")
+    result["status"] = "measured"
+    return {"idea_card": spec["idea_card"], "curve_comparison": result}
+
+
 def research(work, spec, chat, record, deadline):
     public = {k: spec[k] for k in ("candidates", "cheap_levels", "target_level", "loss", "max_probes")}
     if "level_unit" in spec:
         public["level_unit"] = spec["level_unit"]
     messages = [{"role": "system", "content": RESEARCH_PROMPT}, user_message(public)]
     seen = set()
+
+    card_details = {}
+    pair = curve_plan(spec)
+    if pair:
+        messages.append(user_message({"idea_card": spec["idea_card"]}))
+        card_details = probe_curve_pair(work, spec, pair, messages, record, deadline, seen)
+        messages.append(user_message({"curve_comparison": record["curve_comparison"]}))
 
     def finish_from_observations(cause):
         observations = [t["observation"] for t in record["trials"]]
@@ -447,11 +619,13 @@ def research(work, spec, chat, record, deadline):
         forecast, method = recovery_forecast(spec, observations, best)
         record["recovery"] = {"strategy": "lowest_loss_at_highest_observed_level", "cause": cause,
                               "forecast_method": method}
+        if record.get("fallback_probes"):
+            record["recovery"].update(schedule="successive_halving", probes=record["fallback_probes"])
         answer = {"action": "finish", "candidate": best["candidate"], "predicted_loss": forecast,
                   "conclusion": f"Lowest observed loss at level {level}; forecast method: {method}."}
-        return len(seen) + 1, answer, dict(selected=best["candidate"], predicted_loss=forecast, probes=len(seen))
+        return len(seen) + 1, answer, dict(selected=best["candidate"], predicted_loss=forecast, probes=len(seen), **card_details)
 
-    for step in range(1, spec["max_probes"] + 2):
+    for step in range(len(seen) + 1, spec["max_probes"] + 2):
         remaining = spec["max_probes"] - len(seen)
         allowed = [[name, level] for name in spec["candidates"] for level in spec["cheap_levels"]
                    if remaining and (name, level) not in seen]
@@ -459,8 +633,9 @@ def research(work, spec, chat, record, deadline):
                                       "allowed_actions": ["probe", "finish"] if allowed else ["finish"]}))
         for retry in range(2):
             try:
-                a = propose(chat, messages, deadline - 2 if seen else deadline)
+                a = propose(chat, messages, deadline - min(6, max(0, deadline - time.monotonic()) / 4))
             except PLANNER_ERRORS as exc:
+                rescue_probes(work, spec, record, deadline, seen)
                 if not seen:
                     raise
                 return finish_from_observations(type(exc).__name__)
@@ -470,7 +645,7 @@ def research(work, spec, chat, record, deadline):
                     v = a.get("predicted_loss")
                     if type(v) in (int, float) and math.isfinite(v) and v >= 0:
                         observations = [t["observation"] for t in record["trials"] if t["observation"]["candidate"] == name]
-                        details = dict(selected=name, predicted_loss=v, probes=len(seen))
+                        details = dict(selected=name, predicted_loss=v, probes=len(seen), **card_details)
                         if observations:
                             highest = max(observations, key=lambda o: o["level"])
                             reference, method = recovery_forecast(spec, observations, highest)
@@ -536,7 +711,9 @@ def main():
         table = Table(work, spec)
         table.submit(table.validate(json.loads(args.reproduce.read_text())))
         return
-    if (work / "action-1.json").exists() or (work / "handoff.json").exists():
+    if (any((work / name).exists() for name in ("action-1.json", "handoff.json", "evidence.json",
+                                                "pending_finish.json", "solver_record.json"))
+            or any(work.glob("program-*.py"))):
         raise ValueError("Choose a fresh task workspace for a new solver attempt")
     env_file = args.env_file or HERE.parent / ".env"
     if args.env_file and not env_file.is_file():
@@ -562,9 +739,11 @@ def main():
         if not math.isfinite(args.deadline_monotonic):
             ap.error("The harness deadline must be finite")
         deadline = min(deadline, args.deadline_monotonic)
+    import evidence
+
     source = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in (HERE / "run.py", HERE / "provider.py", HERE / "tabular.py")
+        for p in (HERE / "run.py", HERE / "provider.py", HERE / "tabular.py", HERE / "evidence.py")
     }
     record = {
         "model": model,
@@ -598,12 +777,19 @@ def main():
             details["execution"] = {"budget_s": spec.get("budget_s", 240), "elapsed_s": record["elapsed_s"],
                                     "probes_used": len(record["trials"])}
         save(work / "solver_record.json", record)
-        save(
-            work / "handoff.json",
-            dict(model=model, task_kind=spec["kind"], trace="solver_record.json", **details),
-        )
-        save(work / f"action-{step}.json", answer)
+        handoff = dict(model=model, task_kind=spec["kind"], trace="solver_record.json",
+                       evidence="evidence.json", **details)
+        save(work / "handoff.json", handoff)
+        pending = work / "pending_finish.json"
+        save(pending, answer)
+        save(work / "evidence.json", evidence.prepare(work, spec, record, handoff, step, pending))
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Solver budget exhausted before handoff")
+        pending.replace(work / f"action-{step}.json")
     except Exception as exc:
+        # A failed publication must not leave a success packet next to a partial result.
+        for name in ("handoff.json", "pending_finish.json", "evidence.json"):
+            (work / name).unlink(missing_ok=True)
         record.update(status="failed", error=type(exc).__name__, elapsed_s=time.monotonic() - start)
         save(work / "solver_record.json", record)
         if "card_progress" in record:

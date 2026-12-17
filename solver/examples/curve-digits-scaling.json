@@ -1,0 +1,15 @@
+{
+  "idea_card": {
+    "id": "curve-digits-scaling",
+    "research_question": "Does the proposed candidate reduce loss at each cheap level?",
+    "method": "kernel",
+    "curve_pair": {
+      "control": "trees",
+      "method": "kernel",
+      "levels": [
+        64,
+        256
+      ]
+    }
+  }
+}

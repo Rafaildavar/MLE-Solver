@@ -1,0 +1,9 @@
+{
+  "idea_card": {
+    "id": "season-pair",
+    "research_question": "Does repeating the exact last period beat a hybrid using a smoothed level?",
+    "method": "Repeat the last period over the entire horizon.",
+    "seasonal_lag": "repeat_last_period",
+    "ablation": "Compare against the 0.7 last-period plus 0.3 smoothed seasonal forecast of trial 1."
+  }
+}
