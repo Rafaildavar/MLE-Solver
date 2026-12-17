@@ -177,7 +177,10 @@ class Table:
         return pred
 
     def score(self, y, pred):
-        return float(roc_auc_score(y, pred) if self.binary else mean_squared_error(y, pred) ** 0.5)
+        score = float(roc_auc_score(y, pred) if self.binary else mean_squared_error(y, pred) ** 0.5)
+        if not math.isfinite(score):
+            raise ValueError("Non-finite development score")
+        return score
 
     def evaluate(self, recipe):
         return self.score(self.dev[self.target], self.predict(recipe, self.fit, self.dev[self.cols]))

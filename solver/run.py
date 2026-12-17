@@ -88,45 +88,50 @@ def tabular(work, spec, chat, record, deadline):
     seen = set()
     predictions = {}
     leader = None
+
+    def evaluate(raw, round_no):
+        trial = {"id": len(trials) + 1, "round": round_no, "recipe": raw}
+        try:
+            recipe = table.validate_candidate(raw)
+            key = json.dumps(recipe, sort_keys=True)
+            if key in seen:
+                raise ValueError("Recipe already evaluated")
+            seen.add(key)
+            started = time.monotonic()
+            if started >= deadline:
+                raise TimeoutError("Solver budget exhausted")
+            pred = table.predict(recipe, table.fit, table.dev[table.cols])
+            score = table.score(table.dev[table.target], pred)
+            trial.update(recipe=recipe, score=score, fit_s=time.monotonic() - started)
+            predictions[trial["id"]] = pred
+            if leader is not None:
+                evidence = refinement_evidence(leader, trial, table.binary)
+                if evidence:
+                    trial["comparison"] = evidence
+        except (ValueError, TypeError) as exc:
+            trial["error"] = str(exc)[:220]
+        trials.append(trial)
+        return trial
+
+    cause = "no_valid_recipe"
     for round_no in range(1, 3):
         incumbent = any("score" in t for t in trials)
         try:
-            proposal = propose(chat, messages, deadline - 5 if incumbent else deadline)
+            reserve_s = min(5.0, max(0.0, deadline - time.monotonic()) / 4)
+            proposal = propose(chat, messages, deadline - reserve_s)
         except PLANNER_ERRORS as exc:
-            if not incumbent:
-                raise
-            record["recovery"] = {"strategy": "best_validated_recipe", "cause": type(exc).__name__}
+            cause = type(exc).__name__
+            if incumbent:
+                record["recovery"] = {"strategy": "best_validated_recipe", "cause": cause}
             break
-        if proposal.get("finish") is True and any("score" in t for t in trials):
+        if proposal.get("finish") is True and incumbent:
             break
         candidates = proposal.get("candidates", [])
         results = []
         if not isinstance(candidates, list) or not candidates:
             results.append({"error": "Expected a non-empty candidates array"})
         else:
-            for raw in candidates[:3]:
-                trial = {"id": len(trials) + 1, "round": round_no, "recipe": raw}
-                try:
-                    recipe = table.validate_candidate(raw)
-                    key = json.dumps(recipe, sort_keys=True)
-                    if key in seen:
-                        raise ValueError("Recipe already evaluated")
-                    seen.add(key)
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError("Solver budget exhausted")
-                    started = time.monotonic()
-                    pred = table.predict(recipe, table.fit, table.dev[table.cols])
-                    trial.update(recipe=recipe, score=table.score(table.dev[table.target], pred),
-                                 fit_s=time.monotonic() - started)
-                    predictions[trial["id"]] = pred
-                    if leader is not None:
-                        evidence = refinement_evidence(leader, trial, table.binary)
-                        if evidence:
-                            trial["comparison"] = evidence
-                except (ValueError, TypeError) as exc:
-                    trial["error"] = str(exc)[:220]
-                trials.append(trial)
-                results.append(trial)
+            results = [evaluate(raw, round_no) for raw in candidates[:3]]
         save(work / "solver_record.json", record)
         valid = [t for t in trials if "score" in t]
         feedback = {"development": results}
@@ -143,7 +148,13 @@ def tabular(work, spec, chat, record, deadline):
         )
     valid = [t for t in trials if "score" in t]
     if not valid:
-        raise ValueError("No proposed recipe produced a valid development score")
+        record["recovery"] = {"strategy": "local_linear_baseline", "cause": cause}
+        fallback = evaluate({"family": "linear"}, round_no)
+        fallback["source"] = "local_fallback"
+        save(work / "solver_record.json", record)
+        if "score" not in fallback:
+            raise ValueError(f"Local fallback failed validation: {fallback['error']}")
+        valid = [fallback]
     recipe, score, audit = table.select_submission(valid, predictions, deadline - time.monotonic())
     record["ensemble_selection"] = audit
     try:
@@ -263,6 +274,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--workspace", type=Path, default=Path.cwd())
     ap.add_argument("--model")
+    ap.add_argument("--deadline-monotonic", type=float, help="Local harness deadline from time.monotonic()")
     ap.add_argument("--base-url")
     ap.add_argument(
         "--chat-command",
@@ -304,6 +316,10 @@ def main():
     chat = Chat(model, url, key, command, os.getenv("MLE_REASONING_EFFORT"))
     start = time.monotonic()
     deadline = start + spec.get("budget_s", 240)
+    if args.deadline_monotonic is not None:
+        if not math.isfinite(args.deadline_monotonic):
+            ap.error("The harness deadline must be finite")
+        deadline = min(deadline, args.deadline_monotonic)
     source = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
         for p in (HERE / "run.py", HERE / "provider.py", HERE / "tabular.py")
