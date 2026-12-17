@@ -212,10 +212,17 @@ def observe(work, step, action, record, deadline):
 
 
 def configuration_search(work, spec, chat, record, deadline):
+    robust = spec.get("search_profile") == "robust-hypothesis"
     prompt = ('Choose one configuration at a time to optimize the stated metric on new data. '
-              'Return {"candidate":"ID"} from the available list, or {"finish":true} after a probe. '
-              'The runner returns dev scores and submits the best measured configuration.')
-    hypothesis = spec.get("search_profile") == "hypothesis"
+              'Return {"candidate":"ID"} from the available list, or {"finish":true} after a probe. ')
+    if robust:
+        prompt += ('Start with the listed default anchor. The runner selects the highest-ranked eligible '
+                   'configuration. A challenger must improve the dev metric over the anchor and keep positive '
+                   'paired mean utility gain after omitting any one development group. Use the stability '
+                   'summary to seek improvements that carry across groups.')
+    else:
+        prompt += 'The runner returns dev scores and submits the best measured configuration.'
+    hypothesis = robust or spec.get("search_profile") == "hypothesis"
     if hypothesis:
         prompt += (' Use the first probe as an anchor. After that, test a change against the best observed '
                    'candidate. Include "expected":"better" or "worse" and a short "reason" before seeing '
@@ -224,9 +231,12 @@ def configuration_search(work, spec, chat, record, deadline):
     public = {key: spec[key] for key in ("instruction", "metric", "direction", "default", "candidates", "max_probes")}
     messages = [{"role": "system", "content": prompt}, user_message(public)]
     scores = {}
+    stable_winner = None
     choose = max if spec["direction"] == "max" else min
     for step in range(1, spec["max_probes"] + 1):
         remaining = [name for name in spec["candidates"] if name not in scores]
+        if robust and not scores:
+            remaining = [spec["default"]]
         if not remaining:
             break
         messages.append(user_message({"available": remaining, "observed": scores, "probes_left": spec["max_probes"] - len(scores)}))
@@ -247,6 +257,8 @@ def configuration_search(work, spec, chat, record, deadline):
         except PLANNER_ERRORS as exc:
             record["recovery"] = {"strategy": "best_observed" if scores else "probe_default",
                                   "cause": type(exc).__name__}
+            if robust and scores:
+                record["recovery"]["strategy"] = "best_stable_observed"
             if scores:
                 break
             name = spec["default"]
@@ -257,16 +269,26 @@ def configuration_search(work, spec, chat, record, deadline):
         scores[name] = observation["value"]
         messages.append({"role": "assistant", "content": json.dumps(
             answer if "hypothesis" in action else {"candidate": name})})
+        if robust:
+            stability = observation["stability"]
+            stable_winner = stability["recommended"]
+            if stable_winner not in scores or stability["anchor"] != spec["default"]:
+                raise ValueError("Invalid group stability recommendation")
+            messages.append(user_message({"development_stability": stability}))
         if "diagnostics" in observation:
             messages.append(user_message({"development_diagnostics": observation["diagnostics"]}))
         if "comparison" in observation:
             messages.append(user_message(observation["comparison"]))
         if "recovery" in record:
             break
-    winner = choose(scores, key=scores.get)
+    raw_winner = choose(scores, key=scores.get)
+    winner = stable_winner if robust else raw_winner
     final = {"action": "finish", "candidate": winner}
-    return len(scores) + 1, final, dict(selected=winner, config=spec["candidates"][winner],
-                                        probes=len(scores), development_score=scores[winner])
+    details = dict(selected=winner, config=spec["candidates"][winner],
+                   probes=len(scores), development_score=scores[winner])
+    if robust:
+        details["unfiltered_dev_winner"] = raw_winner
+    return len(scores) + 1, final, details
 
 
 def research(work, spec, chat, record, deadline):
