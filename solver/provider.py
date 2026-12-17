@@ -1,5 +1,6 @@
 """Chat Completions transport. A custom executable can adapt any other model API."""
 
+from pathlib import Path
 import json
 import re
 import shlex
@@ -45,7 +46,7 @@ def post_json(request, deadline):
 
 
 class Chat:
-    def __init__(self, model, url, key, command=None, effort=None):
+    def __init__(self, model, url, key, command=None, effort=None, trace_dir=None):
         parts = urlsplit(url)
         if (
             (
@@ -61,11 +62,39 @@ class Chat:
         self.model, self.url, self.key = model, url.rstrip("/"), key
         self.command, self.effort = command, effort
         self.calls = []
+        self.trace_dir = Path(trace_dir) if trace_dir else None
+        self.sequence = 0
+        if self.trace_dir:
+            self.trace_dir.mkdir(exist_ok=False)
+
+    def journal(self, suffix, data):
+        if self.trace_dir is None:
+            return
+        path = self.trace_dir / f"{self.sequence:04d}.{suffix}.json"
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False) + "\n")
+        tmp.replace(path)
 
     def ask(self, messages, deadline):
         payload = {"model": self.model, "messages": messages, "max_tokens": 4096}
         if self.effort:
             payload["reasoning_effort"] = self.effort
+        self.sequence += 1
+        self.journal("request", payload)
+        started = time.monotonic()
+        result = {"status": "error", "content": None}
+        try:
+            obj = self.complete(payload, deadline, result)
+            result["status"] = "ok"
+            return obj
+        except Exception as exc:
+            result["error_type"] = type(exc).__name__
+            raise
+        finally:
+            result["elapsed_s"] = time.monotonic() - started
+            self.journal("result", result)
+
+    def complete(self, payload, deadline, result):
         encoded = json.dumps(payload, ensure_ascii=False).encode()
         timeout = min(120, deadline - time.monotonic())
         if timeout <= 0:
@@ -107,7 +136,8 @@ class Chat:
                 ),
             }
         )
-        content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+        content = re.sub(r"<think>.*?(?:</think>|$)", "", content, flags=re.S).strip()
+        result.update(content=content, metadata=self.calls[-1])
         if content.startswith("```") and content.endswith("```"):
             content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.I)
         obj = json.loads(content)

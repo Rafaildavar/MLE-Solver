@@ -257,6 +257,8 @@ def configuration_search(work, spec, chat, record, deadline):
         scores[name] = observation["value"]
         messages.append({"role": "assistant", "content": json.dumps(
             answer if "hypothesis" in action else {"candidate": name})})
+        if "diagnostics" in observation:
+            messages.append(user_message({"development_diagnostics": observation["diagnostics"]}))
         if "comparison" in observation:
             messages.append(user_message(observation["comparison"]))
         if "recovery" in record:
@@ -374,7 +376,7 @@ def main():
     key = os.getenv("MLE_API_KEY") or (os.getenv("NEURALDEEP_API_KEY") if neural else None)
     if neural and not command and not key:
         ap.error("Set NEURALDEEP_API_KEY for NeuralDeep")
-    chat = Chat(model, url, key, command, os.getenv("MLE_REASONING_EFFORT"))
+    chat = Chat(model, url, key, command, os.getenv("MLE_REASONING_EFFORT"), work / "planner_calls")
     start = time.monotonic()
     deadline = start + spec.get("budget_s", 240)
     if args.deadline_monotonic is not None:
