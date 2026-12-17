@@ -79,6 +79,31 @@ def refinement_evidence(parent, trial, binary):
             "dev_gain": (trial["score"] - parent["score"]) * (1 if binary else -1)}
 
 
+def refit_validated(table, recipe, score, trials, record, deadline):
+    ranked = sorted(trials, key=lambda trial: trial["score"], reverse=table.binary)
+    alternatives = [(trial["recipe"], trial["score"]) for trial in ranked if trial["recipe"] != recipe]
+    audit = record["ensemble_selection"]
+    for candidate, dev_score in [(recipe, score), *alternatives]:
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Solver budget exhausted before refit")
+        try:
+            table.submit(candidate)
+        except (ValueError, TypeError) as exc:
+            failure = {"recipe": candidate, "cause": type(exc).__name__, "detail": str(exc)[:220]}
+            audit.setdefault("refit_failures", []).append(failure)
+            if candidate["family"] == "blend":
+                audit["refit_fallback"] = failure["cause"]
+            continue
+        if "refit_failures" in audit:
+            recovery = {"strategy": "next_validated_recipe_after_refit",
+                        "cause": audit["refit_failures"][0]["cause"]}
+            if "recovery" in record:
+                recovery["previous"] = record["recovery"]
+            record["recovery"] = recovery
+        return candidate, dev_score
+    raise ValueError(f"No validated recipe could be refitted: {audit['refit_failures'][-1]['detail']}")
+
+
 def tabular(work, spec, chat, record, deadline):
     from tabular import Table
 
@@ -157,14 +182,7 @@ def tabular(work, spec, chat, record, deadline):
         valid = [fallback]
     recipe, score, audit = table.select_submission(valid, predictions, deadline - time.monotonic())
     record["ensemble_selection"] = audit
-    try:
-        table.submit(recipe)
-    except (ValueError, TypeError) as exc:
-        if recipe["family"] != "blend":
-            raise
-        recipe, score = recipe["members"][0], audit["single_score"]
-        audit["refit_fallback"] = type(exc).__name__
-        table.submit(recipe)
+    recipe, score = refit_validated(table, recipe, score, valid, record, deadline)
     save(work / "recipe.json", recipe)
     submission_hash = hashlib.sha256((work / "submission.csv").read_bytes()).hexdigest()
     answer = {"action": "finish", "selected": recipe, "development_score": score}
