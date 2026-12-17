@@ -1,0 +1,43 @@
+{
+  "model": "qwen3.6-35b-a3b",
+  "events": [
+    {
+      "answer": {
+        "candidates": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "boosting",
+            "depth": 6,
+            "top_k": 6
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ]
+      }
+    },
+    {
+      "answer": {
+        "candidates": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "trees",
+            "depth": 5
+          },
+          {
+            "family": "rbf"
+          }
+        ]
+      }
+    }
+  ],
+  "origin": "20261130T124716749400Z_mle_friedman1",
+  "source_sha256": "5a597c96661c2ca5fccea5936c434668b9cdec73269545f42afe540b18e251ea"
+}

@@ -1,0 +1,4773 @@
+{
+  "Q1-15101": {
+    "seed": 15101,
+    "fixture": "friedman1",
+    "data_revision": "15543517cbf3df49b0eba03817a4f67e6f0998ef4305d894953269fe265f9c2c",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7502822899807715,
+      "submission_sha256": "3203beed9885ff91dc8cebada1d28278da2dde0013729279d23e89c4cfc3dca0",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.41225402401418304,
+      "submission_sha256": "2d944d576f26af706d3a459bddc949d3020f8839f966d9a5d2d7b96e05665a8c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "boosting",
+            "depth": 6,
+            "top_k": 6
+          }
+        ],
+        "weight": 0.9758446045951514
+      }
+    }
+  },
+  "Q1-15102": {
+    "seed": 15102,
+    "fixture": "friedman1",
+    "data_revision": "32b97ae87cc7a436d54878d5d9b52dab573495c0bc53ebd4b125c5110c480b99",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7459621687676045,
+      "submission_sha256": "766668a93fe4c4ee40e4f3a6459254318b93e1d93a21b4b126f3204518317f66",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.40360962244903076,
+      "submission_sha256": "65cc0025665c2336ec59ed5b62a37bf10aa65010180aa04c3daeade789e5203e",
+      "selected": {
+        "family": "additive_spline"
+      }
+    }
+  },
+  "Q1-15103": {
+    "seed": 15103,
+    "fixture": "friedman1",
+    "data_revision": "447dda42589540c6d55f2fb4eb997135e87568b84b9ed9d3c800e0520fc6a2e2",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6942169565565043,
+      "submission_sha256": "097ee828326d7650a4129719c84eadca73cecee27bcbdd84243ef4f52b2eb001",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4556385102976957,
+      "submission_sha256": "7cac7f6970ead713759bab198bf512d4a30d3ac98d8584f06674aec0c75e4bf6",
+      "selected": {
+        "family": "additive_spline"
+      }
+    }
+  },
+  "Q1-15104": {
+    "seed": 15104,
+    "fixture": "friedman1",
+    "data_revision": "4405b79a9ef51ed1f401bab5016529500045e3736cf48665ddcfcf072b273871",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6862444764385238,
+      "submission_sha256": "442123352660bfc32b5cd22381b5d592901585227d73eccf74ad1ee1e1dd9475",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.8990618311544586
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.43116121310887146,
+      "submission_sha256": "d2b883bf93a1297ccf00b31cd81500ab8025181de85c632da45c686775ec8a58",
+      "selected": {
+        "family": "additive_spline"
+      }
+    }
+  },
+  "Q1-15105": {
+    "seed": 15105,
+    "fixture": "friedman1",
+    "data_revision": "bda793f59aca2f4449028b25c340a01e3caa76a4fd79296dc1ba37af53eabe7d",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.674385932716043,
+      "submission_sha256": "f47d2b95784a1522c80cc296bad31b70f38f9bcc078d65615c04bc0f0a358841",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4071845283824511,
+      "submission_sha256": "40a0b9fb794ab7bd6af32df31352bbe0554351ddf74afcf4f28675f4563dc3c0",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "boosting",
+            "depth": 6,
+            "top_k": 6
+          }
+        ],
+        "weight": 0.9471293543930486
+      }
+    }
+  },
+  "Q1-15106": {
+    "seed": 15106,
+    "fixture": "friedman1",
+    "data_revision": "1a9600c0936b4f67ea32ae0d85d5df3ba215381b1028db801ebf8b89890b8f34",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7099533536411055,
+      "submission_sha256": "eb3c90f5559eaba87afa18a25f2db8c0b9304ff9f824db6947b4b74e967afad9",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.44152513078047184,
+      "submission_sha256": "71688666055d1de9c30caecc857b8416611fa8e158f119760b2cb0d1ac8f9bb0",
+      "selected": {
+        "family": "additive_spline"
+      }
+    }
+  },
+  "Q1-15107": {
+    "seed": 15107,
+    "fixture": "friedman1",
+    "data_revision": "bb19cdd3ab9b9b675d2ce3b54cd7e848d8b671dbe1a79e31b4aa51263e053ed3",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6984885668070359,
+      "submission_sha256": "1a6ee95db114d0ce704120c521dafb7f73fb423549bae5e602ad62fa35ad4867",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.9051520975710419
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.3907025324040467,
+      "submission_sha256": "65f885b245b5a2240118a430b10f3d64a33b21af3da14ca753cae9f14453e3f6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.9251886953404921
+      }
+    }
+  },
+  "Q1-15108": {
+    "seed": 15108,
+    "fixture": "friedman1",
+    "data_revision": "40be223b43623c7a0cd2deefc6a4bef08dac95c8fb7555e91f5ca7809685ae40",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7258696364124921,
+      "submission_sha256": "b67366b82f4b2c47384804a3bae86f3fe57670ec75f4ea401ecad9d0c2c22bf4",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.37816232872285044,
+      "submission_sha256": "77411e8a5e1c77269a041da3ce2e968878bedfc91e99d9915a8ae3a00138126b",
+      "selected": {
+        "family": "additive_spline"
+      }
+    }
+  },
+  "Q1-15109": {
+    "seed": 15109,
+    "fixture": "friedman1",
+    "data_revision": "ebf05809c7c3f9d1f05dcec65ab052dd9f4d733907c671cd29a150f43c0a8f54",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7312391327646509,
+      "submission_sha256": "a75dbc67dd6dbcd609e8bae69b7e9f5e71f473f93c64a2b6b9c26760f7b05b5d",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 6,
+            "top_k": 6
+          }
+        ],
+        "weight": 0.9488301389166566
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.41581830270443376,
+      "submission_sha256": "1f2f9e2c50f0b0ed49ebdfa16dbd82e972e18d0372e7b05ebec0d3b21d474e0c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "boosting",
+            "depth": 6,
+            "top_k": 6
+          }
+        ],
+        "weight": 0.9461782637238929
+      }
+    }
+  },
+  "Q1-15110": {
+    "seed": 15110,
+    "fixture": "friedman1",
+    "data_revision": "e55399b1f194ce3bcec30ba504ef602a387afe02122c2fc1081133f9ecb12a1c",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6381641600130812,
+      "submission_sha256": "87739c077f1fcfd4c27ddc057d17b059bf1304c98ac832346d3536d3d7d4fe5c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.8313849038260224
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.36775780094652794,
+      "submission_sha256": "72cffb8a68e2121ae48c8ea5b1c100726ded6b737ce730e10aa8d91f686f8fd9",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.9624045256771078
+      }
+    }
+  },
+  "Q1-15111": {
+    "seed": 15111,
+    "fixture": "friedman1",
+    "data_revision": "f0cd0b88fb022a87488f908135104e8c73796ad61edb231b75d6c9cd20d5fac5",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6180847545949627,
+      "submission_sha256": "46c552b71622d13ed88c22e0128f6e1de55c4f7e1091a91a92d1bc0ea8cb86dd",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4097915256450561,
+      "submission_sha256": "6a5266e8576d7b2b700d170a3025e85f662aa29342a954003737de3be41910b6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.9789444265158194
+      }
+    }
+  },
+  "Q1-15112": {
+    "seed": 15112,
+    "fixture": "friedman1",
+    "data_revision": "d52d26ef36ef398082062dc8efe194094b8300e141ff9c9d26c2eb1e37630305",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6819266655422452,
+      "submission_sha256": "2cc863b001138143972e830c4ab80cbabf9357afe08341a6525ab62ad10da559",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.3990662686310135,
+      "submission_sha256": "1c4bc3b1a71e8d6a060627c4b9394f5680662f4cdbc0bda48daceafb3d7ea3a5",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.9666172172495696
+      }
+    }
+  },
+  "Q1-15113": {
+    "seed": 15113,
+    "fixture": "friedman1",
+    "data_revision": "605dea1889215c96d25fd6f5656cf0106b1f4110621a5138a3c5419cf8b16c0b",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7508568462287417,
+      "submission_sha256": "ede86ccd61eeb1eaf5292dcbfcb2e7842abf58ab90590677e972887832a83a32",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.9169112481245466
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.41235007843872823,
+      "submission_sha256": "cb3aee753be41f4581878ab7a0d8890085499a25e0ff43ae27d9c1dbd8b67758",
+      "selected": {
+        "family": "additive_spline"
+      }
+    }
+  },
+  "Q1-15114": {
+    "seed": 15114,
+    "fixture": "friedman1",
+    "data_revision": "8f8c69edb850c284b7e5abb01c9cc4110434b0ebe7964926ef69015b47f19c09",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7164608781206803,
+      "submission_sha256": "b0fc528cc6d149faa0cb1805001e85a70fe5c0095e7bf85cb2078915af90c9c3",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.39525209679906553,
+      "submission_sha256": "80017eeb0270fd923374538ad53aa4aa7a7efa0ab6f3ea1ccc6dea272307b3b4",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.9596905138661785
+      }
+    }
+  },
+  "Q1-15115": {
+    "seed": 15115,
+    "fixture": "friedman1",
+    "data_revision": "52efb52d633fa908f8c6fabbefd5c0159a72277f5226de5fcd3a4ad259cac36e",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6861209695913546,
+      "submission_sha256": "6ea9ff299c2311ca15f3b23aa971b985e67d05c8079b1c81b4d9afd9224afcb9",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.43262344346987064,
+      "submission_sha256": "6b68abd74c45c500b66840a1fa530180180b1a4bc72d8cfa7299ec9652e6c3e7",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "additive_spline"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9281405678601546
+      }
+    }
+  },
+  "Q1-15116": {
+    "seed": 15116,
+    "fixture": "friedman1",
+    "data_revision": "9e9d5178b2bec6d66746e9a38e5bfa5cf365a007ea6d2a13f109dcb431b78cc0",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6686066931530183,
+      "submission_sha256": "01ee770f5576df81c57ef6c6c589a6169f43dd762b1601bc14c9e58b7d581ce3",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.8089245882757413
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4248193977412959,
+      "submission_sha256": "656ad48aa1ee639c95eff0c9c0e0b1a156d5f1c11f8b55f8b83ccc9744cc8131",
+      "selected": {
+        "family": "additive_spline"
+      }
+    }
+  },
+  "Q2-15101": {
+    "seed": 15101,
+    "fixture": "friedman1",
+    "data_revision": "06ecc893bd5d1a66c2310e0e3c5a453d4e2abfdd76ec4003d60eec80c01dc6ce",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 3.531409311196364,
+      "submission_sha256": "6ca5ef8dc731dbcc5b2aa7dd6d4a4e5d7bcf0f777c7491504d7114b20dced00b",
+      "selected": {
+        "family": "polynomial",
+        "degree": 3
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 3.1170465959124853,
+      "submission_sha256": "3aa91540d546abbcfd78ab906bc1a24f9078299ebafa40679bd5f0c64a0af438",
+      "selected": {
+        "family": "log_mean"
+      }
+    }
+  },
+  "Q2-15102": {
+    "seed": 15102,
+    "fixture": "friedman1",
+    "data_revision": "b88fc3af3bf75026c94d1df60567f815971cd55d3a2545bc0c3b3df074d99132",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 3.116577012157598,
+      "submission_sha256": "0205c5470fafab1a29533b19036bb25db596a9e22830a7700654aa70c13ec794",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 3
+          }
+        ],
+        "weight": 0.6439407834427311
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.9886985772297474,
+      "submission_sha256": "3bd511a007771144cac1f61f507ca61adc5b8e354d680fc6c196fa316fc6bb93",
+      "selected": {
+        "family": "log_mean"
+      }
+    }
+  },
+  "Q2-15103": {
+    "seed": 15103,
+    "fixture": "friedman1",
+    "data_revision": "eb86acaef66ee260656f99c44821c86c5c3433d36562203f99f157fcbc4a1e8f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.611337415605241,
+      "submission_sha256": "4a191d2e222177ee0df71a63686a7577a24834eb974d082f31ef00939baa5552",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.611337415605241,
+      "submission_sha256": "4a191d2e222177ee0df71a63686a7577a24834eb974d082f31ef00939baa5552",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q2-15104": {
+    "seed": 15104,
+    "fixture": "friedman1",
+    "data_revision": "ac2db7091ddc5bdb419155d69a06197b68cd4671b81927064a96ae7a8063046b",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.456925855402377,
+      "submission_sha256": "7ed2f44165ae800a5eeab1ace8c142fbd75b0beeb09eccdd76a11fb5f0a1de1c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 3
+          }
+        ],
+        "weight": 0.6497347898774346
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.394839359426518,
+      "submission_sha256": "9528a83cfda2f935bc6bff38e42238742ce3ebe01b6b652f961e891ae93e3258",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "rbf"
+          }
+        ],
+        "weight": 0.9171693645486301
+      }
+    }
+  },
+  "Q2-15105": {
+    "seed": 15105,
+    "fixture": "friedman1",
+    "data_revision": "e170b24938866d50e7715124fda62cf63516fd22ceabb1c2d47651adb9e6b8c5",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.716807328703557,
+      "submission_sha256": "1067a74a89ea0b2982737be05f3fb436a3d6efefed6adf3991427189013a5e0f",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 4
+          }
+        ],
+        "weight": 0.9379132449997257
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.6915666850153355,
+      "submission_sha256": "47b6324346fa5a8682475b780f46016410ac74f5a579e03b1b203e1e6d301cd4",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "polynomial",
+            "degree": 4
+          }
+        ],
+        "weight": 0.941309811985234
+      }
+    }
+  },
+  "Q2-15106": {
+    "seed": 15106,
+    "fixture": "friedman1",
+    "data_revision": "8f0f023e41a496bc72567548e4ed52a3e108d83fbab181c50df1e802cffb0935",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 3.2394435626898406,
+      "submission_sha256": "d7a3789271e64d1698a0b90b03bc8e209614feb2796fcfc8f4278bb1ed4b3d3c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.9783851301015263,
+      "submission_sha256": "6f040c18557ef5fd6e86a97a3a6d4b0e9bc922d274119bdd8e532f50ce6d1968",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "log_mean"
+          }
+        ],
+        "weight": 0.524703559670161
+      }
+    }
+  },
+  "Q2-15107": {
+    "seed": 15107,
+    "fixture": "friedman1",
+    "data_revision": "eb6992cf16d31cb653736c0173bc40ec2788dc9cb7efd742900834e4ea8addb8",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.4737081025514005,
+      "submission_sha256": "a3030957efdf865a6c9181d2289ad46363a4f951be804c820fccd975a3a18e1a",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "polynomial",
+            "degree": 3
+          },
+          {
+            "family": "sparse_poly"
+          }
+        ],
+        "weight": 0.504677106642974
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.344967796369238,
+      "submission_sha256": "ca4e419e316186ac2345e96dccc66a94ba66a3e38d5743e4e86e514e537eab03",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "polynomial",
+            "degree": 3
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q2-15108": {
+    "seed": 15108,
+    "fixture": "friedman1",
+    "data_revision": "2bdfcfc1fa79ac8b973f8389fe0e5cc1d63a6748848409d07388fc3413f0efa3",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.56856964291939,
+      "submission_sha256": "0e17398975e352130e385988c08cd52a45df88c3230def55e2e2cfc052d63204",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "linear",
+            "strength": 10.0
+          }
+        ],
+        "weight": 0.8434588076240472
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.466988771736524,
+      "submission_sha256": "81b16c5573be4082e0731a2a9bef598ddf691475139bd0a743af2f602045f887",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "huber"
+          }
+        ],
+        "weight": 0.8047345514665581
+      }
+    }
+  },
+  "Q2-15109": {
+    "seed": 15109,
+    "fixture": "friedman1",
+    "data_revision": "4b2c1ccbcb864d11da08944ccd2e4786919906d0244028fc2416269d106e2a12",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.772050381471212,
+      "submission_sha256": "d64238ac5b41e4b7777b07c19a4160d3de91356b34e6ad5ce45eae433dcec273",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 3
+          }
+        ],
+        "weight": 0.8262899196236644
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.7413984072776763,
+      "submission_sha256": "98129d43cb81aab6983c76b8182177b98fec80f7b2d211dbf74efa3c6317da48",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "boosting",
+            "depth": 6,
+            "top_k": 6
+          }
+        ],
+        "weight": 0.8678322154488821
+      }
+    }
+  },
+  "Q2-15110": {
+    "seed": 15110,
+    "fixture": "friedman1",
+    "data_revision": "2707c8a19eec2b8b00b442a96e9994eb35cdb9c9af8422fd42c3b43c314fbd2c",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 3.769235976083778,
+      "submission_sha256": "064abcb4b5261078837f14d35dab6d12fb32a83a22ebdfbd263bbdacd51b0dfc",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 4
+          }
+        ],
+        "weight": 0.8027824640142711
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 3.7512431075731145,
+      "submission_sha256": "12d6db524e9b464514caa6299c30b7a71fbbb1b0d75dc4176cb64dcbf936cb8b",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.6652997154608771
+      }
+    }
+  },
+  "Q2-15111": {
+    "seed": 15111,
+    "fixture": "friedman1",
+    "data_revision": "bd13a6817e51c1f6b97713f8afdcbe7e143a094c2944130c1f4cc2cbfc53c9b5",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.5964511970692543,
+      "submission_sha256": "f10e2e72e0ca6e2e9e7ea66b9e8fe4ab806ba81c986ce5ad3d53e5d866b6c1a6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "rbf"
+          }
+        ],
+        "weight": 0.8495398942994907
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.5964511970692543,
+      "submission_sha256": "f10e2e72e0ca6e2e9e7ea66b9e8fe4ab806ba81c986ce5ad3d53e5d866b6c1a6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "rbf"
+          }
+        ],
+        "weight": 0.8495398942994907
+      }
+    }
+  },
+  "Q2-15112": {
+    "seed": 15112,
+    "fixture": "friedman1",
+    "data_revision": "9c08dff64836aa86eef8f00b07c37bed44c640aff7704d24748edef18d9b3b70",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.2367988928013296,
+      "submission_sha256": "69a9eec1fba01330b6fb0472a1f409117e9bca8786dcb2e70dcff39a40df429a",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 3
+          }
+        ],
+        "weight": 0.6972900593646586
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.887469512706739,
+      "submission_sha256": "a96f324daea3c87961b6d206d154d3940fbcb4b2d2bb741e82a94e0058338b54",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "rbf"
+          }
+        ],
+        "weight": 0.8183478062013293
+      }
+    }
+  },
+  "Q2-15113": {
+    "seed": 15113,
+    "fixture": "friedman1",
+    "data_revision": "51be0b08109f98880b38dd20ab037f2b1ed51bbae13e1a2a4dbcde48ab512b06",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.5080992231174797,
+      "submission_sha256": "2c7cc0fa68556e7b66659b590756fb6f50818e4e25d9b1b3cf92b54232fd8de1",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.6214170244445839
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.411657226893688,
+      "submission_sha256": "881b20110182cf82fc1fbe5b652735832d5866312bc88aeed63d6792767a45d2",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "log_mean"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.6734269766849442
+      }
+    }
+  },
+  "Q2-15114": {
+    "seed": 15114,
+    "fixture": "friedman1",
+    "data_revision": "f6e8d7c76597905a9f9192c4427f6c39ea5863b482c891aaec27b353af210e7f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 3.170365239624247,
+      "submission_sha256": "d4cab0474a6ef69bec56b98941df11e405f54bcee68d6b479f9d1082d5438479",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "polynomial",
+            "degree": 3
+          },
+          {
+            "family": "sparse_poly"
+          }
+        ],
+        "weight": 0.504385632007834
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.8088174051723684,
+      "submission_sha256": "f485792cf18bec116af7cf632ecb2ddf5aeeeabca0d660f562c7507a5d3dd743",
+      "selected": {
+        "family": "log_mean"
+      }
+    }
+  },
+  "Q2-15115": {
+    "seed": 15115,
+    "fixture": "friedman1",
+    "data_revision": "89a6f3af613bd49c9c1e964d3b7f6aad05e5fc7c6a7355a157fb880b80133e21",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.627174875057128,
+      "submission_sha256": "6cb55adab4239ddebc6ae48d12437fe58f499d8135f81bb1e0a5b78f8cefdbc4",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "polynomial",
+            "degree": 3
+          },
+          {
+            "family": "sparse_poly"
+          }
+        ],
+        "weight": 0.5385238177298186
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.308044190967075,
+      "submission_sha256": "5c792339380f892bfe86961f6c3ce2d293b74263b683c2f5564265eb473f6214",
+      "selected": {
+        "family": "log_mean"
+      }
+    }
+  },
+  "Q2-15116": {
+    "seed": 15116,
+    "fixture": "friedman1",
+    "data_revision": "00dc9a0310d033c5562e5f2da8d18898f0df02a2e2b314c5c5bd02c6868e77d6",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.973078272895558,
+      "submission_sha256": "6ce515bf737ec444fcdac2933c05746c36edcf93efb575691e78026328b5145a",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "polynomial",
+            "degree": 3
+          },
+          {
+            "family": "sparse_poly"
+          }
+        ],
+        "weight": 0.5154105100875528
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 2.834682643656418,
+      "submission_sha256": "7908166be913e397b85501c696e534e15905d42392b5d9ff490d9abafcd22b05",
+      "selected": {
+        "family": "log_mean"
+      }
+    }
+  },
+  "Q3-15101": {
+    "seed": 15101,
+    "fixture": "diabetes",
+    "data_revision": "f48f57d43eb882544f9dfe5c806b780a4195b632a2183b52124d0814e8cc05b6",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.564837986820237,
+      "submission_sha256": "524f3b19ab584b9aa0babac74606e64e7037d66f8d29ecdd4bffff7d58ab5ded",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.6984748660120292
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.440917348542342,
+      "submission_sha256": "eb5304bb113242076f377f34c031bc89a4a0604a009d8dade099cc1949cfcce1",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15102": {
+    "seed": 15102,
+    "fixture": "diabetes",
+    "data_revision": "bf1d5bef24387c777a95dfeee66f6ecf82f096aa81d7dd5e3c5dc8ce58a0bb56",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.7117218141811024,
+      "submission_sha256": "e2e2a4c8e83e9bcbf8b48b310197ad7e5445e241e37b84646475fce6d6eaa545",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.9070146315819256
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.5988986001814998,
+      "submission_sha256": "efe5b5fabd4bc852ca78c285144b0c8669c715af12ab66ff4503c77c6a263e2c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.9237501139200184
+      }
+    }
+  },
+  "Q3-15103": {
+    "seed": 15103,
+    "fixture": "diabetes",
+    "data_revision": "fa893bbbc601e2e8ac406801baaa47ad27466b08fbea7a598086a01b3ef9b0e4",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.4546373339140601,
+      "submission_sha256": "f582b53ad133b1c7449070ada3a53948debafc2c959b0f3162a0d6a9b8bb9b38",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "trees"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.573118342742344
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.3814296866876135,
+      "submission_sha256": "49d069eee10972951691f9016edcde61f5947da5718ce08060d47caad7716344",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15104": {
+    "seed": 15104,
+    "fixture": "diabetes",
+    "data_revision": "c7f6734ac4ea6aed71d7e3fb395e5dfc0c39e43c26276de5c0d1e0c44abf0c1b",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.4835280089591774,
+      "submission_sha256": "10a671ac2e9e620e3ce42118b0c6cf2895e6cce81978b2714a15fb6f8a7e7987",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.8875654290539263
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.3691489428482835,
+      "submission_sha256": "c3d3bedffe9a6312bd1ac522ae581015e91d499acdf430c0d464efd63d7d44ce",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15105": {
+    "seed": 15105,
+    "fixture": "diabetes",
+    "data_revision": "267f6d4d45096d86ada2dc9789e7933ed3a3a1bb05e5b2c5f6ffd374a1d98484",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.54668094334632,
+      "submission_sha256": "cc761d9dcdd8dd2704cbfff04ac0fa9acf5966d7e19086a0032857405e017ff7",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.4382907340767874,
+      "submission_sha256": "bd0de1e174ae6666196e45e56b56fe189b2395432b44ed79c5762d13e9554e08",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q3-15106": {
+    "seed": 15106,
+    "fixture": "diabetes",
+    "data_revision": "b28361e6f822de17af17a6f9d93d51ff583b9e7882f1d56dc7d2f09588263dac",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.5487976208752583,
+      "submission_sha256": "67886645f97b8044fb6839736bb928ce4efdcfcc505bcf0a34ad20900e39a559",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.683207794541851
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.4932815739889715,
+      "submission_sha256": "dbfbc20bb51fae9f086e1081b662588844b9472fe1e31e59aa28c6a768977f32",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.777458151839044
+      }
+    }
+  },
+  "Q3-15107": {
+    "seed": 15107,
+    "fixture": "diabetes",
+    "data_revision": "76aa7034f5197a4c049d663229747f0d82a654f56b04456023e1337e76d86312",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.5207638091776134,
+      "submission_sha256": "6603c324ff9d7177e6e38220fa2b36e182aa1db40ad5cbd8a13fac31179c5cc5",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.8862536479159375
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.3909937345140506,
+      "submission_sha256": "35035342909224f8713f729dd93ec816e4bb68e99d60688ed32de153f740be84",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15108": {
+    "seed": 15108,
+    "fixture": "diabetes",
+    "data_revision": "8471a6f8eeacfdf8aa3cb830082e6ba52af0ae718ba228f0ac3f9d16259724b8",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.5832182667878052,
+      "submission_sha256": "eb0a79ceb7286195a258588429fbb092cf7f748c6f6779743d48e18bb87d37c3",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.461065281282856,
+      "submission_sha256": "bdd2b1c22ce0323aa5a667703e5c536bc4860a229c3a77ea52f66a32278b4951",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.7646785252284062
+      }
+    }
+  },
+  "Q3-15109": {
+    "seed": 15109,
+    "fixture": "diabetes",
+    "data_revision": "17540241128fbb3657ea125c1ba12eb2e6a26c4119aee5d82c231845c50f6ec0",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.5681382840310982,
+      "submission_sha256": "24b55d296fd63c9edbb33f158a12bbc6097c6fb77fb6e878e7c4011097b67b99",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.8067395944468884
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.501338674255978,
+      "submission_sha256": "48fb24a67c0df5fddc597bca16ad2c951c6e2ca5e2bf53af8c6b731aab47745f",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15110": {
+    "seed": 15110,
+    "fixture": "diabetes",
+    "data_revision": "cdbb43ceed4b29031a60807aa0220d93e5e6aa5791970fe22afdfafc7a0680ef",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.4804483231453094,
+      "submission_sha256": "aa0183c455a616ade4aa769cc03c330553f33df63c26706ce52ed2971a66eae1",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "trees"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.5490047897709625
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.3863631842664474,
+      "submission_sha256": "8453081664169d648e03d1acf6269acad55119148a61accc2e423c97c5c7b1ec",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15111": {
+    "seed": 15111,
+    "fixture": "diabetes",
+    "data_revision": "f4d7ca302632e313f528ec7ff199a0b6b189b6698cc06f1c38b8f2242cf14f84",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.626629422644493,
+      "submission_sha256": "26f62e05e075d19bfe29968203e38c97e767d9f7733ef5ef04a63bd9718ae259",
+      "selected": {
+        "family": "linear",
+        "strength": 10.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.4904288224096678,
+      "submission_sha256": "071ffdddaad8056d726121a93b29224d2449e73398c02132d5f4613ccac49163",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.8806354708384901
+      }
+    }
+  },
+  "Q3-15112": {
+    "seed": 15112,
+    "fixture": "diabetes",
+    "data_revision": "1e1335769205631f5193956c7cdec0a54659e55519aa03030bc30f6ff3c39e2b",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.3803910335781,
+      "submission_sha256": "0578c4da99c3a286d515a3aa783395b5562f9b3904f26aa2cfa1a73e579bd5a2",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "linear",
+            "strength": 100.0
+          }
+        ],
+        "weight": 0.5252144381693113
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.2458299137878945,
+      "submission_sha256": "d303d3325f03e538116cdf2f879eb3dcdf2b69423291dae08a0ceaadd157dec6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.8954003106531906
+      }
+    }
+  },
+  "Q3-15113": {
+    "seed": 15113,
+    "fixture": "diabetes",
+    "data_revision": "c2a35c98e77192c0a34d7ccafc9dbf916ba963e05e7fe42b4c872574b2025dfa",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.4767456228251206,
+      "submission_sha256": "4e3ae43be5ef6a79c70bd78d673eb4347e04a29f81a720fa052cf818921e5dff",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.5458153715776827
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.3669616359570946,
+      "submission_sha256": "8c7c390ce0c9193c64cca4f4187395a8fc74f9bda2327de6afceace003963407",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9297710248597228
+      }
+    }
+  },
+  "Q3-15114": {
+    "seed": 15114,
+    "fixture": "diabetes",
+    "data_revision": "d458e95036039bac98562a4a6718cf93a41b227fab45acd1a6e7612d16877cef",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.475583513537234,
+      "submission_sha256": "b47b0d298e4909b008b78b952195464b4594f193d98e24d381e9754cedad2be1",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "linear",
+            "strength": 100.0
+          }
+        ],
+        "weight": 0.6155673710175672
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.3567329530942847,
+      "submission_sha256": "7cb8516ec5238b03ecccae92bbbb3f7d31db395ffb889d7c5feae386fbd2e651",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15115": {
+    "seed": 15115,
+    "fixture": "diabetes",
+    "data_revision": "3d2928964d3a837b74bfa52f3b8f74bf4e219271d8831ff24e91d4afd913bdcb",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.3557419271072848,
+      "submission_sha256": "acbe698a24729f44678cab6d1e63dc164154de59dfa69eb52fd59bce62b2f53c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.8249159098395918
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.3023775595758822,
+      "submission_sha256": "c4e477b547f6097588dfba12a333b931f2e69422c05ab0de951008eaf2b7a9cf",
+      "selected": {
+        "family": "sparse_linear"
+      }
+    }
+  },
+  "Q3-15116": {
+    "seed": 15116,
+    "fixture": "diabetes",
+    "data_revision": "11bd4e405e005a4d34dd476fe83afc86718817588537e7867cfb1cd50ad5a1bd",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.3761648001149092,
+      "submission_sha256": "486a181ba93d32f494865233a6d768fbbd8cef75084e7cc74cc6562a144b8bc1",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.731183947479208
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.367095599790669,
+      "submission_sha256": "ceb9facb03055fed4b06a0f5149ca4a0f7909690d8bd1c6d983b9168a6d7aa3d",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_linear"
+          },
+          {
+            "family": "linear",
+            "strength": 100.0
+          }
+        ],
+        "weight": 0.6140887433371192
+      }
+    }
+  },
+  "Q4-15101": {
+    "seed": 15101,
+    "fixture": "diabetes",
+    "data_revision": "ffeb3c213e998db270a00a3ae741f221e671799f25ae43aef79701badbf498f8",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7659611774485235,
+      "submission_sha256": "a65b1a651801b6577891f35f41ef62e629e6a301dce479d70bd77205e7fff0ed",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6688169632683146,
+      "submission_sha256": "9a6066a8ba010c4f9e13179af3d1f931a303fddcb93e3a4d73d8a55dc0fa2d20",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.9164866290932164
+      }
+    }
+  },
+  "Q4-15102": {
+    "seed": 15102,
+    "fixture": "diabetes",
+    "data_revision": "d45c485fbf0c1bcf45118a8f6c346897b100ed7843609170819cf6fdf61d2dcc",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7493076305364922,
+      "submission_sha256": "a8bf0206645f4a5419c7e98c926e751d0c6daa9ba69536da689434b7c00902a4",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "linear",
+            "strength": 10.0
+          }
+        ],
+        "weight": 0.5094204451309284
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5690401774571993,
+      "submission_sha256": "590c730311fb728d058bcf4f85764f4bd3bf8fdfb4a770a78a6982f915de3602",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "linear",
+            "strength": 100.0
+          }
+        ],
+        "weight": 0.9035734960393367
+      }
+    }
+  },
+  "Q4-15103": {
+    "seed": 15103,
+    "fixture": "diabetes",
+    "data_revision": "349e1d8b5dfc984038daba3ee6e0ade0b2f53aece06cc9fce106e772aa5206bc",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8138181646445654,
+      "submission_sha256": "717e94e6869ffe617876958a1b970eb7d7f60ad488dd7e35d7cc22bafb7b2fe3",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.9285236415159377
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6098977984700792,
+      "submission_sha256": "49b4ee91dc0643e0ad4a4748f5f53f61e676bbaa14f8886363ccb92fcd3275ac",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9909972254399312
+      }
+    }
+  },
+  "Q4-15104": {
+    "seed": 15104,
+    "fixture": "diabetes",
+    "data_revision": "46b63a92fca19d6e6ed3602c0e102b86e983a136e7566976b610c81304a42bda",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8885092850487518,
+      "submission_sha256": "e553ab56b3aaa573df5e869f2dfbdd884b4e6de0f1d2b6236a80e6c92c97187c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 0.01
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.9081209952694046
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6259158777306727,
+      "submission_sha256": "de1ba90895db93cc9e2d2b1d2352789fc618c4a21d6ff90040ebcd0be48ac09f",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.9557776985299423
+      }
+    }
+  },
+  "Q4-15105": {
+    "seed": 15105,
+    "fixture": "diabetes",
+    "data_revision": "d80113d4bf98beb0230c1f279c3b58b2a5a17e6a71073fbb628db4b234a88653",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7840942949947385,
+      "submission_sha256": "aa208b106023d8261af9a3137dd842db3d7eb794dbdf833cddeddf488d4694d3",
+      "selected": {
+        "family": "linear",
+        "strength": 100.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6226205327518611,
+      "submission_sha256": "c26ea665dd2c21eec1948d7cf99b30b22fc8c228c467bbe4bdfcb5ca58e8f047",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.974016801332719
+      }
+    }
+  },
+  "Q4-15106": {
+    "seed": 15106,
+    "fixture": "diabetes",
+    "data_revision": "b8ae5c8fd6c50349e9a6c31a3f721060b54ec246e578d70442f67a5d819215c9",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7617157489740017,
+      "submission_sha256": "90bb1421167459aa6ef026e49fbf32400bd3692bb48eb67d21d00e1c2d93bffb",
+      "selected": {
+        "family": "linear",
+        "strength": 100.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6513038107164361,
+      "submission_sha256": "a5668511304148bec48acb6ece959a23af1257a6f3b1372ff1f066ec5552fb18",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q4-15107": {
+    "seed": 15107,
+    "fixture": "diabetes",
+    "data_revision": "05d251199b21d8444a6f3f26f010947262255a72ef32b5d3bddfa3c8e3090f75",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7382385058880538,
+      "submission_sha256": "5c20eca44729d7dc5fe621547bb2768a13a2d741c0c9e6b65ccb60c24a4fe7ec",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.9616410047820999
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5890066259066811,
+      "submission_sha256": "33d0c017fc873c13ee2902bda75acac140de2c4929491c18373bceed87e0fe40",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.9788199744654703
+      }
+    }
+  },
+  "Q4-15108": {
+    "seed": 15108,
+    "fixture": "diabetes",
+    "data_revision": "c8c7c65682252d97efa13e213506c9377a279e870dff8c0a5fd95886533bfa5e",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8234821923048431,
+      "submission_sha256": "05cc19750fd52cea5ec139ddf8d2ba87d5ed42494305e2dc674a6a25bf7d9066",
+      "selected": {
+        "family": "linear",
+        "strength": 100.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6320108679820524,
+      "submission_sha256": "b55e9301523f183832c8604c977867c4503d236b6e404cd079a89f84f5c2e180",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q4-15109": {
+    "seed": 15109,
+    "fixture": "diabetes",
+    "data_revision": "a7c48b143c17994221ebbce27528e059056d5fd8185e0dc83a254a72bc22bb2f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8112949593120222,
+      "submission_sha256": "5109a30f4d267be76494c85a87a19024ce399b1a53a531108d078e457a7587ce",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 0.01
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9828635797676891
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5969638779769837,
+      "submission_sha256": "1dfc5482636eaabdccb34b4a77e432d613d47d4fe9e08c64784f40fa8c17b4fc",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q4-15110": {
+    "seed": 15110,
+    "fixture": "diabetes",
+    "data_revision": "8c8ddf2e0977ea4bca248ac1191fb5e097c52d205afdfc557e87a07bf387b56e",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7397035981758545,
+      "submission_sha256": "d7cde6bfa75dd4e07b0227eb224038ae20754bfc46f7a1c501e7509fd5e7d7ac",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9582576521172206
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5877231732621794,
+      "submission_sha256": "ac4bb124e9394197ae4bd7f7a2072b6de7d7cbe505c26c4af38f845946a0d249",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q4-15111": {
+    "seed": 15111,
+    "fixture": "diabetes",
+    "data_revision": "3cf38278096331e45a04c9fda9f6a35b0c8401cbea31b454bf9107950c5974fe",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7156308715067925,
+      "submission_sha256": "e171924b0b87d6f8e0f2b60a70c719ce13d8275c1c579c125c05c3c74b506cc4",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.6582009049438396
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5884526478908025,
+      "submission_sha256": "51fbc1ecc09a7d1cf0bc345a7d0888c137cdf8d94e1f74c97430cca8f161f9ad",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9870433557636339
+      }
+    }
+  },
+  "Q4-15112": {
+    "seed": 15112,
+    "fixture": "diabetes",
+    "data_revision": "1fe8fb9b6d89097feb78488cb6075554f137cde6d095571b5f93da1a8d7924b3",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7650987139084873,
+      "submission_sha256": "8ae00029b66c4a7201d104ef963074d53b819f10f4b705e0f57742397da49b34",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.93472601280139
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6537451798878583,
+      "submission_sha256": "f5ddc9d49bd9a88dfbe28da66972bc5393506e6b3e46b49255cda9382815f71e",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "huber"
+          },
+          {
+            "family": "additive_spline"
+          }
+        ],
+        "weight": 0.9372634753027035
+      }
+    }
+  },
+  "Q4-15113": {
+    "seed": 15113,
+    "fixture": "diabetes",
+    "data_revision": "4fa4263293ee8d8d44e7e2e3151d5870fc13e1199b323b8aca73da06835203bc",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7752017236236632,
+      "submission_sha256": "d72522e6c3f6daf8d42ecce8e892452d58c987bcfcbc9b5f9f1f9a321a9e015f",
+      "selected": {
+        "family": "linear",
+        "strength": 100.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.606551104998918,
+      "submission_sha256": "33171fc33b2ae7d30124b2fc30c40c59c903110754c7a80e0ec1628992165243",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q4-15114": {
+    "seed": 15114,
+    "fixture": "diabetes",
+    "data_revision": "8ac7d0ffe6bec39478187f5ab0737c09f7facdd9d7f38afc9556b491493aa2fc",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.907387223234288,
+      "submission_sha256": "b33a0659ab0530bfe7f71ce403bde678ab50d4dbafe6d24f10edd95e2f0268ca",
+      "selected": {
+        "family": "linear",
+        "strength": 10.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6216437155554847,
+      "submission_sha256": "ad8d8bf32813a295fc8dc993e48a62a133cc760704b5e17e996e211e3a8028b8",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q4-15115": {
+    "seed": 15115,
+    "fixture": "diabetes",
+    "data_revision": "469775bc98b2dbb1618196711fcdbc13c97395cf8797a5bf9a5da358acec7e5f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6910664600338079,
+      "submission_sha256": "97df639556f59b0d2535260710e790be88ef31d664569d259d3d71b305c890ed",
+      "selected": {
+        "family": "linear",
+        "strength": 100.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6096019722091076,
+      "submission_sha256": "6cd5dc2a1862ea605a54b8f02b762e32a6c2cbf0c6d861700202593d384cd064",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q4-15116": {
+    "seed": 15116,
+    "fixture": "diabetes",
+    "data_revision": "e6a405b376ec934c3ff05d0a566b8a93c6f0f8a20f276f79d086fe3b0c1e4fe9",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.6685145236753585,
+      "submission_sha256": "c1d5ce07a15300b47ba9f03584e5e8029680819bc942227768d6e2e01d1bab21",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.8550021181042957
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.584935124395423,
+      "submission_sha256": "33156ec1d550d9bdea3ec001cc029aed29c22c2a1cfe651ca54d6b53e1274cbd",
+      "selected": {
+        "family": "huber"
+      }
+    }
+  },
+  "Q5-15101": {
+    "seed": 15101,
+    "fixture": "wdbc",
+    "data_revision": "3b68da9f9752a995cd6af1052c31f4cc52c256f5f6365327641d69a9c92cd3fb",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9147425608099765,
+      "submission_sha256": "54621f019755188c4a831bcc870a6c0c69144411368b20b316e88764c9b9ac3a",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9461044573404124,
+      "submission_sha256": "ad31faa6e0518924a9f4c49fb8ca446063354f2bb012d693bf08debe9f1078a0",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15102": {
+    "seed": 15102,
+    "fixture": "wdbc",
+    "data_revision": "0b97b9a196a592a0fdb3c04782d49776aca9c887125f4984a03b788cdae4645f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9555988134964775,
+      "submission_sha256": "cf8776809c72a10e53be4105f214cfdf771bd07a7b136cf3eeed22d2db994afa",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9675874428377209,
+      "submission_sha256": "48b09e536dc731e77f5cb02278938a1e114599eb5257aed3bd813e6ea209baf8",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "gaussian_nb"
+          },
+          {
+            "family": "sparse_pairs"
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q5-15103": {
+    "seed": 15103,
+    "fixture": "wdbc",
+    "data_revision": "f4bc0878916b08b0fe932a7fd485497fdb1dc729a91ac5d861c2f313810edfe8",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.942037037037037,
+      "submission_sha256": "a6079329a7580f985636b83df064a1fcbefd3d12be6f57c610fe19a173e1a36d",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9577469135802469,
+      "submission_sha256": "49ba9c230fd4b29b78e11e74716c0cb760e11196b7a0cc56022dbac7828e61ee",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15104": {
+    "seed": 15104,
+    "fixture": "wdbc",
+    "data_revision": "6da2568c56bd6e24e0147dc4fa531564baeaca38e119c579a11262443db1388f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9342263650112659,
+      "submission_sha256": "39f99f74ca0ecfc509a3d645412bfff2ce6463f70cbe6512c3580b109292c1bc",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9595049229914503,
+      "submission_sha256": "90424071209c16b36a928e96a4c27957152d22d5b851f299e066792a6d0d9502",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15105": {
+    "seed": 15105,
+    "fixture": "wdbc",
+    "data_revision": "b7ce89f40dca1395ab5267b7f28b335f41c8be4e7946e0b8e4ca9361bcf383c6",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9546998517786561,
+      "submission_sha256": "b80fb6242c171f2dae25ba2f4d40e51c93b98443c9760ff06dc3634478e87116",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 6
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9728569664031621,
+      "submission_sha256": "735c2b0623ff33fbfcff3cd505643a745e19744da2868d256bdd92f2789a0b2c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "gaussian_nb"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q5-15106": {
+    "seed": 15106,
+    "fixture": "wdbc",
+    "data_revision": "fb0f03e379c6a02ae0a3290863be127d7f4fac944e6498da936154531f4d0f91",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9301521651902837,
+      "submission_sha256": "92ba4b8fd559d1f8b8139c531024853147e8ea41396a6c6772e8f1f86a9fed36",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9547825550171302,
+      "submission_sha256": "732f10a7711873ab77c28b273bdb607effe75512829529c6b112bf90f69334b6",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15107": {
+    "seed": 15107,
+    "fixture": "wdbc",
+    "data_revision": "e77d8cd0d13d3ed70cabcb0a9330fec6b197acce5bc8eb28575c2770b469101b",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9337142857142857,
+      "submission_sha256": "e7bb5b44fb90323aee6c75a87c1b63972479d1dd65a3e79a8040c8944e64d451",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9583011583011584,
+      "submission_sha256": "3083ce0f061b6088f7df0bce461c64103632ceca32c29c90ed62d792b79d709f",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15108": {
+    "seed": 15108,
+    "fixture": "wdbc",
+    "data_revision": "ed6ec97dd6c21449051e6201e8c80d17f91d7491b998ae689114347de9e7d890",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9375,
+      "submission_sha256": "2277c619bfd6f47daab16e156f6ddb6ca361e7fffe5d9597a37102d90c511929",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9747406126482213,
+      "submission_sha256": "e2f63d187587fa1a221aa96e5303a6fdfb737865d3c1a0ba4ed4d43834188388",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15109": {
+    "seed": 15109,
+    "fixture": "wdbc",
+    "data_revision": "913db9cfbf58abab4bec9182f0449efd967b46d2689eb789a4d49252ccd19533",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9416687252964426,
+      "submission_sha256": "1805a73dbe9e30598cec8f051dd89b8d50271692b0e1dccd6cb60030652873ee",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9722084980237155,
+      "submission_sha256": "33da3c805ee7ec96ee96380241082ce39b2a86e244e3c02355f162c744c69bbb",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15110": {
+    "seed": 15110,
+    "fixture": "wdbc",
+    "data_revision": "094f4d056ab52f8af79c9f5a3ad655fbf687f966e316d8ba2fa50d73ba1e8a88",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9327448378036359,
+      "submission_sha256": "ba81f55c2e9ee91e0f1547882fcacb1f281d6b1f4d483be60f37cdd643d98c12",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9622519213555973,
+      "submission_sha256": "9442ee96669aac006013ee7d752cac2c4f20dd479d1fafebcdce853885c63e7e",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15111": {
+    "seed": 15111,
+    "fixture": "wdbc",
+    "data_revision": "88e6117c3dc1c50dfc5c986ea11d8672c376e52f6a44d8e38d64fd4ff91f3392",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9182312252964426,
+      "submission_sha256": "ebab7ba42ffd3379433beaa9a9f5f822426222255af453859d7e612ce06f56c7",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9426877470355731,
+      "submission_sha256": "8b88e86be80d1e9fb0d0781ad1918d0ec629422c9671eb82aa7348ece6735b20",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15112": {
+    "seed": 15112,
+    "fixture": "wdbc",
+    "data_revision": "6c31e58999fe20ca5bb68135e36e90500b9273c96c61887f4abec1986af07163",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9362471042471042,
+      "submission_sha256": "ec2ee9a395a27aab4d138c0d73749fc7b0401b3a6329e9513a8d8d60dce1f26d",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 6
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9579922779922779,
+      "submission_sha256": "3ab7ca57700b2a425938e45dbed9c382101514225e0082eebf7c6b9083aee837",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "gaussian_nb"
+          },
+          {
+            "family": "sparse_pairs"
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q5-15113": {
+    "seed": 15113,
+    "fixture": "wdbc",
+    "data_revision": "4ba5e69cc19853ddb8ac82eca5af735858ed0977b858f0316ad1c5e5e1981ed4",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9351771823681936,
+      "submission_sha256": "2f89400514d1f2a510623e9e8157591c42a8e9dcd128221d9befe3ec8cc89083",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9546548956661316,
+      "submission_sha256": "ab006375201ffcd328258c985ec64113bfb0be1e5f3c92d68f530453389297b8",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15114": {
+    "seed": 15114,
+    "fixture": "wdbc",
+    "data_revision": "65d3b0029e26ba74e0155fef8c871954ffd738e70c447d0fa533aded2e1c4996",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9509431632243524,
+      "submission_sha256": "c1ad878ef078c551faf690be5e40916292867b770f9a6db6606c6c219418f0b6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 6
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9689111172856658,
+      "submission_sha256": "b5f56d390bb86c386346b6439ac0568de487d3f12a33cd5f54782df5fa1a825e",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15115": {
+    "seed": 15115,
+    "fixture": "wdbc",
+    "data_revision": "4d7d80efeea85b81bf6f4c3e70d953587bd2ff75e37375b04e7f0730ccdbde56",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9187953667953668,
+      "submission_sha256": "ed2efb13f0423760c79b25106b4fdda816ad717b698dfb224cfc08cc29a78be2",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9587335907335907,
+      "submission_sha256": "43fa1da2f63370d0e33f20c97788161ae5c52849edffcf8b33a0334dc7c8fc9e",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q5-15116": {
+    "seed": 15116,
+    "fixture": "wdbc",
+    "data_revision": "fd135585bbed4d89b9b7fe9a9963c256adac281cab4213a88b6f00c510300551",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9374054754776382,
+      "submission_sha256": "4cfdf97807db276cf9d56edd781300e5b538b4f14d595c873ebdd4f0ac0ea7db",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 6
+          },
+          {
+            "family": "boosting",
+            "depth": 5,
+            "top_k": 25
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9654310318219699,
+      "submission_sha256": "26f0a02b9d7a7c62f73fbbd8edf0b29b4ef6e34219ae9d48deaf4088304156f1",
+      "selected": {
+        "family": "gaussian_nb"
+      }
+    }
+  },
+  "Q6-15101": {
+    "seed": 15101,
+    "fixture": "wdbc",
+    "data_revision": "8c8f7880a845a115d53e93211347e17e6ad2343f4765f82f5489a0cbde23d1b5",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7669287294563842,
+      "submission_sha256": "bae9455cc38ee8dee247dc944d2fa5c6fd64047b8480bf5b375a8a6c6e8ae448",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9039783501896335,
+      "submission_sha256": "9f176bdd06bae4a86943c0b7d93e0fa0681db4b2c7f0d13954f023061f88994f",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15102": {
+    "seed": 15102,
+    "fixture": "wdbc",
+    "data_revision": "7dc042725d5de32f20bd2d1984799af7ad80494e26da6d83e40fc0ae796b316c",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8540218078381796,
+      "submission_sha256": "a49f7f0046a187c5aaf1c85df8995d042715f4ff0257d885be8bb9d25fdc983d",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9160082174462705,
+      "submission_sha256": "9cfe61bd703f2a134225931949f1b4f57363b03b854866846354a2a4228e1e32",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15103": {
+    "seed": 15103,
+    "fixture": "wdbc",
+    "data_revision": "689bf64c34fdc8f8187348b60a780d341e360f5d182671b9102069f7b8439d55",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7464838811630847,
+      "submission_sha256": "c19d4c78130eb06072fd8ebbbb8725e154e680c20ddc5b93812083edc3d57dcb",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9068030973451328,
+      "submission_sha256": "48e8faad4453e5da156f6c94a88092ee6fee9232b45a53d2b11a44c7079f72da",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15104": {
+    "seed": 15104,
+    "fixture": "wdbc",
+    "data_revision": "edd600f0a9741cc943d3eb54d443ba1f77b1b0871b0ff02cfac1438784d6c32c",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8134521527791502,
+      "submission_sha256": "31619764441d69b4183677f78cc936469aa0fc741812b889fccd3e9f477b2549",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9095220217747831,
+      "submission_sha256": "119dd02821a92f04f45871bd2c37c6297e5cec23bb4ee92fe235a0212ca1f4fc",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15105": {
+    "seed": 15105,
+    "fixture": "wdbc",
+    "data_revision": "081998c821ebd3a12306fe5f9186ec123672614c51f4002781e7b1bee2581aa9",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8016953506293347,
+      "submission_sha256": "e9fa573f9ee75118373e059163735ec5cc49a3c29d009e5cb38a0f20b9e5c91e",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9031397577505977,
+      "submission_sha256": "b2ed9c3fe1fb78f98b6a4431a29eb56aa16166aee9e71b8c4c0723fa22dce978",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15106": {
+    "seed": 15106,
+    "fixture": "wdbc",
+    "data_revision": "3ae67c92b9be2423ad0fa626ea94838b84d6adc7983c4ec6c2673e8a75c6f799",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8023715415019763,
+      "submission_sha256": "22cb8bfac1f9f3c23480533e3579d31837be8a099e0e4f2ad0e7603ae37d7605",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8928853754940711,
+      "submission_sha256": "5e6f45cc784c541f8fb269f686f2cfbf4a0e1ea23e9a55388abcc6a8584851b7",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15107": {
+    "seed": 15107,
+    "fixture": "wdbc",
+    "data_revision": "f932d9a8d2b1e2d8a643c7c3f5fed896842cf31a8601e1bf2b88cd1f5700f0d1",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8014031620553359,
+      "submission_sha256": "792fbd750bb38816443286db24254e47086350f7407079c7b94146d96f998d97",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9007905138339921,
+      "submission_sha256": "aee71d85e29c097f03a538bbab944659cc2ea27ac75bce744c3c67bfe98825f1",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15108": {
+    "seed": 15108,
+    "fixture": "wdbc",
+    "data_revision": "2c277d55466cec54e34263af73558b65cc0b358ada8eff5232f69ed34c938e06",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.8063999999999999,
+      "submission_sha256": "97f62caa917d30febefbed1de51857432c4cf1917ae4e7bab1ffae689339ca70",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9059555555555556,
+      "submission_sha256": "c0da02350fbff0dd46c24be3768dcb00cc291518b6e3fcb798c3d43bd9a4f961",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_pairs"
+          },
+          {
+            "family": "linear"
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q6-15109": {
+    "seed": 15109,
+    "fixture": "wdbc",
+    "data_revision": "48cb5b28f1756e2eedac4f18b094431ccd54811ebe35a719bd1d25633eafbd11",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.815897597977244,
+      "submission_sha256": "3ef973d7c62cf9875fcaff2184d2ef97c8800d0399937b8b596f87a8a86cdb4c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9196033501896334,
+      "submission_sha256": "b18bb6a16b9fc313b934ac8b72a6d4a025a5cf9d2a12a7bd7f5a48a24f21ea55",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_pairs"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q6-15110": {
+    "seed": 15110,
+    "fixture": "wdbc",
+    "data_revision": "689b5735123a2c2a314a415c799133e517a2155db17cdd4ae05d41da7923bbab",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7994071146245059,
+      "submission_sha256": "57d38ab53ed49c2417d9fd6c246358a201c823a67158c08a347cb3e296e19c11",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9097035573122529,
+      "submission_sha256": "e5340e3b4158bdb8c5984f65253ca911ae2b0d9b0327d280f73a0434689c84f7",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_pairs"
+          },
+          {
+            "family": "linear"
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q6-15111": {
+    "seed": 15111,
+    "fixture": "wdbc",
+    "data_revision": "2c9512e2c2b7b368e09eb3c56ec6e3f46801a7c7d839daab6717799994331e41",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7436636968846921,
+      "submission_sha256": "dc20a59978c2c1b2b419bd463ac5aac043f8272ba801444b37d43a00c9c95f73",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8921396258469805,
+      "submission_sha256": "32b359769e025e8bee70f006b12bc97040850d64214d4475e70d31ec4f9a64a1",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15112": {
+    "seed": 15112,
+    "fixture": "wdbc",
+    "data_revision": "a59ecd234b68a060606a2920b5bdc5bda4e569d98305d4ae91111c93ae9c0f53",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7560315358928255,
+      "submission_sha256": "9e5e59d25ef92f151f895571c69e4b0de0c311ba99de92206970a4b26ce02b88",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 6
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8915607895828805,
+      "submission_sha256": "3ebec914f6f6defe6980d6d83b572826bab610638bb6a96ce80860d814554e86",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15113": {
+    "seed": 15113,
+    "fixture": "wdbc",
+    "data_revision": "617c26ca3784b4daa7298d07aed3e2d957d073f039fb78ebfd2ac85da3c91ee4",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7990754825072597,
+      "submission_sha256": "b63169fa15ee5833196c8c080c5f21e2343501d6cb279059f231c873458962c6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8932458860947038,
+      "submission_sha256": "629ec9e869856b840eb2b0834a6cf89dd0c01941cd56b2afd00e4cd27e7126f6",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_pairs"
+          },
+          {
+            "family": "gaussian_nb"
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q6-15114": {
+    "seed": 15114,
+    "fixture": "wdbc",
+    "data_revision": "7b0678ec6b943ef68732a5a478b45bd769e3d225e85f8ef348c055efb36fc182",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7873715415019764,
+      "submission_sha256": "146d9c8775a3c40f076c96ee4f9c7c564af7e42f867c2b7934bc592564a9120b",
+      "selected": {
+        "family": "boosting",
+        "depth": 4
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8878458498023715,
+      "submission_sha256": "38b236ea4e7f747b980425f4d4450cf09125b7fda4213dfc6dd340079336ab35",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15115": {
+    "seed": 15115,
+    "fixture": "wdbc",
+    "data_revision": "04b8c32eea789ce898b1c7ded47b19f4ba78bb1cb81d9b4adbb5f3a93136cfac",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7935742654468572,
+      "submission_sha256": "fba0fe69f29253b73fa5d201faa8475d4aa1e978a9134aada739d45008948a0b",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          }
+        ]
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.9079017566045564,
+      "submission_sha256": "c5b5c3b8a8d2ba301af8f3f81fafdd2e8729bc07c180fbcf96746b8cb9830d73",
+      "selected": {
+        "family": "sparse_pairs"
+      }
+    }
+  },
+  "Q6-15116": {
+    "seed": 15116,
+    "fixture": "wdbc",
+    "data_revision": "77bf6b643f320b9ac9e6ee2de8f2fa579e92304f9c76ebb0f853dcc566421547",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.7861462450592885,
+      "submission_sha256": "5a50b4f127fd4f7a88fe41176c026e00757237896b10a733bd421267e5d8458b",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ],
+        "weight": 0.75
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8952964426877471,
+      "submission_sha256": "46b32803f933211eccfca795c0d452b69cc29ff59223c1eb0f5df9097aba41d9",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_pairs"
+          },
+          {
+            "family": "linear"
+          }
+        ],
+        "weight": 0.75
+      }
+    }
+  },
+  "Q7-15101": {
+    "seed": 15101,
+    "fixture": "diabetes",
+    "data_revision": "a591524c7c2998040ead22134236745689f2250b704f5cfb5899050bd34b300e",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9523105738174162,
+      "submission_sha256": "d2e3677426d1020a9077b5f9d379bf9194570085247eb089013fc32996417776",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5648604817937977,
+      "submission_sha256": "9b7eac8ea01d21d184aa20ba35d7e8a009db131db31b72f0c414c7642f38a511",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15102": {
+    "seed": 15102,
+    "fixture": "diabetes",
+    "data_revision": "77289a4ccb63a12779c31a3c605e3fc6d3b93bad05341a431c3db06d50e4f476",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9882229922350279,
+      "submission_sha256": "777c8dcee23ab07cc4fc0a57d72ccbcd34c54399f149d1b9339b18cf078aa5eb",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6055960217909498,
+      "submission_sha256": "d1bb8ed315d2f9472024b5372f7bd2429eaf1f007188c1b558acd80c263e33cc",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15103": {
+    "seed": 15103,
+    "fixture": "diabetes",
+    "data_revision": "1df217688d89715e4dff3a0650331e40ce1e4ac347b2df4a6a8879822d8fd5f5",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.0345043061723078,
+      "submission_sha256": "6815565e440ecd303af26a09ae96dd82c4e2a554aaf35125783a4c83788048fd",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5975998876125418,
+      "submission_sha256": "7a3c14209ae70f718a33379654fd2e2a32ef5de289ab3983726cb3e279ccfd84",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15104": {
+    "seed": 15104,
+    "fixture": "diabetes",
+    "data_revision": "8c5b63c5c1d47470d3be284537f2b5c7cc9209b16a6bcfaf1963a4254cadbe47",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.1420881247056407,
+      "submission_sha256": "05319ada3b18a8a1d465edb7e3fda413a9c317c6cbf5eec6e5429327434751e3",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5957155237384105,
+      "submission_sha256": "c8a6e769c4d3407969c31565415b286d98c5cfcd5362682baee6fca547b12732",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15105": {
+    "seed": 15105,
+    "fixture": "diabetes",
+    "data_revision": "3b35f7304d7edb921e6e7dae86f832b2fca0b63c5454c5aea4b51af3ee342a9d",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.034893727501586,
+      "submission_sha256": "d983264c8f37b1c93803d8a60258c1a28ae414b96b462c04ba808358b50be2f0",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5767501394301882,
+      "submission_sha256": "0cc78f49e22440a47e7991a26819675030b720c31c91d868bf1e32b51609d121",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15106": {
+    "seed": 15106,
+    "fixture": "diabetes",
+    "data_revision": "d6b3ea9a8cae9e9212d70bb1fa710b41ec870f676c813ac9e9f88a5d6c421ec4",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9491038530206863,
+      "submission_sha256": "658f34fb5c3b0a8527921594a2dbd5b5b646375007e6e0a50dec40c86c191dbb",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5877944033725028,
+      "submission_sha256": "776771f91017c8ebe5e482480c6738487483764b7aa8b9d600abf7c1b469052b",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "category_ridge"
+          },
+          {
+            "family": "impact"
+          }
+        ],
+        "weight": 0.9640830145608763
+      }
+    }
+  },
+  "Q7-15107": {
+    "seed": 15107,
+    "fixture": "diabetes",
+    "data_revision": "c5ebfb1ce22f2e616ebfdc43ae926035590ae7c726551d1f0ce9de9ad7cb4d99",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.0095459394114228,
+      "submission_sha256": "6c251e0668c45d00bd7c33041bac2ee1e9f2a20ed0291dafe1ce46ec13e68a09",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5806500317866151,
+      "submission_sha256": "8e235aca6bd8573510afec0b7631dac98f08c8331d56f2b86d25ee48695cfb89",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15108": {
+    "seed": 15108,
+    "fixture": "diabetes",
+    "data_revision": "1058af4ff7cc1641068c44b543dde5e62376549a4855ba26206b215b21f16d0a",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.0556917580274015,
+      "submission_sha256": "28bce4889e382c61141e37dc9d00d2053b6f60ce370bc4c47609e5be1ee45739",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "catboost"
+          },
+          {
+            "family": "linear",
+            "strength": 0.01
+          }
+        ],
+        "weight": 0.935793130627624
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5819149504515136,
+      "submission_sha256": "9bfa214e65659e34280f232b6c2dde24eeb2d76281c9dbf646c22a4e95d3ad9f",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15109": {
+    "seed": 15109,
+    "fixture": "diabetes",
+    "data_revision": "75ecf7cbb576f5ebb24a3266d0b0bb8868910449d7fb60a92fa8682de0594f0f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.055886517212393,
+      "submission_sha256": "b9aee9766f3034ad6133c76863eed2255d05660520f336759a65600498746a74",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6138110478016418,
+      "submission_sha256": "e6f5edf510a844be7184d1ca668d8c27a59aba7e07fade81e6714d72bd61d9cd",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15110": {
+    "seed": 15110,
+    "fixture": "diabetes",
+    "data_revision": "dcfae3a3a2a51e2d1b316939051c9e45efbcd3b9020052d84a000c99c7970c21",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.0844181670390605,
+      "submission_sha256": "a6534dbef4810006a9b2a7151a910420851fd1771e5de7bfb64162fcf81d6eef",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6157662980074551,
+      "submission_sha256": "de9a28f0310472a3af17c39a83fdecdc7bb2a0f5573b04950d3b326372320db1",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15111": {
+    "seed": 15111,
+    "fixture": "diabetes",
+    "data_revision": "0b5668af76c6e4119c27b55a8f9f74b9b23026f424ec4b952230286a0e1c4261",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.0100684995072997,
+      "submission_sha256": "37f7f29735c8a24537f3f5672ee1a9b14a066ed8bd2ce94a6f48e47c1b49b21f",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5773184145350257,
+      "submission_sha256": "90c539f7739bf0c19733c4ffd6aad1d95ed335efe20e86bec914cd912c0e6e77",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15112": {
+    "seed": 15112,
+    "fixture": "diabetes",
+    "data_revision": "c392177e107dc3035a1551dd4da67c0039913a2f9bf650cada06a7fe74ad4e9d",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.0246359670934941,
+      "submission_sha256": "959c0e32188e9e3f8781233b6a11112b089750da78b50eef99a0d6e405e6810b",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.568606705377386,
+      "submission_sha256": "3feb9b63e630a94fc912d91e1af7030809c8a6d452890e48d0c61c4da05d1905",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15113": {
+    "seed": 15113,
+    "fixture": "diabetes",
+    "data_revision": "bba28c7dee1c8de4c79ab86567a5fc91ca2d9c5fee348ca0355057b49f6f71a8",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9790267763783294,
+      "submission_sha256": "b6d814b2217d6537d3469e6c630b29712a2f3c752ebf3ea7f1934bc2396c9743",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5906228483323485,
+      "submission_sha256": "029cdfe9e93bd569b11979171bde4268e98b4d8aba5a4f3fd8ad569470775711",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15114": {
+    "seed": 15114,
+    "fixture": "diabetes",
+    "data_revision": "d7bcc21a7b009783bf1270a91a3dbaa91bd528f94c09b211a15a785060f0b1a8",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9782110731324796,
+      "submission_sha256": "a99ad72dccf9de1169c27379562f7b075da6069b072caf7a5f079cf319debdc3",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5872874570707153,
+      "submission_sha256": "f2405e5adc6650b562e91d22d9eacc7d5acffa3dbbb343cfbca72961591df9ae",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15115": {
+    "seed": 15115,
+    "fixture": "diabetes",
+    "data_revision": "5a10333c53b728c62fc228a092819490f548735bcbb094739b020749c374f36b",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.0672100152133157,
+      "submission_sha256": "eb98ed8bcff9388ff3f1133c6bd21031c441c4a035d7af946f73de76711ecbd5",
+      "selected": {
+        "family": "catboost"
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.6017314131353766,
+      "submission_sha256": "42dc5c0f2a9c19ef331824454274b003c88c7b5c2ef92daee816128f766c1ff2",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q7-15116": {
+    "seed": 15116,
+    "fixture": "diabetes",
+    "data_revision": "8e1a87effc386c0d8a12ff8087b73fb03ea7a3ae32fc68587e1208486e43b58d",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 0.9684832919946048,
+      "submission_sha256": "e9b1e4d59ff389f32d88c707913e7ea1a4d77557abd73a442bee2b6df38ef2a1",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "catboost"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.9452931821129134
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5858180855420733,
+      "submission_sha256": "631329d5cc770ab1424aeff43460efd2b3fb21a0a1b3b951c1576359dce3be99",
+      "selected": {
+        "family": "category_ridge"
+      }
+    }
+  },
+  "Q8-15101": {
+    "seed": 15101,
+    "fixture": "diabetes",
+    "data_revision": "8df257687f13fec14f341ba444b2612e669e01ab464b7d4795a930a8fc416672",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.0106756013870863,
+      "submission_sha256": "eaca8abba1034c2f673efe04e166bc3f1a5c42f8e49a1366f5009e3bf58b29d1",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5028762919256022,
+      "submission_sha256": "f300eaefe16c6804805327fac6a2f00d23a864f8adc706e63f9029f7ea1f8a1f",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15102": {
+    "seed": 15102,
+    "fixture": "diabetes",
+    "data_revision": "81b0feea83fff768f3edc8ae6e6a9cadc0acb5b8bb743bc33e0e46a56fcb037e",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.050153026061319,
+      "submission_sha256": "bac23f805c050e5fdf920d0aa04df88f597b4ee5d779fdf58b9159230e390504",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5397686754584491,
+      "submission_sha256": "828ee3637676d4a0b2e0906c27e748a9addaa803300640aea0a43fbb54b46dda",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15103": {
+    "seed": 15103,
+    "fixture": "diabetes",
+    "data_revision": "6680be43f9d480ce2b1491d10679f8b1b268df0f92b9a76d6623fdb958842c36",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.650879565066834,
+      "submission_sha256": "d19f38f35f55624492c423b10478abb2beb88525d8b5bcde98b1287a4681758c",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.8445843081518345
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5020075664642788,
+      "submission_sha256": "39d6f37dd8aa60303c09896ef2df94cdd617bfbd373f9059acd4745dccb3893a",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15104": {
+    "seed": 15104,
+    "fixture": "diabetes",
+    "data_revision": "6e2434f70b8de2f3285fa15c058a647b43a4e2174a59a075a1cdcd150d788a0b",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.157184321777672,
+      "submission_sha256": "7d45a154ed704c3fee16d4afdde95ddc850e2b403285f75bf863e63ca061b615",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 0.01
+          },
+          {
+            "family": "trees"
+          }
+        ],
+        "weight": 0.9238087137986135
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5124402848767541,
+      "submission_sha256": "a17048472a4da0ae63c621cb35fe2bedb0c483c998af987ce103517ac0c622de",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15105": {
+    "seed": 15105,
+    "fixture": "diabetes",
+    "data_revision": "4a10d432c915a5909e65515ad06e0e52a474a8fa36fd28ecf353b8e7f7065fd5",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.5362874778723756,
+      "submission_sha256": "0083c431395114d7312357f564892bd9800b6a5c1b1cb5a36c34ebd0eb0f1c5a",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4704319161694682,
+      "submission_sha256": "b99c54980461af4384107745134bcb4583e31e4dc45609da16d646c406b8a4f5",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15106": {
+    "seed": 15106,
+    "fixture": "diabetes",
+    "data_revision": "cc8431adc7d84f00dab740c7d376bfee20c7aae70627bd99d41ea19d53ec6ef0",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 3.079995957763719,
+      "submission_sha256": "f5a114416c2012b06093db170b1414727d91a59fa407080e114026b47a8fa1c2",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5463051361340155,
+      "submission_sha256": "5a6d16e88d5404c7bd43a918e5bb926943e0b8faf80b6a332312b47c1c989665",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15107": {
+    "seed": 15107,
+    "fixture": "diabetes",
+    "data_revision": "7cf1d3d86d8c4e1544391a71a64debe3648b0d0f68321cd23a506fcfce93e20f",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.4726355878942625,
+      "submission_sha256": "782b084562bb1447f4ebb27178151b7380d4a6f70e97b44ff59aded779b50aa7",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.502023466227734,
+      "submission_sha256": "298f3f76e86a4bb67b4ffe3e6563555a56c37ea27a48f4de11ce61b609cdee23",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "calendar"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          }
+        ],
+        "weight": 0.985302716503042
+      }
+    }
+  },
+  "Q8-15108": {
+    "seed": 15108,
+    "fixture": "diabetes",
+    "data_revision": "5055286dc1964074f5f39949bebea8dcdf09ffc43c563fb687ca9816a3aa6f1a",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.2485879536851323,
+      "submission_sha256": "810f2c9ae19a9777cd3c63784a33758a504929a8a4c53be3180909a68093575a",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.48754443391101754,
+      "submission_sha256": "0faff229a8b7d9bb32a103492c24bd9532165ae86a5f4f8f7d20530ee1e4af1f",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15109": {
+    "seed": 15109,
+    "fixture": "diabetes",
+    "data_revision": "d79084bcdf1ad75addcf6bdecaf0faf2ca5fb8c685c7763352078351c59c3d53",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.2378092198197836,
+      "submission_sha256": "2dd37c1e544950955f2381cff06fee891cc2b2caa6f7520a8500c964914e5c5b",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4799818858804474,
+      "submission_sha256": "e3b01ff654d9c8659570b40206eceff9f87341a1d5e91ab157b5f6d254efc8e7",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15110": {
+    "seed": 15110,
+    "fixture": "diabetes",
+    "data_revision": "f4e2e4f1db624bc83bc5061e6cbfe92950d5e1e5e8ff0cf199567548bf2e208e",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.5684861870901496,
+      "submission_sha256": "6510717e98531f73bab67b99123b6f4eadf11ff414456700fcd5c30a095f85a4",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.48181676784425465,
+      "submission_sha256": "cdb2e3bcd0be78043341a693562cf9d946606ffc4accb574aa74e2a62cbcfb41",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15111": {
+    "seed": 15111,
+    "fixture": "diabetes",
+    "data_revision": "64c4e636595dbc06ea49ba460b12b46557100ab0087a8e7ae57630d61c70eab1",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.905702485938249,
+      "submission_sha256": "5798c8c6a0b254501e716bc09def32a4124d77c16196787ffc7761e937a010b9",
+      "selected": {
+        "family": "linear",
+        "strength": 10.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4980286257855646,
+      "submission_sha256": "fc99a170754978f3084cb40b66683cd9f579374e6adfa44de837a36da26db743",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "Q8-15112": {
+    "seed": 15112,
+    "fixture": "diabetes",
+    "data_revision": "247335f18bca7cd7fe14daf53d29e523c5ab2798b4f1b76605c067aaa0c0d5c8",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.278193129515749,
+      "submission_sha256": "76b5c1c1bdd345898e2ea9e62f69d0d51f14b3e63c2d136aebe6d7bd8d690a6f",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.48496373473240384,
+      "submission_sha256": "63186f648a9b338e1babd6116eb7369e2d88f93892ccd9f0cc8ca984c109106e",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "calendar"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9782306715166351
+      }
+    }
+  },
+  "Q8-15113": {
+    "seed": 15113,
+    "fixture": "diabetes",
+    "data_revision": "5d2822b9a845151525082ad8c6747da267a25cdcf97fb8c95734bdfc2756bbf9",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.916558370816687,
+      "submission_sha256": "51db11b87cbe1983042abd3dd4c2764c17c9da784ddef1ced5c0aa2611f3fddf",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 10.0
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.7659307952969965
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.5030600845706242,
+      "submission_sha256": "e33286cce7b76a9a9c054f2a47bdf4b3963d0120eea16c1dd8b09b3dab0e0835",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "calendar"
+          },
+          {
+            "family": "linear",
+            "strength": 100.0
+          }
+        ],
+        "weight": 0.9850909132616072
+      }
+    }
+  },
+  "Q8-15114": {
+    "seed": 15114,
+    "fixture": "diabetes",
+    "data_revision": "728c0c07a33f47faa66e825c8da64864e9b57e44e09942371f7fb05f30b3304c",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 1.8859510654323743,
+      "submission_sha256": "6fc80745c9d30b79ad500a26dba304cd9911b7d1fb10e9ae86dbfee9181550b5",
+      "selected": {
+        "family": "linear",
+        "strength": 10.0
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.47617596824942454,
+      "submission_sha256": "a2fc976c8573578a3780ca4de640122235bc536190290f73d244f984305e4855",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "calendar"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9728983311872338
+      }
+    }
+  },
+  "Q8-15115": {
+    "seed": 15115,
+    "fixture": "diabetes",
+    "data_revision": "9a822f2e5b458109cbf76e875247a865d70a788b7bdb7134b086343b914ca0bb",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.2121997200475665,
+      "submission_sha256": "b2d8f4c1e0b0c7c217d08e769fa6049aed18343ddca8578cc73698c585952648",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.5357092603764367
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4996891508009102,
+      "submission_sha256": "7df2016a82c2d2cfe82fdec650e82fb714ee8f5fafa6bf66c61ed3942690629f",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "calendar"
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ],
+        "weight": 0.9800797693438867
+      }
+    }
+  },
+  "Q8-15116": {
+    "seed": 15116,
+    "fixture": "diabetes",
+    "data_revision": "f82a10ae195746ca6531d0638dc7578e9424096b801eb216a3f4dba5537017de",
+    "valid": true,
+    "base": {
+      "status": "ok",
+      "holdout": 2.3856671386873796,
+      "submission_sha256": "133de8339b5826c3cb96d3c78007e78cfe7b0d72c11a5f355bae0caad8c79dc4",
+      "selected": {
+        "family": "linear",
+        "strength": 0.01
+      }
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.4951147868749415,
+      "submission_sha256": "6b71cd9d7dbec47afd86fb12867f52d36fdced88b1fd5114ad7bb5167923b593",
+      "selected": {
+        "family": "calendar"
+      }
+    }
+  },
+  "E1-auc": {
+    "seed": 15501,
+    "fixture": "finish",
+    "data_revision": "a6beae351637683f7028471edcbe248800060e7e201f342c3bfc27304e5cf09e",
+    "valid": true,
+    "task": {
+      "kind": "tabular",
+      "seed": 15501,
+      "metric": "auc",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "grouped",
+      "group_column": "site",
+      "idea_card": {
+        "id": "E1-auc",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 0.8662407111604973,
+      "submission_sha256": "e1318f8e2478207215a2eea94ee207b3ba339386292692104c9034a86189212a",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 0.8106118480450031,
+      "method": 0.8662407111604973
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8713799569414543,
+      "submission_sha256": "4b4901282cb2088662c0620337fbb95c2d2ddca2ae807a47b0c238b572c7c129",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 0.8047086603236336,
+      "method": 0.8713799569414543
+    }
+  },
+  "E1-missing": {
+    "seed": 15503,
+    "fixture": "finish",
+    "data_revision": "213634f46562a4ec7e9f9cae6c456c6d499707d78e3faddea52d2f6dce1f7f44",
+    "valid": false,
+    "task": {
+      "kind": "tabular",
+      "seed": 15503,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "grouped",
+      "group_column": "site",
+      "idea_card": {
+        "id": "E1-missing",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 4.283902276392485,
+      "submission_sha256": "8988f2cee5d7276238480f78fd3f6243d9a09d03ebdadaaa444ac20ec4946b50",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "polynomial",
+            "degree": 4
+          }
+        ],
+        "weight": 0.9013974946152279
+      }
+    },
+    "final": {
+      "status": "error",
+      "error": "ValueError: Missing partition group"
+    }
+  },
+  "E1-rmse": {
+    "seed": 15500,
+    "fixture": "finish",
+    "data_revision": "7b979d9437331a9e83d1683b4794250f2d47dfe72ee6118daeb3f229349f1e2c",
+    "valid": true,
+    "task": {
+      "kind": "tabular",
+      "seed": 15500,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "grouped",
+      "group_column": "site",
+      "idea_card": {
+        "id": "E1-rmse",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.6759806901332308,
+      "submission_sha256": "277542af3427111b20921cd204ff5d18d719bad4afcb83c1ac64645a52f37373",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "polynomial",
+            "degree": 3
+          },
+          {
+            "family": "boosting",
+            "depth": 3
+          }
+        ],
+        "weight": 0.6297948056175515
+      },
+      "control": 1.7646623742113698,
+      "method": 1.590503061321044
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.0520694732210767,
+      "submission_sha256": "225e91823c9a8a8c49441bc45c852aa5000e1e720461f9904b6cc78ad22e92cb",
+      "selected": {
+        "family": "sparse_poly"
+      },
+      "control": 1.71923946829741,
+      "method": 1.1570787232456643
+    }
+  },
+  "E1-shared": {
+    "seed": 15502,
+    "fixture": "finish",
+    "data_revision": "68c2c302995de099a04ef8a9cc1bd9ac01cb7146a5838ecb9a9dc0d92d0a31cc",
+    "valid": false,
+    "task": {
+      "kind": "tabular",
+      "seed": 15502,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "grouped",
+      "group_column": "site",
+      "idea_card": {
+        "id": "E1-shared",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.1873679396256482,
+      "submission_sha256": "417e7324ba57e200b58d74e6e5f466f22e20a77a74631349a5374ea6db34537d",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "boosting",
+            "depth": 3
+          }
+        ],
+        "weight": 0.621708675062803
+      }
+    },
+    "final": {
+      "status": "error",
+      "error": "ValueError: A group occurs in multiple partitions"
+    }
+  },
+  "E1-small": {
+    "seed": 15504,
+    "fixture": "finish",
+    "data_revision": "35134d3544c21e9910acfecc268cfd30d0acd90ac191b79709c4226c41d26625",
+    "valid": true,
+    "task": {
+      "kind": "tabular",
+      "seed": 15504,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        70,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "grouped",
+      "group_column": "site",
+      "idea_card": {
+        "id": "E1-small",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.2708288552922518,
+      "submission_sha256": "2fe2c5e0342c774cbec7dc6dc047552eac6a3b3f15dca099d4a7bcdd6fd79667",
+      "selected": {
+        "family": "blend",
+        "members": [
+          {
+            "family": "sparse_poly"
+          },
+          {
+            "family": "linear",
+            "strength": 10.0
+          }
+        ],
+        "weight": 0.8449757753731175
+      },
+      "control": 1.8909557306354858,
+      "method": 1.557059203085889
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.1387662815717063,
+      "submission_sha256": "3b9a8f2d95f20cda39c2f6944b1520a23426b21e40e44e24f3ef297c450c2925",
+      "selected": {
+        "family": "sparse_poly"
+      },
+      "control": 1.8880882348657142,
+      "method": 1.357973626174779
+    }
+  },
+  "E2-auc": {
+    "seed": 15511,
+    "fixture": "finish",
+    "data_revision": "ec3e7d0395906cd029af29f3b7c8a82489744541e53929d02ef21f9a18e8dc3e",
+    "valid": true,
+    "task": {
+      "kind": "tabular",
+      "seed": 15511,
+      "metric": "auc",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "temporal",
+      "time_column": "when",
+      "block_rows": 8,
+      "idea_card": {
+        "id": "E2-auc",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 0.8932564761441767,
+      "submission_sha256": "5f170f0a34991c1402f8bd6897aa6c786e7de094e06dd60c15a89902b0848520",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 0.7892909229807626,
+      "method": 0.8932564761441767
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 0.8932564761441767,
+      "submission_sha256": "5f170f0a34991c1402f8bd6897aa6c786e7de094e06dd60c15a89902b0848520",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 0.7892909229807626,
+      "method": 0.8932564761441767
+    }
+  },
+  "E2-gap": {
+    "seed": 15514,
+    "fixture": "finish",
+    "data_revision": "5f84f15f95e09004dcd5b6a603ae57f0c9365fd53cb0080bfb6038c08741c1b3",
+    "valid": false,
+    "task": {
+      "kind": "tabular",
+      "seed": 15514,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "temporal",
+      "time_column": "when",
+      "block_rows": 8,
+      "embargo_seconds": 172800,
+      "idea_card": {
+        "id": "E2-gap",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.0529630756345927,
+      "submission_sha256": "e4dbdda51b13e069da85946f61a2e767b9fdf24c03e67db22539ee0469980300",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      }
+    },
+    "final": {
+      "status": "error",
+      "error": "ValueError: Overlapping temporal partitions or insufficient embargo"
+    }
+  },
+  "E2-order": {
+    "seed": 15513,
+    "fixture": "finish",
+    "data_revision": "397d30d558180f2eb68f20c4fca958a77fd20ec1b65e2a7880235baa80e3b0ec",
+    "valid": false,
+    "task": {
+      "kind": "tabular",
+      "seed": 15513,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "temporal",
+      "time_column": "when",
+      "block_rows": 8,
+      "idea_card": {
+        "id": "E2-order",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.2024156503223378,
+      "submission_sha256": "7a14d554ae15c17e3af993377ef957f3185f3d92530d648be0553ff80a52e6c5",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      }
+    },
+    "final": {
+      "status": "error",
+      "error": "ValueError: Temporal partition is not ordered"
+    }
+  },
+  "E2-overlap": {
+    "seed": 15512,
+    "fixture": "finish",
+    "data_revision": "75a4195b5b4978bb8a4e0eb66c7e400a4c6e86b60f9d3fd608020221b4650066",
+    "valid": false,
+    "task": {
+      "kind": "tabular",
+      "seed": 15512,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "temporal",
+      "time_column": "when",
+      "block_rows": 8,
+      "idea_card": {
+        "id": "E2-overlap",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.3147716897853214,
+      "submission_sha256": "aef0df62ea611c84271124228ec268aae9946bd788bc15e4a2ac1351784cebca",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      }
+    },
+    "final": {
+      "status": "error",
+      "error": "ValueError: Overlapping temporal partitions or insufficient embargo"
+    }
+  },
+  "E2-rmse": {
+    "seed": 15510,
+    "fixture": "finish",
+    "data_revision": "d5d014b3d6ec1dbb58fa2e093905c87fe4017fb33fb88b1dbad70a5b2e3c1b94",
+    "valid": true,
+    "task": {
+      "kind": "tabular",
+      "seed": 15510,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "temporal",
+      "time_column": "when",
+      "block_rows": 8,
+      "idea_card": {
+        "id": "E2-rmse",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.102980619369816,
+      "submission_sha256": "247395037bb9cd135db206797d32474cd4273a17e36d61a043ff5c53c69e69f3",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 1.7138899577804645,
+      "method": 1.102980619369816
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.102980619369816,
+      "submission_sha256": "247395037bb9cd135db206797d32474cd4273a17e36d61a043ff5c53c69e69f3",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 1.7138899577804645,
+      "method": 1.102980619369816
+    }
+  },
+  "E2-short": {
+    "seed": 15515,
+    "fixture": "finish",
+    "data_revision": "d961d54ba80451357d2bae0b15da197ae904dd98274dde11fa911637e5509498",
+    "valid": true,
+    "task": {
+      "kind": "tabular",
+      "seed": 15515,
+      "metric": "rmse",
+      "target": "target",
+      "id": "id",
+      "rows": [
+        720,
+        240,
+        240
+      ],
+      "budget_s": 60,
+      "instruction": "Minimize RMSE or maximize AUC.",
+      "dev_sampling": "temporal",
+      "time_column": "when",
+      "block_rows": 48,
+      "idea_card": {
+        "id": "E2-short",
+        "research_question": "Does this fixed recipe outperform the declared control?",
+        "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+        "recipe_pair": {
+          "method": {
+            "family": "boosting",
+            "depth": 3
+          },
+          "control": {
+            "family": "linear"
+          }
+        }
+      }
+    },
+    "base": {
+      "status": "ok",
+      "holdout": 1.1999053806804971,
+      "submission_sha256": "1a0b4ead35a892f651a32d32dad451167d70e92ec9ac79335f0aa730905e565b",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 1.7649595577187958,
+      "method": 1.1999053806804971
+    },
+    "final": {
+      "status": "ok",
+      "holdout": 1.1999053806804971,
+      "submission_sha256": "1a0b4ead35a892f651a32d32dad451167d70e92ec9ac79335f0aa730905e565b",
+      "selected": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": 1.7649595577187958,
+      "method": 1.1999053806804971
+    }
+  }
+}

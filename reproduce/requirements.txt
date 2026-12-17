@@ -1,0 +1,4 @@
+-r ../requirements.txt
+# CatBoost is needed to reproduce the original candidate pool on categorical data.
+catboost==1.2.7
+pytest==7.4.4

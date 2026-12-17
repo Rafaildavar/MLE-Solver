@@ -1,0 +1,46 @@
+{
+  "model": "qwen3.6-35b-a3b",
+  "events": [
+    {
+      "answer": {
+        "candidates": [
+          {
+            "family": "boosting",
+            "depth": 4
+          },
+          {
+            "family": "boosting",
+            "depth": 5
+          },
+          {
+            "family": "polynomial",
+            "degree": 2,
+            "top_k": 15
+          }
+        ]
+      }
+    },
+    {
+      "answer": {
+        "candidates": [
+          {
+            "family": "boosting",
+            "depth": 6
+          },
+          {
+            "family": "boosting",
+            "depth": 4,
+            "top_k": 20
+          },
+          {
+            "family": "boosting",
+            "depth": 5,
+            "top_k": 25
+          }
+        ]
+      }
+    }
+  ],
+  "origin": "20261130T124649485599Z_mle_wdbc",
+  "source_sha256": "d28514cf00eb07536552587b4b1b055381ef52fa25d03d1e0cbc22b8535fc8ec"
+}

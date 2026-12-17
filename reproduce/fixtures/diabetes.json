@@ -1,0 +1,41 @@
+{
+  "model": "qwen3.6-35b-a3b",
+  "events": [
+    {
+      "answer": {
+        "candidates": [
+          {
+            "family": "linear"
+          },
+          {
+            "family": "polynomial",
+            "degree": 2
+          },
+          {
+            "family": "boosting",
+            "depth": 4
+          }
+        ]
+      }
+    },
+    {
+      "answer": {
+        "candidates": [
+          {
+            "family": "linear",
+            "strength": 0.01
+          },
+          {
+            "family": "linear",
+            "strength": 100.0
+          },
+          {
+            "family": "trees"
+          }
+        ]
+      }
+    }
+  ],
+  "origin": "20261130T124701901996Z_mle_diabetes",
+  "source_sha256": "8216ecbba9a7a4896c7e2007c5317a9736d0bf0981cf517b59b4c29ed5515a8f"
+}

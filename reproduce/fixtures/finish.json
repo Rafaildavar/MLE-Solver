@@ -1,0 +1,10 @@
+{
+  "model": "fixed-card-finish",
+  "events": [
+    {
+      "answer": {
+        "finish": true
+      }
+    }
+  ]
+}
