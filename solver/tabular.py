@@ -66,7 +66,7 @@ class Table:
                 raise ValueError("A blend requires exactly two base recipes")
             parsed = {"family": "blend", "members": [self.validate_candidate(member) for member in members]}
             if "weight" in recipe:
-                if recipe["weight"] not in (0.5, 0.75):
+                if type(recipe["weight"]) not in (int, float) or not 0 < recipe["weight"] < 1:
                     raise ValueError("Invalid blend weight")
                 parsed["weight"] = recipe["weight"]
             return parsed
@@ -236,7 +236,16 @@ class Table:
                 continue
             # Full refits include dev and need headroom before the caller's deadline.
             estimate = 2 * (best["fit_s"] + other["fit_s"]) + 2
-            for weight in (0.5, 0.75):
+            weights = [0.5, 0.75]
+            if not self.binary and estimate < remaining_s:
+                partner = predictions[other["id"]]
+                difference = base - partner
+                norm = float(difference @ difference)
+                if norm > 0:
+                    optimum = float((y - partner) @ difference / norm)
+                    if 0 < optimum < 1 and optimum not in weights:
+                        weights.append(optimum)
+            for weight in weights:
                 check = {"weight": weight, "partner_id": other["id"], "estimated_refit_s": estimate}
                 audit["comparisons"].append(check)
                 if estimate >= remaining_s:

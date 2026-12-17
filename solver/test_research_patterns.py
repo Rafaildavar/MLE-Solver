@@ -36,8 +36,10 @@ class ResearchPatternTests(unittest.TestCase):
         selected, score, _ = table.select_submission(trials, preds, 60)
         self.assertEqual(score, 0)
         self.assertEqual(table.validate(selected), {"family": "blend", "members": members, "weight": .75})
-        with self.assertRaises(ValueError):
-            table.validate(dict(selected, weight=.9))
+        self.assertEqual(table.validate(dict(selected, weight=.9))["weight"], .9)
+        for invalid in (False, 0, 1, float("nan"), "0.5"):
+            with self.assertRaises(ValueError):
+                table.validate(dict(selected, weight=invalid))
 
     def test_refinement_only_attributes_one_effective_change(self):
         parent = {"id": 1, "recipe": {"family": "rbf"}, "score": 3.0}
@@ -68,8 +70,8 @@ class ResearchPatternTests(unittest.TestCase):
                  {"id": 2, "recipe": {"family":"trees"}, "score":1.5, "fit_s":2}]
         preds = {1:np.ones(16), 2:np.full(16,-1.5)}
         chosen, score, audit = table.select_submission(trial,preds,60)
-        self.assertEqual(chosen, {"family":"blend", "members":[t["recipe"] for t in trial]})
-        self.assertEqual(score,.25)
+        self.assertEqual(chosen, {"family":"blend", "members":[t["recipe"] for t in trial], "weight": .6})
+        self.assertAlmostEqual(score, 0)
         self.assertEqual(audit["partner_id"],2)
         self.assertEqual(table.select_submission(trial,preds,4)[0],trial[0]["recipe"])
         from sklearn.model_selection import train_test_split

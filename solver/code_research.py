@@ -58,14 +58,31 @@ def use_provided_numpy(source):
 
 
 def align_control_edit(source, edits):
+    """Match each anchor in the intermediate program produced by all preceding edits."""
+    if not isinstance(source, str) or not isinstance(edits, list) or not 1 <= len(edits) <= 32:
+        return edits
+    aligned = []
+    for edit in edits:
+        if not isinstance(edit, dict):
+            return edits
+        old, new = edit.get("old"), edit.get("new")
+        if not isinstance(old, str) or not old or not isinstance(new, str):
+            return edits
+        if old not in source:
+            edit = align_statement(source, edit)
+            old, new = edit["old"], edit["new"]
+        if source.count(old) != 1:
+            return edits
+        aligned.append(edit)
+        source = source.replace(old, new, 1)
+    return aligned
+
+
+def align_statement(source, edit):
     """Align one uniquely identifiable statement without changing any tokens in the anchor."""
-    if not isinstance(source, str) or len(edits) != 1 or not isinstance(edits[0], dict):
-        return edits
-    old, new = edits[0].get("old"), edits[0].get("new")
-    if not isinstance(old, str) or not isinstance(new, str) or not old.strip() or old in source:
-        return edits
+    old, new = edit["old"], edit["new"]
     if len(old.splitlines()) != 1 or len(new.splitlines()) != 1:
-        return edits
+        return edit
 
     def tokens(statement):
         return [(t.type, t.string) for t in tokenize.generate_tokens(io.StringIO(statement).readline)
@@ -75,7 +92,7 @@ def align_control_edit(source, edits):
         tree = ast.parse(source)
         target = tokens(old.strip())
     except (SyntaxError, ValueError, tokenize.TokenError):
-        return edits
+        return edit
     matches = []
     for node in ast.walk(tree):
         if isinstance(node, (ast.Assign, ast.Return)) and node.lineno == node.end_lineno:
@@ -83,8 +100,8 @@ def align_control_edit(source, edits):
             if tokens(segment) == target:
                 matches.append(segment)
     if len(matches) == 1 and source.count(matches[0]) == 1:
-        return [{"old": matches[0], "new": new.strip()}]
-    return edits
+        return {"old": matches[0], "new": new.strip()}
+    return edit
 
 
 def prepare_card_control(proposal, trial, remaining, observation):
@@ -97,13 +114,20 @@ def prepare_card_control(proposal, trial, remaining, observation):
     if not isinstance(plan, dict):
         return None, "invalid_control_plan"
     edits, hypothesis, expected = (plan.get(k) for k in ("edits", "hypothesis", "expected"))
-    if (not isinstance(edits, list) or not edits or not isinstance(hypothesis, str)
+    if (not isinstance(hypothesis, str)
             or not hypothesis.strip() or expected not in ("better", "worse")):
         return None, "invalid_control_plan"
-    edits = align_control_edit(proposal.get("source"), edits)
-    # The runner applies literal edits to this exact parent and validates the resulting program.
-    return {"parent": trial, "kind": "ablation", "edits": edits, "expected": expected,
-            "hypothesis": hypothesis, "evidence": "Control declared in the parent proposal before scoring."}, None
+    control = {"parent": trial, "kind": "ablation", "expected": expected, "hypothesis": hypothesis,
+               "evidence": "Control declared in the parent proposal before scoring."}
+    if "source" in plan:
+        if "edits" in plan or not isinstance(plan["source"], str) or not plan["source"].strip():
+            return None, "invalid_control_plan"
+        control["source"] = plan["source"]
+    elif isinstance(edits, list) and edits:
+        control["edits"] = align_control_edit(proposal.get("source"), edits)
+    else:
+        return None, "invalid_control_plan"
+    return control, None
 
 
 def card_ablation_result(spec, development, method, control, reason):
@@ -195,6 +219,7 @@ def run(work, spec, chat, record, deadline, observe, propose):
             " Implement the card's method early enough to leave one probe for its specified control. "
             "In the method proposal include paired_control with edits (literal replacements on that method), "
             "hypothesis and expected (better or worse for the control relative to the method). "
+            "For a complete control program, supply source instead of edits in paired_control. "
             "Alternatively set paired_control to {existing_trial: N} if that earlier program is the card's "
             "exact control on this run (0 is the supplied baseline). "
             "The first declaration fixes the comparison. The solver uses the next probe to run that control. "
@@ -202,6 +227,8 @@ def run(work, spec, chat, record, deadline, observe, propose):
         )
     method_trial = control_trial = pending_control = None
     pair_reason = "control_not_declared" if pair_enabled else "profile_manages_probes"
+    if ablation:
+        record["card_progress"] = {"method_trial": None, "control_trial": None, "reason": pair_reason}
     messages = [{"role": "system", "content": instructions}, message(spec)]
     for i in range(1, spec["max_probes"] + 1):
         messages.append(

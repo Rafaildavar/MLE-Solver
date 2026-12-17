@@ -104,6 +104,20 @@ def refit_validated(table, recipe, score, trials, record, deadline):
     raise ValueError(f"No validated recipe could be refitted: {audit['refit_failures'][-1]['detail']}")
 
 
+def recipe_pair(card, table):
+    if not isinstance(card, dict) or "recipe_pair" not in card:
+        return None
+    if not all(isinstance(card.get(k), str) and card[k].strip() for k in ("research_question", "method")):
+        raise ValueError("A recipe card requires research_question and method")
+    pair = card["recipe_pair"]
+    if not isinstance(pair, dict) or set(pair) != {"method", "control"}:
+        raise ValueError("A recipe_pair requires method and control recipes")
+    recipes = {role: table.validate_candidate(pair[role]) for role in ("control", "method")}
+    if table.recipe_key(recipes["control"]) == table.recipe_key(recipes["method"]):
+        raise ValueError("The method and control must have different effective recipes")
+    return recipes
+
+
 def tabular(work, spec, chat, record, deadline):
     from tabular import Table
 
@@ -139,6 +153,28 @@ def tabular(work, spec, chat, record, deadline):
         trials.append(trial)
         return trial
 
+    card = spec.get("idea_card")
+    pair = recipe_pair(card, table)
+    comparison = None
+    if pair:
+        comparison = {"status": "unmeasured", "split": "development", "metric": spec["metric"],
+                      "direction": "max" if table.binary else "min"}
+        for role, recipe in pair.items():
+            trial = evaluate(recipe, 1)
+            trial["source"] = "card_" + role
+            comparison[role + "_trial"] = trial["id"]
+            if "score" in trial:
+                comparison[role + "_score"] = trial["score"]
+            else:
+                comparison[role + "_error"] = trial["error"]
+        if "method_score" in comparison and "control_score" in comparison:
+            gain = (comparison["method_score"] - comparison["control_score"]) * (1 if table.binary else -1)
+            comparison.update(status="measured", gain=gain, outcome="better" if gain > 0 else "worse" if gain < 0 else "tie")
+        record["card_comparison"] = comparison
+        save(work / "solver_record.json", record)
+        messages.append(user_message({"idea_card": card, "comparison": comparison,
+                                      "request": "One more candidate slot is available in this round."}))
+
     cause = "no_valid_recipe"
     for round_no in range(1, 3):
         incumbent = any("score" in t for t in trials)
@@ -157,7 +193,8 @@ def tabular(work, spec, chat, record, deadline):
         if not isinstance(candidates, list) or not candidates:
             results.append({"error": "Expected a non-empty candidates array"})
         else:
-            results = [evaluate(raw, round_no) for raw in candidates[:3]]
+            slots = 1 if pair and round_no == 1 else 3
+            results = [evaluate(raw, round_no) for raw in candidates[:slots]]
         save(work / "solver_record.json", record)
         valid = [t for t in trials if "score" in t]
         feedback = {"development": results}
@@ -189,6 +226,10 @@ def tabular(work, spec, chat, record, deadline):
         if (not table.binary and not table.cat and len(table.cols) <= 12
                 and math.comb(len(table.cols) + 4, 4) * (len(table.fit) + len(table.dev)) <= 5_000_000):
             local.append(("smooth_interactions", {"family": "polynomial", "degree": 4}))
+        if (not table.binary and not table.cat and len(table.cols) <= 12
+                and math.comb(len(table.cols) + 3, 3) * (len(table.fit) + len(table.dev)) <= 5_000_000):
+            local.append(("cubic_interactions", {"family": "polynomial", "degree": 3}))
+        local.append(("regularized_linear", {"family": "linear", "strength": 10.0}))
         local.extend(("refit_capacity", recipe) for recipe in table.refit_alternatives(valid))
         for source, candidate in local:
             candidate_key = table.recipe_key(candidate)
@@ -217,6 +258,7 @@ def tabular(work, spec, chat, record, deadline):
             submission="submission.csv",
             submission_sha256=submission_hash,
             recipe="recipe.json",
+            **({"idea_card": card, "card_comparison": comparison} if pair else {}),
         ),
     )
 
@@ -257,14 +299,18 @@ def search_card_pair(spec):
         return None
     if not all(isinstance(card.get(k), str) and card[k].strip() for k in ("research_question", "method")):
         raise ValueError("A configuration card requires research_question and method")
-    if spec.get("search_profile", "direct") != "direct":
-        raise ValueError("A candidate_pair requires the direct search profile")
+    profile = spec.get("search_profile", "direct")
+    if profile not in ("direct", "hypothesis"):
+        raise ValueError("A candidate_pair requires a direct or hypothesis search profile")
     pair = card["candidate_pair"]
     if not isinstance(pair, dict) or not all(isinstance(pair.get(k), str) and pair[k] in spec["candidates"]
                                              for k in ("control", "method")):
         raise ValueError("Card must name two available candidate IDs")
     if pair["control"] == pair["method"] or spec["max_probes"] < 2:
         raise ValueError("Card comparison requires two distinct candidates and two probes")
+    if profile == "hypothesis" and (pair.get("expected") not in ("better", "worse")
+                                    or not isinstance(pair.get("reason"), str) or not pair["reason"].strip()):
+        raise ValueError("A hypothesis pair requires the method's expected direction and reason")
     return pair
 
 
@@ -305,6 +351,8 @@ def configuration_search(work, spec, chat, record, deadline):
         try:
             if pair is not None and step <= 2:
                 answer = {"candidate": pair["control" if step == 1 else "method"]}
+                if hypothesis and step == 2:
+                    answer.update(expected=pair["expected"], reason=pair["reason"])
             else:
                 answer = propose(chat, messages, deadline - 2)
             if answer.get("finish") is True and scores:
