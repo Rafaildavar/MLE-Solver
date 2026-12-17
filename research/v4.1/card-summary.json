@@ -1,0 +1,18 @@
+{
+  "total": 19,
+  "feasible": 16,
+  "base_completed": 4,
+  "release_completed": 16,
+  "infeasible": [
+    "chain-ambiguous",
+    "pair-missing",
+    "same-code"
+  ],
+  "base_correct_unmeasured": 2,
+  "release_correct_unmeasured": 3,
+  "selected_role": {
+    "method": 4,
+    "control": 3,
+    "other": 9
+  }
+}

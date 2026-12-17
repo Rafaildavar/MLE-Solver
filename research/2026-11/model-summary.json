@@ -1,0 +1,110 @@
+{
+  "task_means": {
+    "wdbc": {
+      "qwen3.6-35b-a3b": 0.9904100529100529,
+      "qwen3.6-fp8": 0.9897486772486772,
+      "qwen3.6-35b-a3b-noreason": 0.992228835978836,
+      "qwen3.6-fp8-noreason": 0.9935515873015872
+    },
+    "diabetes": {
+      "qwen3.6-35b-a3b": 56.21523096878923,
+      "qwen3.6-fp8": 55.54180741892681,
+      "qwen3.6-35b-a3b-noreason": 56.00898922712267,
+      "qwen3.6-fp8-noreason": 56.43715085539195
+    },
+    "friedman1": {
+      "qwen3.6-35b-a3b": 1.0814981042038776,
+      "qwen3.6-fp8": 1.0814981042038776,
+      "qwen3.6-35b-a3b-noreason": 1.1790924355734274,
+      "qwen3.6-fp8-noreason": 1.1569767066225343
+    },
+    "ev": {
+      "qwen3.6-35b-a3b": 0.9337792407675951,
+      "qwen3.6-fp8": 0.9351869617375609,
+      "qwen3.6-35b-a3b-noreason": 0.9347304645642598,
+      "qwen3.6-fp8-noreason": 0.9349591299285734
+    },
+    "digits-scaling": {
+      "qwen3.6-35b-a3b": null,
+      "qwen3.6-fp8": null,
+      "qwen3.6-35b-a3b-noreason": null,
+      "qwen3.6-fp8-noreason": null
+    }
+  },
+  "paired_seeds": {
+    "wdbc": [
+      41,
+      73
+    ],
+    "diabetes": [
+      41,
+      73
+    ],
+    "friedman1": [
+      41
+    ],
+    "ev": [
+      41,
+      73
+    ],
+    "digits-scaling": []
+  },
+  "leaders_by_task": {
+    "wdbc": [
+      "qwen3.6-fp8-noreason"
+    ],
+    "diabetes": [
+      "qwen3.6-fp8"
+    ],
+    "friedman1": [
+      "qwen3.6-35b-a3b",
+      "qwen3.6-fp8"
+    ],
+    "ev": [
+      "qwen3.6-fp8"
+    ],
+    "digits-scaling": []
+  },
+  "model_statistics": {
+    "qwen3.6-35b-a3b": {
+      "attempts": 10,
+      "valid": 9,
+      "elapsed_mean_s": 50.9599538497976,
+      "http_mean_s": 27.6184769,
+      "rate_wait_mean_s": 6.512700000000001,
+      "calls": 35,
+      "reasoning_calls": 35,
+      "completion_tokens": 27476
+    },
+    "qwen3.6-fp8": {
+      "attempts": 10,
+      "valid": 10,
+      "elapsed_mean_s": 44.39962827510317,
+      "http_mean_s": 25.3580033,
+      "rate_wait_mean_s": 5.7269,
+      "calls": 34,
+      "reasoning_calls": 34,
+      "completion_tokens": 21568
+    },
+    "qwen3.6-35b-a3b-noreason": {
+      "attempts": 10,
+      "valid": 7,
+      "elapsed_mean_s": 36.70671354570659,
+      "http_mean_s": 5.051844,
+      "rate_wait_mean_s": 4.7941,
+      "calls": 31,
+      "reasoning_calls": 0,
+      "completion_tokens": 1871
+    },
+    "qwen3.6-fp8-noreason": {
+      "attempts": 10,
+      "valid": 9,
+      "elapsed_mean_s": 37.468780233315194,
+      "http_mean_s": 6.1533892,
+      "rate_wait_mean_s": 4.5092,
+      "calls": 32,
+      "reasoning_calls": 0,
+      "completion_tokens": 2058
+    }
+  }
+}

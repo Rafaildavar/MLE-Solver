@@ -1,0 +1,28 @@
+{
+  "episodes": 118,
+  "ok": 112,
+  "model_adapter_requests": 256,
+  "live_requests": 0,
+  "artifacts": 3144,
+  "manifest_sha256": "1457eb387f57f4d82f12110c66fb2cbd99024dfbbed3db86f68d0f82f562f5aa",
+  "files": {
+    "solver_study.py": "46c7bf03a615b47a76595cdaf5eea6d0fcb45fcba29d304959798f8d669f946f",
+    "benchmark.py": "7bdd4bfc72d66ce91f70f2785e0c29a935879702cebbab080c37ed788ac62e74",
+    "tasks.py": "465761c6667f2cb072e6e5981d2384d9004566a40b1d7f12740d58cc3df00435",
+    "code_research.py": "40cdfc388a1af3fa2adabce1e5babf940bcd620df6b24373ba1508201838909a",
+    "contest_digits.py": "0612b77d1c9a4e9d9ec7a65c7107a206b84d1b7de32a1732a039fa75de092e41",
+    "search_tasks.py": "f75fe29974a77aed2ccc6713d5500eb2d5343cab18a63ed9ba55e42ed5ed8267",
+    "hard_forecast.py": "752551c24b9440bee09a3bb52c0ed70d630f6b7e951b466ed0227bc26127193a",
+    "competition_tasks.py": "191707afc11d7276b1ebfeb739e375fbbbc7c0ad09b128482d8938877c622efb",
+    "research_worker.py": "7cb6dbb92ba68cf97e57e536b1ea60aa0fe0acc7879cfb0694f2f29eb318fbb0",
+    "replay.py": "44e0fdf5188a4f89a8cae83537ae9fb8999a4756e045e89b1ab7a84c5966bef3",
+    "adapter.py": "1dd248de88e186b2a0b22a4e4825be170b112bef4d28e6ae88f72ee4ab142650"
+  },
+  "decision_sha256": "70b35b52d23707787ffec8fc30e8a4b254909d05817d9c7f151d814d2d7d4824",
+  "environment": {
+    "python": "3.10.14",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  }
+}

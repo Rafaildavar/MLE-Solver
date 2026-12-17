@@ -1,0 +1,30 @@
+{
+  "kind": "tabular",
+  "seed": 15500,
+  "metric": "rmse",
+  "target": "target",
+  "id": "id",
+  "rows": [
+    720,
+    240,
+    240
+  ],
+  "budget_s": 60,
+  "instruction": "Minimize RMSE or maximize AUC.",
+  "dev_sampling": "grouped",
+  "group_column": "site",
+  "idea_card": {
+    "id": "E1-rmse",
+    "research_question": "Does this fixed recipe outperform the declared control?",
+    "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+    "recipe_pair": {
+      "method": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": {
+        "family": "linear"
+      }
+    }
+  }
+}

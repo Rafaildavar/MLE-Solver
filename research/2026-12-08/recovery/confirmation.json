@@ -1,0 +1,79 @@
+{
+  "trees": {
+    "control": {
+      "model": "qwen3.6-35b-a3b",
+      "task_sha": "086aae3595594f0b9815eb1de8a190ea9775c945657a4e3c2ed08aeba486c40d",
+      "calls": 7,
+      "probes": 6,
+      "budget_s": 120,
+      "status": "ok",
+      "fixture_sha": "dbc63087ade80b1127b37ce1841d27ddc47c43b1471f9edb3dce6636d0958423",
+      "metric": "research_error",
+      "score": 0.029832041343669208,
+      "winner": "trees",
+      "elapsed_s": 0.4753616669913754,
+      "split": "babf955e9284afbb2c8d6f84ea66157c87e58f97f4edbe505b33217bb052f329",
+      "regret": 0.015503875968992165,
+      "forecast_error": 0.014328165374677043,
+      "forecast": 0.035
+    },
+    "h5": {
+      "model": "qwen3.6-35b-a3b",
+      "task_sha": "086aae3595594f0b9815eb1de8a190ea9775c945657a4e3c2ed08aeba486c40d",
+      "calls": 7,
+      "probes": 6,
+      "budget_s": 120,
+      "status": "ok",
+      "fixture_sha": "dbc63087ade80b1127b37ce1841d27ddc47c43b1471f9edb3dce6636d0958423",
+      "metric": "research_error",
+      "score": 0.022906219201340755,
+      "winner": "trees",
+      "elapsed_s": 0.5565321249887347,
+      "split": "babf955e9284afbb2c8d6f84ea66157c87e58f97f4edbe505b33217bb052f329",
+      "regret": 0.015503875968992165,
+      "forecast_error": 0.0074023432323485905,
+      "forecast": 0.02807417785767155
+    }
+  },
+  "kernel": {
+    "control": {
+      "model": "qwen3.6-fp8",
+      "task_sha": "f06026d68b9e505d3321a98fbbf787999eb6f3d9503fdb472d16383b15e4687f",
+      "calls": 7,
+      "probes": 6,
+      "budget_s": 120,
+      "status": "ok",
+      "fixture_sha": "47461d089f823188e759ece3a3455acbb8d166962c0165c4ba8a2ffd0e02c2fb",
+      "metric": "research_error",
+      "score": 0.01267183462532296,
+      "winner": "kernel",
+      "elapsed_s": 0.5369865420507267,
+      "split": "42f8332a3387e57fb9ef8200ce416f37fc949a23d2e0dbd36529a75da0431f3a",
+      "regret": 0.0,
+      "forecast_error": 0.01267183462532296,
+      "forecast": 0.008
+    },
+    "h5": {
+      "model": "qwen3.6-fp8",
+      "task_sha": "f06026d68b9e505d3321a98fbbf787999eb6f3d9503fdb472d16383b15e4687f",
+      "calls": 7,
+      "probes": 6,
+      "budget_s": 120,
+      "status": "ok",
+      "fixture_sha": "47461d089f823188e759ece3a3455acbb8d166962c0165c4ba8a2ffd0e02c2fb",
+      "metric": "research_error",
+      "score": 0.014476348544704715,
+      "winner": "kernel",
+      "elapsed_s": 0.4339608339359984,
+      "split": "42f8332a3387e57fb9ef8200ce416f37fc949a23d2e0dbd36529a75da0431f3a",
+      "regret": 0.0,
+      "forecast_error": 0.014476348544704715,
+      "forecast": 0.006195486080618246
+    }
+  },
+  "mean": {
+    "control": 0.021251937984496084,
+    "h5": 0.018691283873022733
+  },
+  "enable": true
+}

@@ -1,0 +1,19 @@
+{
+  "recipe": {
+    "family": "linear"
+  },
+  "labels_sha256": "db434284588ffa3944332abf5aa7a68d01274f7617cf9106cf915759cce88879",
+  "role": "control",
+  "split": "holdout",
+  "status": "measured",
+  "scores": {
+    "rmse": 1.71923946829741,
+    "mae": 1.276380497459137,
+    "rows": 240,
+    "sha256": "ff83cab7197d8bdb9cb9bbc55c50d8afecb0f6882fbf09f4f3d6ec0359f03ab5"
+  },
+  "value": 1.71923946829741,
+  "elapsed_s": 0.040889790980145335,
+  "replay_s": 0.035162792017217726,
+  "reproduced": true
+}

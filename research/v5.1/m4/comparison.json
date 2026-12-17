@@ -1,0 +1,46 @@
+{
+  "name": "v4-chain-adaptive",
+  "kind": "code-research",
+  "task": "M4 Hourly",
+  "model": "offline-card-code",
+  "seed": "6200",
+  "budget": "120",
+  "cost": "5.154790878295898",
+  "calls": "4",
+  "title": "Снижает ли поправка к уровню ошибку прогноза M4?",
+  "question": "Does a decaying correction for the recent change in level reduce 48-hour forecast OWA?",
+  "method": "2",
+  "control": "3",
+  "left": "0.745566025773376",
+  "right": "0.6314579440182101",
+  "pair_metric": "OWA",
+  "pair_dir": "min",
+  "gain": "-0.11410808175516596",
+  "dev": [
+    {
+      "control": 0.6444746281308462,
+      "gain": -0.06033975950558168,
+      "level": null,
+      "method": 0.7048143876364279
+    }
+  ],
+  "selected": "4",
+  "score": "0.6310067123503679",
+  "role": "other",
+  "assessment": "worse",
+  "holdout_ci": {
+    "analysis_s": 0.3479798329935875,
+    "attempts": 10000,
+    "fixed_predictions": true,
+    "gain": -0.11410808175516596,
+    "high": -0.06490805433084323,
+    "level": 0.95,
+    "low": -0.16618752666881054,
+    "method": "series",
+    "resamples": 10000,
+    "seed": 6200,
+    "split": "holdout",
+    "status": "estimated",
+    "units": 207
+  }
+}

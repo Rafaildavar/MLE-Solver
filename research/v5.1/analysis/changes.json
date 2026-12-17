@@ -1,0 +1,594 @@
+[
+  {
+    "number": 1,
+    "tags": "Q1",
+    "change": "Аддитивные сплайны",
+    "endpoint": "качество",
+    "metric": "RMSE",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q1",
+    "control_value": 0.698553967583051,
+    "treatment_value": 0.41110730028347453,
+    "gain": 0.28744666729957646,
+    "scope": "Гладкая сумма",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "При сильных взаимодействиях требуется отдельная проверка",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "additive_spline",
+      "wins": 16,
+      "losses": 0,
+      "absolute_ci95": [
+        0.266964471167068,
+        0.30746518776199727
+      ],
+      "holm": 0.000244140625,
+      "v51": 0.41110730028347453,
+      "direct": {
+        "control": 0.45959188447215255,
+        "method": 0.4102890021828786,
+        "wins": 15,
+        "holm": 0.000457763671875,
+        "passed": true
+      }
+    }
+  },
+  {
+    "number": 2,
+    "tags": "Q2",
+    "change": "Логарифм цели и поправка среднего",
+    "endpoint": "качество",
+    "metric": "RMSE",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q2",
+    "control_value": 2.8355020180841097,
+    "treatment_value": 2.6814084572981645,
+    "gain": 0.15409356078594527,
+    "scope": "Положительный отклик",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "Вклад одной поправки поверх экспоненты не установлен",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "log_mean",
+      "wins": 14,
+      "losses": 0,
+      "absolute_ci95": [
+        0.09049072481641286,
+        0.22281870567725554
+      ],
+      "holm": 0.000244140625,
+      "v51": 2.6833496264195595,
+      "direct": {
+        "control": 2.594125588515297,
+        "method": 2.5794593261353533,
+        "wins": 11,
+        "holm": 0.1529541015625,
+        "passed": false
+      }
+    }
+  },
+  {
+    "number": 3,
+    "tags": "Q3",
+    "change": "Разреженная линейная модель",
+    "endpoint": "качество",
+    "metric": "RMSE",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q3",
+    "control_value": 1.50962679444032,
+    "treatment_value": 1.4119471403287702,
+    "gain": 0.09767965411154989,
+    "scope": "Много лишних полей",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "Выигрыш относительно Elastic Net мал",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "sparse_linear",
+      "wins": 16,
+      "losses": 0,
+      "absolute_ci95": [
+        0.07978894946754227,
+        0.11377889797547663
+      ],
+      "holm": 0.000244140625,
+      "v51": 1.4119471403287702,
+      "direct": {
+        "control": 1.4151432474379497,
+        "method": 1.4083592689601858,
+        "wins": 15,
+        "holm": 0.0003662109375,
+        "passed": true
+      }
+    }
+  },
+  {
+    "number": 4,
+    "tags": "Q4",
+    "change": "Регрессия Хьюбера",
+    "endpoint": "качество",
+    "metric": "RMSE",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q4",
+    "control_value": 0.7749390670818903,
+    "treatment_value": 0.6137146656138888,
+    "gain": 0.16122440146800154,
+    "scope": "Редкие ошибки в обучающих метках",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "Экстремальные метки могут быть полезны",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "huber",
+      "wins": 16,
+      "losses": 0,
+      "absolute_ci95": [
+        0.13312414968473243,
+        0.19093996426395915
+      ],
+      "holm": 0.000244140625,
+      "v51": 0.6136393406537534,
+      "direct": {
+        "control": 0.6249777330827091,
+        "method": 0.6121229285198274,
+        "wins": 14,
+        "holm": 0.000457763671875,
+        "passed": true
+      }
+    }
+  },
+  {
+    "number": 5,
+    "tags": "Q5",
+    "change": "Условные дисперсии по классам",
+    "endpoint": "качество",
+    "metric": "AUC",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q5",
+    "control_value": 0.9358677599716975,
+    "treatment_value": 0.9614659521087209,
+    "gain": 0.025598192137023412,
+    "scope": "Классы с разной дисперсией",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "Сильная корреляция признаков не проверена",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "gaussian_nb",
+      "wins": 16,
+      "losses": 0,
+      "absolute_ci95": [
+        0.02233255861277636,
+        0.02898208621653239
+      ],
+      "holm": 0.000244140625,
+      "v51": 0.9609060068146265,
+      "direct": {
+        "control": 0.9524482022728115,
+        "method": 0.961574030171962,
+        "wins": 16,
+        "holm": 0.000244140625,
+        "passed": true
+      }
+    }
+  },
+  {
+    "number": 6,
+    "tags": "Q6",
+    "change": "Разреженные взаимодействия",
+    "endpoint": "качество",
+    "metric": "AUC",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q6",
+    "control_value": 0.7921202565823809,
+    "treatment_value": 0.9023564818049359,
+    "gain": 0.11023622522255494,
+    "scope": "Исходные поля и их пары",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "Матрица взаимодействий должна помещаться в лимит",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "sparse_pairs",
+      "wins": 16,
+      "losses": 0,
+      "absolute_ci95": [
+        0.0992404189134841,
+        0.12196538075655355
+      ],
+      "holm": 0.000244140625,
+      "v51": 0.9022737592194476,
+      "direct": {
+        "control": 0.8562892432098177,
+        "method": 0.9028491434196054,
+        "wins": 16,
+        "holm": 0.000244140625,
+        "passed": true
+      }
+    }
+  },
+  {
+    "number": 7,
+    "tags": "Q7 Q13",
+    "change": "Категории без обрезания словаря",
+    "endpoint": "качество",
+    "metric": "RMSE",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q7",
+    "control_value": 1.020893848903904,
+    "treatment_value": 0.8707252183618355,
+    "gain": 0.15016863054206864,
+    "scope": "Часто повторяющиеся категории",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "У Q7 сильный контроль лучше. У Q13 прямой метод проиграл на новых объектах",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "impact",
+      "wins": 16,
+      "losses": 0,
+      "absolute_ci95": [
+        0.13555550450914577,
+        0.1666660791805117
+      ],
+      "holm": 0.000244140625,
+      "v51": 0.5894902318611589,
+      "direct": {
+        "control": 0.589474152297252,
+        "method": 0.8731506244075463,
+        "wins": 0,
+        "holm": 0.000244140625,
+        "passed": false
+      },
+      "Q13": {
+        "base": 1.019789436729205,
+        "new": 0.8049228528847658,
+        "pure_control": 1.0187763947642745,
+        "pure_method": 0.8049228528847658,
+        "direct_wins": 16,
+        "n": 16,
+        "p": 3.0517578125e-05
+      }
+    }
+  },
+  {
+    "number": 8,
+    "tags": "Q8 Q9",
+    "change": "Сезонные признаки и затухание",
+    "endpoint": "качество",
+    "metric": "RMSE",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v4.1 + Q8",
+    "control_value": 2.287310425553521,
+    "treatment_value": 0.49888929849411817,
+    "gain": 1.7884211270594028,
+    "scope": "Календарный сигнал",
+    "units": 16,
+    "unit": "генераций задачи",
+    "limit": "Перенос на новые временные задачи неоднороден",
+    "implementation": "solver/recipes.py",
+    "protocol": "PLAN.md",
+    "detail": {
+      "family": "calendar",
+      "wins": 16,
+      "losses": 0,
+      "absolute_ci95": [
+        1.645758267237067,
+        1.945205436879966
+      ],
+      "holm": 0.000244140625,
+      "v51": 0.49888929849411817,
+      "direct": {
+        "control": 2.0012697754217967,
+        "method": 0.4982864673163253,
+        "wins": 16,
+        "holm": 0.000244140625,
+        "passed": true
+      },
+      "Q9": {
+        "n": 30,
+        "base": 4.55754900663229,
+        "new": 3.203591633142077
+      }
+    }
+  },
+  {
+    "number": 9,
+    "tags": "S1",
+    "change": "Поиск после обрыва",
+    "endpoint": "исполнение",
+    "metric": "Полностью использованы четыре пробы",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 0,
+    "treatment_value": 42,
+    "gain": 42,
+    "scope": "Отказ после первой попытки обращения",
+    "units": 42,
+    "unit": "входа из семи каталогов",
+    "limit": "При равных пробах две из семи задач хуже среднего пяти перестановок",
+    "implementation": "solver/planning.py",
+    "protocol": "protocols/SEARCH.md",
+    "detail": {
+      "better_than_v41": 6,
+      "better_than_shuffle": 4
+    }
+  },
+  {
+    "number": 10,
+    "tags": "S2",
+    "change": "План 2 × 2",
+    "endpoint": "полнота",
+    "metric": "Измерены четыре сочетания",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 0,
+    "treatment_value": 6,
+    "gain": 6,
+    "scope": "Карточка с двумя явными изменениями",
+    "units": 6,
+    "unit": "задач",
+    "limit": "В трёх случаях совместный эффект поменял знак",
+    "implementation": "solver/planning.py",
+    "protocol": "protocols/SEARCH.md",
+    "detail": {
+      "interaction": {
+        "factor-0": -0.7558750000000174,
+        "factor-1": 0.02100000000000013,
+        "factor-2": 0.327503739474166,
+        "factor-3": -0.0,
+        "factor-4": -0.05555555555555569,
+        "factor-5": 0.5252006420545783
+      }
+    }
+  },
+  {
+    "number": 11,
+    "tags": "R1 R2",
+    "change": "Отсев по кривой и проверка основания",
+    "endpoint": "качество",
+    "metric": "research_error",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 0.043579966127110376,
+    "treatment_value": 0.007101442404757256,
+    "gain": 0.03647852372235312,
+    "scope": "Digits, обрыв после первой пробы",
+    "units": 16,
+    "unit": "разбиений",
+    "limit": "На Foot ошибка выросла. Устойчивость заключения проверена в шести отдельных случаях",
+    "implementation": "solver/run.py",
+    "protocol": "protocols/SEARCH.md",
+    "detail": {
+      "shuffle": 0.01111036334401312,
+      "basis_checks": 6
+    }
+  },
+  {
+    "number": 12,
+    "tags": "C1",
+    "change": "Контроль с условиями среза",
+    "endpoint": "полнота",
+    "metric": "Измерены обе стороны на dev",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 2,
+    "treatment_value": 4,
+    "gain": 2,
+    "scope": "Два среза и два исправления в пределах профиля",
+    "units": 4,
+    "unit": "допустимых сравнения",
+    "limit": "Ещё один контроль без обязательного прогноза не исполнен",
+    "implementation": "solver/code_research.py",
+    "protocol": "protocols/CODE.md",
+    "detail": {}
+  },
+  {
+    "number": 13,
+    "tags": "C2 C5",
+    "change": "Поиск блока и повторное использование контроля",
+    "endpoint": "полнота",
+    "metric": "Измерены структурные правки на dev",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 0,
+    "treatment_value": 4,
+    "gain": 4,
+    "scope": "Четыре однозначные правки",
+    "units": 4,
+    "unit": "сценария",
+    "limit": "Два отрицательных случая C2. Сравнение деревьев не доказывает тождество любых программ",
+    "implementation": "solver/program_tools.py",
+    "protocol": "protocols/CODE.md",
+    "detail": {}
+  },
+  {
+    "number": 14,
+    "tags": "C3",
+    "change": "Сетка из двух заданных значений",
+    "endpoint": "стоимость",
+    "metric": "Обращения к адаптеру",
+    "direction": "min",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 12,
+    "treatment_value": 8,
+    "gain": 4,
+    "scope": "Два режима с доступным и прерванным планировщиком",
+    "units": 4,
+    "unit": "сценария",
+    "limit": "Качество как у ручного ввода той же сетки",
+    "implementation": "solver/code_research.py",
+    "protocol": "protocols/CODE.md",
+    "detail": {
+      "completed": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "number": 15,
+    "tags": "C4",
+    "change": "Явное правило для формы массивов",
+    "endpoint": "исполнение",
+    "metric": "Исполнились архивные программы",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 2,
+    "treatment_value": 4,
+    "gain": 2,
+    "scope": "Четыре ответа Qwen в одном запуске",
+    "units": 4,
+    "unit": "программы",
+    "limit": "Выиграл Naive2. Прироста качества нет",
+    "implementation": "solver/program_tools.py",
+    "protocol": "protocols/CODE.md",
+    "detail": {}
+  },
+  {
+    "number": 16,
+    "tags": "E1 E2",
+    "change": "Проверка групп и времени, интервалы",
+    "endpoint": "корректность",
+    "metric": "Неверные разбиения отклонены до обучения",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 0,
+    "treatment_value": 5,
+    "gain": 5,
+    "scope": "Пересечения, пропуски ключа, порядок и зазор",
+    "units": 5,
+    "unit": "нарушений",
+    "limit": "Нужны обоснованные единицы наблюдения и длина блока",
+    "implementation": "solver/sampling.py",
+    "protocol": "protocols/EVIDENCE.md",
+    "detail": {}
+  },
+  {
+    "number": 17,
+    "tags": "E3 E6",
+    "change": "Пересчёт по векторам и кэш компонентов",
+    "endpoint": "стоимость",
+    "metric": "Обучений компонентов на dev",
+    "direction": "min",
+    "comparator": "sampling",
+    "variant": "devcache",
+    "control_value": 39,
+    "treatment_value": 23,
+    "gain": 16,
+    "scope": "Карточки с совпадающими компонентами, три повтора",
+    "units": 4,
+    "unit": "карточки",
+    "limit": "Снижение числа обучений не гарантирует ускорения общего запуска",
+    "implementation": "solver/validation.py",
+    "protocol": "protocols/EVIDENCE.md",
+    "detail": {
+      "trials_recomputed": 2639,
+      "choices_recomputed": 364
+    }
+  },
+  {
+    "number": 18,
+    "tags": "E8",
+    "change": "Дополнительная граница AUC",
+    "endpoint": "неопределённость",
+    "metric": "Покрытие",
+    "direction": "max",
+    "comparator": "парный бутстрэп",
+    "variant": "консервативная граница",
+    "control_value": 0.102,
+    "treatment_value": 1.0,
+    "gain": 0.898,
+    "scope": "Почти нет ошибок и много совпадений",
+    "units": 500,
+    "unit": "имитаций",
+    "limit": "Средняя ширина выросла с 0,00445 до 0,25035",
+    "implementation": "solver/sampling.py",
+    "protocol": "protocols/EVIDENCE.md",
+    "detail": {
+      "width": [
+        0.004451638286893701,
+        0.2503526079666733
+      ]
+    }
+  },
+  {
+    "number": 19,
+    "tags": "E4 E5",
+    "change": "Сохранение результата при сбоях",
+    "endpoint": "восстановление",
+    "metric": "Читаемое промежуточное состояние",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 0,
+    "treatment_value": 8,
+    "gain": 8,
+    "scope": "Принудительная остановка на одинаковом этапе",
+    "units": 8,
+    "unit": "обрывов",
+    "limit": "Четыре ухудшения на одном Wine при отказе от некорректного ответа",
+    "implementation": "solver/progress.py",
+    "protocol": "protocols/EVIDENCE.md",
+    "detail": {
+      "partial": [
+        2,
+        5
+      ],
+      "adapter": [
+        1,
+        11
+      ]
+    }
+  },
+  {
+    "number": 20,
+    "tags": "E9 E7",
+    "change": "Содержательная проверка и библиотека",
+    "endpoint": "целостность",
+    "metric": "Обнаружены общие искажения",
+    "direction": "max",
+    "comparator": "v4.1",
+    "variant": "v5.1",
+    "control_value": 6,
+    "treatment_value": 33,
+    "gain": 27,
+    "scope": "Копии с пересчитанными локальными хешами",
+    "units": 33,
+    "unit": "отдельных повреждения",
+    "limit": "Нужен доверенный хеш. Архивное правило P1 отклонено",
+    "implementation": "solver/evidence.py",
+    "protocol": "protocols/EVIDENCE.md",
+    "detail": {
+      "inputs": 258,
+      "unique": 236,
+      "families": 13,
+      "real_replays": 16
+    }
+  }
+]

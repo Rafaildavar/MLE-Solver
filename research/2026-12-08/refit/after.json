@@ -1,0 +1,84 @@
+{
+  "solver_sha256": "0f6298565c32d947eec5b64450f7def75e236c20767706d7d783b8a3909d1596",
+  "fault": {
+    "returncode": 0,
+    "elapsed_s": 2.006045625079423,
+    "status": "ok",
+    "public_sha256": {
+      "fit.csv": "3707e88eee96a3dab7a55ab1c3b0e24c56d13fe36f4dba1e4ce53d5b4d261ff1",
+      "dev.csv": "10d102fb782ae872dbe7ce3d2fe045c1a63fd3d42f4b094806ac27ab619bdea1",
+      "test.csv": "cced8f503f528777eab918366a758c55fd733e9c0788cefec91e9817d54169d3"
+    },
+    "model_calls": 2,
+    "handoff": {
+      "completion": "recovered",
+      "recovery": {
+        "strategy": "next_validated_recipe_after_refit",
+        "cause": "ValueError"
+      }
+    },
+    "rmse": 2.445018825327734,
+    "submission_sha256": "a359c91f4375f1ee8b2766466a08df130c323a1a31cc12249d0e48539083669d",
+    "recipe_reproduced": true
+  },
+  "diabetes-307": {
+    "public_sha256": {
+      "dev.csv": "8b3fd5f6cef0307cbeee31672f542e9552d1f746bdceaf440dbf27642c6c46aa",
+      "fit.csv": "9d1a179ce955f21131820666f1e779ec2ecb7a90bdbe9b6e26bcdbc208c49477",
+      "test.csv": "6a4c33e29acc0d8573b13cf81eaf8a91be492a67e3cc0f66d2e40f1fe71c30b8"
+    },
+    "metrics": {
+      "rmse": 52.55387537717412,
+      "mae": 42.14179047350354,
+      "rows": 89,
+      "sha256": "e990d4a572eaf1d135c54280921911936d4bce19e10e344306a214da1216a414"
+    },
+    "model_calls": 2,
+    "elapsed_s": 1.7354722910095006
+  },
+  "diabetes-401": {
+    "public_sha256": {
+      "dev.csv": "909d7d1af3deef7f550d0208c73143fdd1907789add5ebd282205628372f0450",
+      "fit.csv": "0e9ed18d51042fe8b646e366a5681c0cf8ea16b5c0e19c1df8f9c5a87eb1fb19",
+      "test.csv": "4a2d12cbf359a9d35e37130d96ac433b60b75dbc756925bbae0f47dfd53d3e7b"
+    },
+    "metrics": {
+      "rmse": 58.25320011892811,
+      "mae": 48.50035393075648,
+      "rows": 89,
+      "sha256": "31cf61296afc71cd7f4691ff745d5e20136d82cd97bdd13734d6dd837640636c"
+    },
+    "model_calls": 2,
+    "elapsed_s": 1.5788448749808595
+  },
+  "wdbc-307": {
+    "public_sha256": {
+      "dev.csv": "716000e1879b149a2421ac240dc749408cdb45d510ea39eece88dc74292519da",
+      "fit.csv": "615e113049d47c050565d3949aeec3e4cb9614ff42c00b1b85e9a608c7e5329d",
+      "test.csv": "0b22b2e047153f838806f1cb8943a3986e87209f8cbe24d6693316c5cb871e5e"
+    },
+    "metrics": {
+      "auc": 0.9980158730158729,
+      "brier": 0.02287095552365962,
+      "rows": 114,
+      "sha256": "73bd74b295925deb7255739b7d9f783ed25857f864bd7994f5cfdb0a341e14b6"
+    },
+    "model_calls": 2,
+    "elapsed_s": 1.8829486250178888
+  },
+  "wdbc-401": {
+    "public_sha256": {
+      "dev.csv": "2df23800c2f8765a759400a2b55d2a93754260ea3a5e2c2f868337e8e15d40a0",
+      "fit.csv": "49900a7d579ceae1c0a511dc2076ddadaea309b1ad590a123a94a135f55d7aed",
+      "test.csv": "534530edd1acd760e7c1c928ce2481890eeb3fc853e7dd7235572237117e4352"
+    },
+    "metrics": {
+      "auc": 0.9960317460317459,
+      "brier": 0.02294823368452887,
+      "rows": 114,
+      "sha256": "3ad01c3527a9abd86e62cb8cc7fd3a98d727f3a889e44109ca79bc1657f5db80"
+    },
+    "model_calls": 2,
+    "elapsed_s": 2.127942332997918
+  }
+}

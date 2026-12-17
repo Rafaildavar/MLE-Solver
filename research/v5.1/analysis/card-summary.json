@@ -1,0 +1,822 @@
+{
+  "base": {
+    "primary": {
+      "n": 83,
+      "scores": 56,
+      "dev_measured": 59,
+      "valid_distinct": 80,
+      "statuses": {
+        "better": 29,
+        "worse": 26,
+        "unmeasured": 16,
+        "same_algorithm": 3,
+        "interrupted": 8,
+        "tie": 1
+      },
+      "selection": {
+        "method": 18,
+        "control": 10,
+        "other": 28
+      },
+      "other": [
+        "v4-pair-diabetes",
+        "ev-new-1",
+        "ev-new-2",
+        "ev-new-3",
+        "E1-rmse",
+        "E1-small",
+        "recheck-pair-diabetes",
+        "cache-0",
+        "cache-2",
+        "cache-3",
+        "v4-curve-digits-scaling",
+        "v4-curve-trace-bank",
+        "v4-curve-trace-foot",
+        "v4-robust-weekly",
+        "v4-chain-adaptive",
+        "v4-chain-precommit",
+        "v4-reuse-source",
+        "v4-reuse-edit",
+        "true-tie",
+        "transport-duplicate",
+        "transport-nonfinite",
+        "transport-overflow",
+        "transport-length",
+        "basis-1",
+        "basis-2",
+        "basis-3",
+        "basis-4",
+        "basis-5"
+      ],
+      "incomplete": [
+        "v4-pair-missing",
+        "recheck-pair-missing",
+        "v4-chain-ambiguous",
+        "v4-same-code",
+        "slice-day_1",
+        "slice-day_2",
+        "slice-incomplete",
+        "block-wrapped-adaptive",
+        "block-comment-adaptive",
+        "block-wrapped-precommit",
+        "block-comment-precommit",
+        "block-ambiguous",
+        "block-quoted",
+        "tune-adaptive-out",
+        "tune-precommit-out",
+        "shape-phase",
+        "shape-smooth",
+        "reuse-ast-adaptive",
+        "doc-only-adaptive",
+        "reuse-ast-precommit",
+        "doc-only-precommit",
+        "transport-no-choice",
+        "transport-no-message",
+        "transport-wrong-message",
+        "transport-dict-content",
+        "transport-blocks",
+        "transport-wrong-usage"
+      ]
+    },
+    "all": {
+      "n": 108,
+      "scores": 76,
+      "dev_measured": 84,
+      "valid_distinct": 100,
+      "statuses": {
+        "better": 35,
+        "worse": 40,
+        "unmeasured": 16,
+        "invalid_input": 5,
+        "same_algorithm": 3,
+        "interrupted": 8,
+        "tie": 1
+      },
+      "selection": {
+        "method": 18,
+        "control": 12,
+        "other": 46
+      },
+      "other": [
+        "v4-pair-diabetes",
+        "ev-new-1",
+        "ev-new-2",
+        "ev-new-3",
+        "E1-rmse",
+        "E1-small",
+        "recheck-pair-diabetes",
+        "cache-0",
+        "cache-2",
+        "cache-3",
+        "ev-blind-01",
+        "ev-blind-02",
+        "ev-blind-03",
+        "ev-blind-04",
+        "ev-blind-05",
+        "ev-blind-06",
+        "ev-blind-07",
+        "ev-blind-08",
+        "ev-blind-09",
+        "ev-blind-10",
+        "ev-blind-11",
+        "ev-blind-12",
+        "ev-blind-13",
+        "ev-blind-14",
+        "ev-blind-15",
+        "ev-blind-16",
+        "v4-curve-digits-scaling",
+        "v4-curve-trace-bank",
+        "v4-curve-trace-foot",
+        "v4-robust-weekly",
+        "v4-chain-adaptive",
+        "v4-chain-precommit",
+        "v4-reuse-source",
+        "v4-reuse-edit",
+        "true-tie",
+        "transport-duplicate",
+        "transport-nonfinite",
+        "transport-overflow",
+        "transport-length",
+        "basis-1",
+        "basis-2",
+        "basis-3",
+        "basis-4",
+        "basis-5",
+        "gap-known",
+        "gap-unseen"
+      ],
+      "incomplete": [
+        "v4-pair-missing",
+        "E1-shared",
+        "E1-missing",
+        "E2-overlap",
+        "E2-order",
+        "E2-gap",
+        "recheck-pair-missing",
+        "v4-chain-ambiguous",
+        "v4-same-code",
+        "slice-day_1",
+        "slice-day_2",
+        "slice-incomplete",
+        "block-wrapped-adaptive",
+        "block-comment-adaptive",
+        "block-wrapped-precommit",
+        "block-comment-precommit",
+        "block-ambiguous",
+        "block-quoted",
+        "tune-adaptive-out",
+        "tune-precommit-out",
+        "shape-phase",
+        "shape-smooth",
+        "reuse-ast-adaptive",
+        "doc-only-adaptive",
+        "reuse-ast-precommit",
+        "doc-only-precommit",
+        "transport-no-choice",
+        "transport-no-message",
+        "transport-wrong-message",
+        "transport-dict-content",
+        "transport-blocks",
+        "transport-wrong-usage"
+      ]
+    },
+    "by_kind": {
+      "code-research": {
+        "n": 28,
+        "scores": 9,
+        "dev_measured": 12,
+        "valid_distinct": 25,
+        "statuses": {
+          "worse": 8,
+          "unmeasured": 14,
+          "same_algorithm": 3,
+          "interrupted": 2,
+          "tie": 1
+        },
+        "selection": {
+          "other": 5,
+          "control": 4
+        },
+        "other": [
+          "v4-chain-adaptive",
+          "v4-chain-precommit",
+          "v4-reuse-source",
+          "v4-reuse-edit",
+          "true-tie"
+        ],
+        "incomplete": [
+          "v4-chain-ambiguous",
+          "v4-same-code",
+          "slice-day_1",
+          "slice-day_2",
+          "slice-incomplete",
+          "block-wrapped-adaptive",
+          "block-comment-adaptive",
+          "block-wrapped-precommit",
+          "block-comment-precommit",
+          "block-ambiguous",
+          "block-quoted",
+          "tune-adaptive-out",
+          "tune-precommit-out",
+          "shape-phase",
+          "shape-smooth",
+          "reuse-ast-adaptive",
+          "doc-only-adaptive",
+          "reuse-ast-precommit",
+          "doc-only-precommit"
+        ]
+      },
+      "research": {
+        "n": 9,
+        "scores": 9,
+        "dev_measured": 9,
+        "valid_distinct": 9,
+        "statuses": {
+          "better": 4,
+          "worse": 5
+        },
+        "selection": {
+          "other": 8,
+          "method": 1
+        },
+        "other": [
+          "v4-curve-digits-scaling",
+          "v4-curve-trace-bank",
+          "v4-curve-trace-foot",
+          "basis-1",
+          "basis-2",
+          "basis-3",
+          "basis-4",
+          "basis-5"
+        ],
+        "incomplete": []
+      },
+      "search": {
+        "n": 21,
+        "scores": 15,
+        "dev_measured": 15,
+        "valid_distinct": 21,
+        "statuses": {
+          "better": 11,
+          "interrupted": 6,
+          "worse": 4
+        },
+        "selection": {
+          "control": 2,
+          "method": 8,
+          "other": 5
+        },
+        "other": [
+          "v4-robust-weekly",
+          "transport-duplicate",
+          "transport-nonfinite",
+          "transport-overflow",
+          "transport-length"
+        ],
+        "incomplete": [
+          "transport-no-choice",
+          "transport-no-message",
+          "transport-wrong-message",
+          "transport-dict-content",
+          "transport-blocks",
+          "transport-wrong-usage"
+        ]
+      },
+      "tabular": {
+        "n": 25,
+        "scores": 23,
+        "dev_measured": 23,
+        "valid_distinct": 25,
+        "statuses": {
+          "better": 14,
+          "worse": 9,
+          "unmeasured": 2
+        },
+        "selection": {
+          "method": 9,
+          "control": 4,
+          "other": 10
+        },
+        "other": [
+          "v4-pair-diabetes",
+          "ev-new-1",
+          "ev-new-2",
+          "ev-new-3",
+          "E1-rmse",
+          "E1-small",
+          "recheck-pair-diabetes",
+          "cache-0",
+          "cache-2",
+          "cache-3"
+        ],
+        "incomplete": [
+          "v4-pair-missing",
+          "recheck-pair-missing"
+        ]
+      }
+    }
+  },
+  "release": {
+    "primary": {
+      "n": 83,
+      "scores": 74,
+      "dev_measured": 74,
+      "valid_distinct": 80,
+      "statuses": {
+        "better": 35,
+        "worse": 38,
+        "unmeasured": 6,
+        "same_algorithm": 3,
+        "tie": 1
+      },
+      "selection": {
+        "method": 26,
+        "control": 26,
+        "other": 22
+      },
+      "other": [
+        "v4-pair-diabetes",
+        "ev-new-1",
+        "ev-new-2",
+        "ev-new-3",
+        "E1-rmse",
+        "E1-small",
+        "recheck-pair-diabetes",
+        "cache-0",
+        "cache-1",
+        "cache-2",
+        "cache-3",
+        "v4-curve-digits-scaling",
+        "v4-curve-trace-bank",
+        "v4-curve-trace-foot",
+        "v4-robust-weekly",
+        "v4-chain-adaptive",
+        "v4-chain-precommit",
+        "v4-reuse-source",
+        "v4-reuse-edit",
+        "true-tie",
+        "factor-4",
+        "factor-5"
+      ],
+      "incomplete": [
+        "v4-pair-missing",
+        "recheck-pair-missing",
+        "v4-chain-ambiguous",
+        "v4-same-code",
+        "slice-incomplete",
+        "block-ambiguous",
+        "block-quoted",
+        "doc-only-adaptive",
+        "doc-only-precommit"
+      ]
+    },
+    "all": {
+      "n": 124,
+      "scores": 110,
+      "dev_measured": 110,
+      "valid_distinct": 116,
+      "statuses": {
+        "better": 57,
+        "worse": 52,
+        "unmeasured": 6,
+        "invalid_input": 5,
+        "same_algorithm": 3,
+        "tie": 1
+      },
+      "selection": {
+        "method": 37,
+        "control": 28,
+        "other": 45
+      },
+      "other": [
+        "v4-pair-diabetes",
+        "ev-new-1",
+        "ev-new-2",
+        "ev-new-3",
+        "E1-rmse",
+        "E1-small",
+        "recheck-pair-diabetes",
+        "cache-0",
+        "cache-1",
+        "cache-2",
+        "cache-3",
+        "ev-blind-01",
+        "ev-blind-02",
+        "ev-blind-03",
+        "ev-blind-04",
+        "ev-blind-05",
+        "ev-blind-06",
+        "ev-blind-07",
+        "ev-blind-08",
+        "ev-blind-09",
+        "ev-blind-10",
+        "ev-blind-11",
+        "ev-blind-12",
+        "ev-blind-13",
+        "ev-blind-14",
+        "ev-blind-15",
+        "ev-blind-16",
+        "v4-curve-digits-scaling",
+        "v4-curve-trace-bank",
+        "v4-curve-trace-foot",
+        "v4-robust-weekly",
+        "v4-chain-adaptive",
+        "v4-chain-precommit",
+        "v4-reuse-source",
+        "v4-reuse-edit",
+        "true-tie",
+        "factor-4",
+        "factor-5",
+        "Q13-15903",
+        "Q13-15904",
+        "Q13-15909",
+        "Q13-15911",
+        "Q13-15913",
+        "gap-known",
+        "gap-unseen"
+      ],
+      "incomplete": [
+        "v4-pair-missing",
+        "E1-shared",
+        "E1-missing",
+        "E2-overlap",
+        "E2-order",
+        "E2-gap",
+        "recheck-pair-missing",
+        "v4-chain-ambiguous",
+        "v4-same-code",
+        "slice-incomplete",
+        "block-ambiguous",
+        "block-quoted",
+        "doc-only-adaptive",
+        "doc-only-precommit"
+      ]
+    },
+    "by_kind": {
+      "code-research": {
+        "n": 28,
+        "scores": 21,
+        "dev_measured": 21,
+        "valid_distinct": 25,
+        "statuses": {
+          "worse": 20,
+          "unmeasured": 4,
+          "same_algorithm": 3,
+          "tie": 1
+        },
+        "selection": {
+          "other": 5,
+          "control": 16
+        },
+        "other": [
+          "v4-chain-adaptive",
+          "v4-chain-precommit",
+          "v4-reuse-source",
+          "v4-reuse-edit",
+          "true-tie"
+        ],
+        "incomplete": [
+          "v4-chain-ambiguous",
+          "v4-same-code",
+          "slice-incomplete",
+          "block-ambiguous",
+          "block-quoted",
+          "doc-only-adaptive",
+          "doc-only-precommit"
+        ]
+      },
+      "research": {
+        "n": 9,
+        "scores": 9,
+        "dev_measured": 9,
+        "valid_distinct": 9,
+        "statuses": {
+          "better": 4,
+          "worse": 5
+        },
+        "selection": {
+          "other": 3,
+          "method": 2,
+          "control": 4
+        },
+        "other": [
+          "v4-curve-digits-scaling",
+          "v4-curve-trace-bank",
+          "v4-curve-trace-foot"
+        ],
+        "incomplete": []
+      },
+      "search": {
+        "n": 21,
+        "scores": 21,
+        "dev_measured": 21,
+        "valid_distinct": 21,
+        "statuses": {
+          "better": 17,
+          "worse": 4
+        },
+        "selection": {
+          "control": 2,
+          "method": 16,
+          "other": 3
+        },
+        "other": [
+          "v4-robust-weekly",
+          "factor-4",
+          "factor-5"
+        ],
+        "incomplete": []
+      },
+      "tabular": {
+        "n": 25,
+        "scores": 23,
+        "dev_measured": 23,
+        "valid_distinct": 25,
+        "statuses": {
+          "better": 14,
+          "worse": 9,
+          "unmeasured": 2
+        },
+        "selection": {
+          "method": 8,
+          "control": 4,
+          "other": 11
+        },
+        "other": [
+          "v4-pair-diabetes",
+          "ev-new-1",
+          "ev-new-2",
+          "ev-new-3",
+          "E1-rmse",
+          "E1-small",
+          "recheck-pair-diabetes",
+          "cache-0",
+          "cache-1",
+          "cache-2",
+          "cache-3"
+        ],
+        "incomplete": [
+          "v4-pair-missing",
+          "recheck-pair-missing"
+        ]
+      }
+    }
+  },
+  "final": {
+    "primary": {
+      "n": 83,
+      "scores": 74,
+      "dev_measured": 74,
+      "valid_distinct": 80,
+      "statuses": {
+        "better": 35,
+        "worse": 38,
+        "unmeasured": 6,
+        "same_algorithm": 3,
+        "tie": 1
+      },
+      "selection": {
+        "method": 26,
+        "control": 26,
+        "other": 22
+      },
+      "other": [
+        "v4-pair-diabetes",
+        "ev-new-1",
+        "ev-new-2",
+        "ev-new-3",
+        "E1-rmse",
+        "E1-small",
+        "recheck-pair-diabetes",
+        "cache-0",
+        "cache-1",
+        "cache-2",
+        "cache-3",
+        "v4-curve-digits-scaling",
+        "v4-curve-trace-bank",
+        "v4-curve-trace-foot",
+        "v4-robust-weekly",
+        "v4-chain-adaptive",
+        "v4-chain-precommit",
+        "v4-reuse-source",
+        "v4-reuse-edit",
+        "true-tie",
+        "factor-4",
+        "factor-5"
+      ],
+      "incomplete": [
+        "v4-pair-missing",
+        "recheck-pair-missing",
+        "v4-chain-ambiguous",
+        "v4-same-code",
+        "slice-incomplete",
+        "block-ambiguous",
+        "block-quoted",
+        "doc-only-adaptive",
+        "doc-only-precommit"
+      ]
+    },
+    "all": {
+      "n": 140,
+      "scores": 126,
+      "dev_measured": 126,
+      "valid_distinct": 132,
+      "statuses": {
+        "better": 73,
+        "worse": 52,
+        "unmeasured": 6,
+        "invalid_input": 5,
+        "same_algorithm": 3,
+        "tie": 1
+      },
+      "selection": {
+        "method": 42,
+        "control": 28,
+        "other": 56
+      },
+      "other": [
+        "v4-pair-diabetes",
+        "ev-new-1",
+        "ev-new-2",
+        "ev-new-3",
+        "E1-rmse",
+        "E1-small",
+        "recheck-pair-diabetes",
+        "cache-0",
+        "cache-1",
+        "cache-2",
+        "cache-3",
+        "ev-blind-01",
+        "ev-blind-02",
+        "ev-blind-03",
+        "ev-blind-04",
+        "ev-blind-05",
+        "ev-blind-06",
+        "ev-blind-07",
+        "ev-blind-08",
+        "ev-blind-09",
+        "ev-blind-10",
+        "ev-blind-11",
+        "ev-blind-12",
+        "ev-blind-13",
+        "ev-blind-14",
+        "ev-blind-15",
+        "ev-blind-16",
+        "v4-curve-digits-scaling",
+        "v4-curve-trace-bank",
+        "v4-curve-trace-foot",
+        "v4-robust-weekly",
+        "v4-chain-adaptive",
+        "v4-chain-precommit",
+        "v4-reuse-source",
+        "v4-reuse-edit",
+        "true-tie",
+        "factor-4",
+        "factor-5",
+        "Q13-15901",
+        "Q13-15902",
+        "Q13-15903",
+        "Q13-15904",
+        "Q13-15905",
+        "Q13-15906",
+        "Q13-15907",
+        "Q13-15908",
+        "Q13-15909",
+        "Q13-15910",
+        "Q13-15911",
+        "Q13-15912",
+        "Q13-15913",
+        "Q13-15914",
+        "Q13-15915",
+        "Q13-15916",
+        "gap-known",
+        "gap-unseen"
+      ],
+      "incomplete": [
+        "v4-pair-missing",
+        "E1-shared",
+        "E1-missing",
+        "E2-overlap",
+        "E2-order",
+        "E2-gap",
+        "recheck-pair-missing",
+        "v4-chain-ambiguous",
+        "v4-same-code",
+        "slice-incomplete",
+        "block-ambiguous",
+        "block-quoted",
+        "doc-only-adaptive",
+        "doc-only-precommit"
+      ]
+    },
+    "by_kind": {
+      "code-research": {
+        "n": 28,
+        "scores": 21,
+        "dev_measured": 21,
+        "valid_distinct": 25,
+        "statuses": {
+          "worse": 20,
+          "unmeasured": 4,
+          "same_algorithm": 3,
+          "tie": 1
+        },
+        "selection": {
+          "other": 5,
+          "control": 16
+        },
+        "other": [
+          "v4-chain-adaptive",
+          "v4-chain-precommit",
+          "v4-reuse-source",
+          "v4-reuse-edit",
+          "true-tie"
+        ],
+        "incomplete": [
+          "v4-chain-ambiguous",
+          "v4-same-code",
+          "slice-incomplete",
+          "block-ambiguous",
+          "block-quoted",
+          "doc-only-adaptive",
+          "doc-only-precommit"
+        ]
+      },
+      "research": {
+        "n": 9,
+        "scores": 9,
+        "dev_measured": 9,
+        "valid_distinct": 9,
+        "statuses": {
+          "better": 4,
+          "worse": 5
+        },
+        "selection": {
+          "other": 3,
+          "method": 2,
+          "control": 4
+        },
+        "other": [
+          "v4-curve-digits-scaling",
+          "v4-curve-trace-bank",
+          "v4-curve-trace-foot"
+        ],
+        "incomplete": []
+      },
+      "search": {
+        "n": 21,
+        "scores": 21,
+        "dev_measured": 21,
+        "valid_distinct": 21,
+        "statuses": {
+          "better": 17,
+          "worse": 4
+        },
+        "selection": {
+          "control": 2,
+          "method": 16,
+          "other": 3
+        },
+        "other": [
+          "v4-robust-weekly",
+          "factor-4",
+          "factor-5"
+        ],
+        "incomplete": []
+      },
+      "tabular": {
+        "n": 25,
+        "scores": 23,
+        "dev_measured": 23,
+        "valid_distinct": 25,
+        "statuses": {
+          "better": 14,
+          "worse": 9,
+          "unmeasured": 2
+        },
+        "selection": {
+          "method": 8,
+          "control": 4,
+          "other": 11
+        },
+        "other": [
+          "v4-pair-diabetes",
+          "ev-new-1",
+          "ev-new-2",
+          "ev-new-3",
+          "E1-rmse",
+          "E1-small",
+          "recheck-pair-diabetes",
+          "cache-0",
+          "cache-1",
+          "cache-2",
+          "cache-3"
+        ],
+        "incomplete": [
+          "v4-pair-missing",
+          "recheck-pair-missing"
+        ]
+      }
+    }
+  }
+}

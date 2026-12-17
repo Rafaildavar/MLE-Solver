@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "elapsed_s": 4.708109958999557,
+  "labels_sha256": "db434284588ffa3944332abf5aa7a68d01274f7617cf9106cf915759cce88879",
+  "scores": {
+    "rmse": 1.0520694732210767,
+    "mae": 0.8300159379305218,
+    "rows": 240,
+    "sha256": "225e91823c9a8a8c49441bc45c852aa5000e1e720461f9904b6cc78ad22e92cb"
+  },
+  "reproduced": true
+}

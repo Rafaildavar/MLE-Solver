@@ -1,0 +1,405 @@
+[
+  {
+    "snapshot": "2026-11-30",
+    "archive": "20261130_neuraldeep_solver/source/solver",
+    "commit": "a6c3e59b1fa20329069b272fb2bacdec157c02e9",
+    "detail": "Original standalone tabular and learning-curve solver",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "provider.py": "9df108c13d32eb5305842beb285514a26b77f13c018c44df9bc01236c7cad91c",
+      "run.py": "0cd34e6c82f382694680eee1025fe924121193282a3f8225baff1abcd1f11c34",
+      "tabular.py": "26c3b9ac4dc792f1e846c95f1c96af3fd1b7348fb8a9c4d595acfc6280c4ec4c"
+    }
+  },
+  {
+    "snapshot": "2026-11-30",
+    "archive": "20261130_neuraldeep_model_comparison/source/solver",
+    "commit": "2e59c29d0015d3d8b6ed0e01380c960a4f9fcd98",
+    "detail": "Model comparison across four Qwen configurations",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "provider.py": "58b504ee8153a749dd13182ed14a4f18a69356c968a1068b45cc96d5311fe379",
+      "run.py": "3ded0f115043cf91dfaa4a647602c420820340c60e75a9345ac99e611430af46",
+      "tabular.py": "88af621eb4ad2d4b37cff1d6cfc56677399758eca8aaf2db7619feb12decb52a"
+    }
+  },
+  {
+    "snapshot": "2026-11-30",
+    "archive": "20261130_mle_solver_reliability/source/solver",
+    "commit": "ef276e9917d2d659e9f410e6f761e20b81c60c45",
+    "detail": "Recovery from failed planner calls",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "provider.py": "58b504ee8153a749dd13182ed14a4f18a69356c968a1068b45cc96d5311fe379",
+      "run.py": "8a1f728e1857ab0f589aecbe26ff0796af1d6e27a14761eab86c964691291f07",
+      "tabular.py": "88af621eb4ad2d4b37cff1d6cfc56677399758eca8aaf2db7619feb12decb52a"
+    }
+  },
+  {
+    "snapshot": "2026-11-30",
+    "archive": "20261130_mle_research_upgrade/source/solver",
+    "commit": "122b0605d4958ccb0b3614865f8cfbf16e6a50d4",
+    "detail": "Recipe refinement, blends and forecast extrapolation",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "provider.py": "58b504ee8153a749dd13182ed14a4f18a69356c968a1068b45cc96d5311fe379",
+      "run.py": "107264781110d4b0194d26d4e8ffd4f3720ae7b53adbc65702efe5ee8b3d99be",
+      "tabular.py": "f8b4bd2e856d3921c2eaaad632d2ada87ad5dc95ef8edebb453c303c8560fcd6"
+    }
+  },
+  {
+    "snapshot": "2026-12-02",
+    "archive": "20261202_mle_cold_start/after/solver",
+    "commit": "ad1988a41224539108aadc05ceff88378afc4c28",
+    "detail": "Fallback before the first successful validation",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "provider.py": "58b504ee8153a749dd13182ed14a4f18a69356c968a1068b45cc96d5311fe379",
+      "run.py": "2c55fabf75a52d1db6fb858e7b610c9085d7795aa42a6bcc58a9adf3458c0de8",
+      "tabular.py": "55e9eb074cf790a756e5786e04b813c4c6b846885e0e6203c3e1a41723f491d6"
+    }
+  },
+  {
+    "snapshot": "2026-12-02",
+    "archive": "20261202_mle_search/source/solver",
+    "commit": "5110b04b2affbde3d4cd69882d74bde1a14730f3",
+    "detail": "Configuration search with measured feedback",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py",
+      "test_research_patterns.py",
+      "test_solver.py"
+    ],
+    "modules": {
+      "provider.py": "58b504ee8153a749dd13182ed14a4f18a69356c968a1068b45cc96d5311fe379",
+      "run.py": "22051c6df43f1f45e586aefe0651368b2fc974cbcc3b1cc47698835bc022e28c",
+      "tabular.py": "55e9eb074cf790a756e5786e04b813c4c6b846885e0e6203c3e1a41723f491d6"
+    }
+  },
+  {
+    "snapshot": "2026-12-02",
+    "archive": "20261202_mle_paper/source/solver",
+    "commit": "48b4a6b1ac4793530b590029500a77227f6b9561",
+    "detail": "Hypotheses and directional predictions before trials",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "provider.py": "58b504ee8153a749dd13182ed14a4f18a69356c968a1068b45cc96d5311fe379",
+      "run.py": "135ff3bce37d1f000787909860231b395313acfbeaed055b4417dfd2c202bfa2",
+      "tabular.py": "55e9eb074cf790a756e5786e04b813c4c6b846885e0e6203c3e1a41723f491d6"
+    }
+  },
+  {
+    "snapshot": "2026-12-02",
+    "archive": "20261202_mle_competition_traces/source/MLE AGENT/solver",
+    "commit": "6b1fc7600c34d352a2dd0c665cc68a774984f159",
+    "detail": "Planner request and response journal",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py",
+      "test_research_patterns.py",
+      "test_solver.py"
+    ],
+    "modules": {
+      "provider.py": "695b337698ea34b07f6a135c0ebc209fafb5223561e5c50417164480823f3cd6",
+      "run.py": "344abf199590b29954016e631f788ac6d73d6be3007def859cd918d39e385bf3",
+      "tabular.py": "55e9eb074cf790a756e5786e04b813c4c6b846885e0e6203c3e1a41723f491d6"
+    }
+  },
+  {
+    "snapshot": "2026-12-02",
+    "archive": "20261202_mle_contest_iteration/release/MLE AGENT/solver",
+    "commit": "b2eb4f92625a11988e8e9f1b3d60703436f65cfd",
+    "detail": "Replay and group stability diagnostics",
+    "files": [
+      "provider.py",
+      "replay_calls.py",
+      "run.py",
+      "tabular.py",
+      "test_replay_calls.py",
+      "test_research_patterns.py",
+      "test_solver.py"
+    ],
+    "modules": {
+      "provider.py": "695b337698ea34b07f6a135c0ebc209fafb5223561e5c50417164480823f3cd6",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "3be2341d37cd1f15309934f22c8ff484143fb0511f0cbe6f973d94809328b9b2",
+      "tabular.py": "55e9eb074cf790a756e5786e04b813c4c6b846885e0e6203c3e1a41723f491d6"
+    }
+  },
+  {
+    "snapshot": "2026-12-02",
+    "archive": "20261202_mle_hard_research/source/MLE AGENT/solver",
+    "commit": "c9e1ab4c7761efd3ff68f1c3bdbcb6341e9ed42b",
+    "detail": "Program search with feedback and ablations",
+    "files": [
+      "code_research.py",
+      "provider.py",
+      "replay_calls.py",
+      "run.py",
+      "tabular.py",
+      "test_replay_calls.py",
+      "test_research_patterns.py",
+      "test_solver.py"
+    ],
+    "modules": {
+      "code_research.py": "eda9be07b75713a957fd8b8a42e37c5ceceabeb9effa20fd2a544b5ad72d51d5",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "439e7eec22bb1452814e840532b6c669c6018a4139a4029788dabb374ba1eefe",
+      "tabular.py": "55e9eb074cf790a756e5786e04b813c4c6b846885e0e6203c3e1a41723f491d6"
+    }
+  },
+  {
+    "snapshot": "2026-12-08",
+    "archive": "mle_solver_five_v1/source/control",
+    "commit": "d7ad83654eda2901636e8d115d7c6266f4369a3b",
+    "detail": "Retry the next validated recipe after failed refitting",
+    "files": [
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "code_research.py": "eda9be07b75713a957fd8b8a42e37c5ceceabeb9effa20fd2a544b5ad72d51d5",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "0f6298565c32d947eec5b64450f7def75e236c20767706d7d783b8a3909d1596",
+      "tabular.py": "55e9eb074cf790a756e5786e04b813c4c6b846885e0e6203c3e1a41723f491d6"
+    }
+  },
+  {
+    "snapshot": "2026-12-08",
+    "archive": "mle_solver_five_v1/source/installed",
+    "commit": "2cb7fb1267c3fef5e7a378eb7635dad2b4aee10d",
+    "detail": "Five tabular experiments and portfolio checks",
+    "files": [
+      "code_research.py",
+      "provider.py",
+      "replay_calls.py",
+      "run.py",
+      "tabular.py",
+      "test_replay_calls.py",
+      "test_research_patterns.py",
+      "test_solver.py"
+    ],
+    "modules": {
+      "code_research.py": "a1ee607b10a4f3df541b92c318a3272a4edfffe894212bd662acb5ad468e4439",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+      "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+    }
+  },
+  {
+    "snapshot": "2026-12-08",
+    "archive": "mle_solver_research_cycle_v1/source/installed",
+    "commit": "fa9e177f24b0a1b79d584d829f3b194202b593c6",
+    "detail": "Recovery and research comparisons in three modes",
+    "files": [
+      "code_research.py",
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "code_research.py": "c21438c23105db8798c21fad6bac0f99902e6e8a43e511d654c4ff448e618e0f",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+      "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+    }
+  },
+  {
+    "snapshot": "2026-12-08",
+    "archive": "mle_solver_card_ablation_v1/source/updated",
+    "commit": "9bfeb121da04a8f9db2ca4a4c4e47301aed4a17c",
+    "detail": "Declare the method and control before measurement",
+    "files": [
+      "code_research.py",
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "code_research.py": "2b928d7659ccd8a31231683eed6fb8fed260343ec48258fdf0b3ec1b965fdee8",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "d42f041cb510e6e59aab93b9c99193bcaf166524834c264e1201f18f8521b1a1",
+      "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+    }
+  },
+  {
+    "snapshot": "2026-12-08",
+    "archive": "mle_solver_five_v2/source/release",
+    "commit": "07b1d4ba38f145ad6a417e3c62f6acfb10f66add",
+    "detail": "Reuse controls, report interrupted pairs and calibrate curves",
+    "files": [
+      "code_research.py",
+      "provider.py",
+      "run.py",
+      "tabular.py"
+    ],
+    "modules": {
+      "code_research.py": "e02382d9fab2e8acad4b303fc839700db187b26dc7371fc43061150f613875cf",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "b1e61186884b89d9251e74dbaf28f9c0aa581fcf237132e6499cf8bf0c46ff13",
+      "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+    }
+  },
+  {
+    "snapshot": "2026-12-10",
+    "archive": "mle_solver_ten_v4/source/base",
+    "commit": "db67bd19f0117ee6ca72da8f053bddfb838eda91",
+    "detail": "Ten experiments on code, search and tabular comparisons",
+    "files": [
+      "code_research.py",
+      "provider.py",
+      "replay_calls.py",
+      "requirements.txt",
+      "run.py",
+      "tabular.py",
+      "test_replay_calls.py",
+      "test_research_cycle.py",
+      "test_research_patterns.py",
+      "test_solver.py"
+    ],
+    "modules": {
+      "code_research.py": "7d16252f323f8dccacc68ddb16cfffe767409b7cffa18b6569a811f8fe44a562",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "e0f50b46c1edcc42a693813424a0cf6aa8cf175914a4b986ff9e3706ba914847",
+      "tabular.py": "7eca69f501a43500a28c95933c033ccad2205924b005a0db26a8c02bc2f666dd"
+    }
+  },
+  {
+    "snapshot": "2026-12-12",
+    "archive": "mle_solver_twenty_v5/source/base",
+    "commit": "90b9c2ec57ddbaf6df64e2a167238aa9d3719319",
+    "detail": "v4.1 evidence verification and broader tabular coverage",
+    "files": [
+      "code_research.py",
+      "evidence.py",
+      "examples/blend-diabetes.json",
+      "examples/chain-adaptive.json",
+      "examples/curve-digits-scaling.json",
+      "examples/declared-regions-auc.json",
+      "examples/robust-weekly.json",
+      "examples/season-pair.json",
+      "provider.py",
+      "replay_calls.py",
+      "requirements.txt",
+      "run.py",
+      "tabular.py",
+      "test_replay_calls.py",
+      "test_research_cycle.py",
+      "test_research_patterns.py",
+      "test_seasonal.py",
+      "test_solver.py",
+      "test_v4.py",
+      "test_wide.py",
+      "tools/experiment_brief.py",
+      "tools/test_experiment_brief.py"
+    ],
+    "modules": {
+      "code_research.py": "ae0e1fdc96bfed71d1cb5ff72f062e39bec0e5395ea115c5d560f34071190699",
+      "evidence.py": "55e7e737591e9f2d255496f06047718fca5266b8ca300c0b766db41cd7a93fa4",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "af76643e7a3a2d45c413c0c431ea67722c0a7e2ecfe4677e59d3f82b454a13c9",
+      "tabular.py": "5f250132452d49eb184c342b3bb8806c6c7d30c8f42291a4be193e9c33d638c5",
+      "tools/experiment_brief.py": "9af9eef78837a9015799f31790166a0559b101e91092b9a943aebbb79ac2b445"
+    }
+  },
+  {
+    "snapshot": "2026-12-15",
+    "archive": "mle_solver_twenty_v5/source/complete",
+    "commit": "d49db57204d7f82cabb53c9521e459371080c7e4",
+    "detail": "v5.1 split checks, program edits and verifiable handoffs",
+    "files": [
+      "code_research.py",
+      "evidence.py",
+      "examples/blend-diabetes.json",
+      "examples/category-ridge.json",
+      "examples/chain-adaptive.json",
+      "examples/curve-digits-scaling.json",
+      "examples/declared-regions-auc.json",
+      "examples/factorial-mountaincar.json",
+      "examples/grouped-inference.json",
+      "examples/m4-parameter-sweep.json",
+      "examples/m4-proposal-slice.json",
+      "examples/m4-proposal-statements.json",
+      "examples/m4-shape-contract.json",
+      "examples/robust-weekly.json",
+      "examples/season-pair.json",
+      "examples/temporal-inference.json",
+      "planning.py",
+      "program_tools.py",
+      "progress.py",
+      "provider.py",
+      "recipes.py",
+      "replay_calls.py",
+      "requirements.txt",
+      "run.py",
+      "sampling.py",
+      "tabular.py",
+      "test_replay_calls.py",
+      "test_research_cycle.py",
+      "test_research_patterns.py",
+      "test_seasonal.py",
+      "test_solver.py",
+      "test_v4.py",
+      "test_v5_planning.py",
+      "test_v5_programs.py",
+      "test_v5_tables.py",
+      "test_wide.py",
+      "tools/experiment_brief.py",
+      "tools/test_experiment_brief.py",
+      "tools/test_trace_library.py",
+      "tools/trace_library.py",
+      "validation.py"
+    ],
+    "modules": {
+      "code_research.py": "0f7df5040adb9eb0642344ded9fb5e3668a8575f16926611b317e84b87f5723a",
+      "evidence.py": "c0474cdad384b15d83fdca8c62d34388290b1be5372e93378e36d17fb699001e",
+      "planning.py": "1aca78bdeda57c6e75b8c2e91186faeb10a61328843482d312129eb3fdb26f2b",
+      "program_tools.py": "a89e351073619d8353dff1a97009aab24d0a5fa21d458a257fe07625d7ad5c6d",
+      "progress.py": "a83ed1b1ce38f84a02f2af96cb6747c3c6cf97f5483926b641dc1a02b0e70714",
+      "provider.py": "645ab8c8bb1d5de5c89d160062374887a14a4ec4366ebcb739e27bf0b12fe524",
+      "recipes.py": "8a5b45fe9680f4b93b0d3f5bc19fad8958ab9df1dfa0b56a51695551cef989aa",
+      "replay_calls.py": "7c021289020780764aaec083c9fda92501162d05ea488839adf692c67f43124e",
+      "run.py": "77fab342ddb0ac6b5df7e6e780dfeaa0a140794db323356099bfe75aa0e629aa",
+      "sampling.py": "aaecdd0776a70dd845021f751efac6dc969312d0af1c3d8dc6c1c23774f84cba",
+      "tabular.py": "cd68c0706f37681357fae34b75eb47ac71f48884e9b44297cd694d3baf1a2d77",
+      "tools/experiment_brief.py": "717ee2d3ca846a6620323165eb0e4067487381a14f64028829efd8c1bd80483a",
+      "tools/trace_library.py": "889ba6419a3ad338ae6b8d15be88d0de0cdc7f9b98fbf4220c6e92da5df6f9f1",
+      "validation.py": "df4686547e9f7f455fe0aec05d711e4901d5d6f0f43576f2b70209ced7263411"
+    }
+  }
+]

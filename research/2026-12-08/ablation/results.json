@@ -1,0 +1,284 @@
+{
+  "paired_completed": {
+    "control": 1,
+    "updated": 3
+  },
+  "feasible_cases": 3,
+  "outcomes": {
+    "control": {
+      "weights": {
+        "elapsed_s": 4.668810129165649,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "063e3c50abe9a934bdd4be2d1b2233cb26368e8f8be0baf516bd117b5ce19627",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": false
+      },
+      "equal": {
+        "elapsed_s": 2.3666889667510986,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "cc903789c2a89a24a6b63433e1bad7f5c0e412762a480b139e07818a225c9b84",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": false
+      },
+      "already-paired": {
+        "elapsed_s": 2.3466968536376953,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "2e774a095851730cc5c1623baff473f3b99220529cb394170810d22f9f191d21",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": true,
+        "pair_holdout": {
+          "method": 0.5034499766011928,
+          "control": 0.6880654444313907
+        }
+      },
+      "broken-control": {
+        "elapsed_s": 2.038011074066162,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "c5f04b6f5778acd43ff554ab881f197f663637bc2640eed6947e21376bc61078",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": null
+      },
+      "last-probe": {
+        "elapsed_s": 6.0002100467681885,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 3,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "32c8a982e03c2fb35878c26a22fd7c258eefe8ff17966fb6b2c7fe46b3605384",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "416e1d5457f50582eabc739e037e5e5ea305fc7a8108d6c10612e59870feb99a",
+        "designated_pair_measured": null
+      },
+      "no-card": {
+        "elapsed_s": 11.560788869857788,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "f99a92778289fc7b19fa1981a6226bfd36d319fa94fc5266aa4e83277a39b757",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": null
+      }
+    },
+    "updated": {
+      "weights": {
+        "elapsed_s": 4.875904083251953,
+        "model_calls": 4,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "063e3c50abe9a934bdd4be2d1b2233cb26368e8f8be0baf516bd117b5ce19627",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": true,
+        "pair_holdout": {
+          "method": 0.5034499766011928,
+          "control": 0.6880654444313907
+        },
+        "card_ablation": {
+          "status": "measured",
+          "split": "development",
+          "metric": "OWA",
+          "direction": "min",
+          "method_trial": 2,
+          "control_trial": 3,
+          "method_score": 0.5161688705844107,
+          "control_score": 0.6710194737007983,
+          "gain": 0.15485060311638754,
+          "outcome": "better"
+        }
+      },
+      "equal": {
+        "elapsed_s": 2.5350661277770996,
+        "model_calls": 4,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "cc903789c2a89a24a6b63433e1bad7f5c0e412762a480b139e07818a225c9b84",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": true,
+        "pair_holdout": {
+          "method": 0.6880654444313907,
+          "control": 0.5034499766011928
+        },
+        "card_ablation": {
+          "status": "measured",
+          "split": "development",
+          "metric": "OWA",
+          "direction": "min",
+          "method_trial": 2,
+          "control_trial": 3,
+          "method_score": 0.6710194737007983,
+          "control_score": 0.5161688705844107,
+          "gain": -0.15485060311638754,
+          "outcome": "worse"
+        }
+      },
+      "already-paired": {
+        "elapsed_s": 2.3091042041778564,
+        "model_calls": 4,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "2e774a095851730cc5c1623baff473f3b99220529cb394170810d22f9f191d21",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": true,
+        "pair_holdout": {
+          "method": 0.5034499766011928,
+          "control": 0.6880654444313907
+        },
+        "card_ablation": {
+          "status": "measured",
+          "split": "development",
+          "metric": "OWA",
+          "direction": "min",
+          "method_trial": 2,
+          "control_trial": 3,
+          "method_score": 0.5161688705844107,
+          "control_score": 0.6710194737007983,
+          "gain": 0.15485060311638754,
+          "outcome": "better"
+        }
+      },
+      "broken-control": {
+        "elapsed_s": 1.8279671669006348,
+        "model_calls": 4,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "c5f04b6f5778acd43ff554ab881f197f663637bc2640eed6947e21376bc61078",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": null,
+        "card_ablation": {
+          "status": "unmeasured",
+          "split": "development",
+          "metric": "OWA",
+          "direction": "min",
+          "method_trial": 2,
+          "control_trial": 3,
+          "method_score": 0.5161688705844107,
+          "control_error": "ValueError: Edit must match one unique string in its parent",
+          "reason": "control_failed"
+        }
+      },
+      "last-probe": {
+        "elapsed_s": 5.9278481006622314,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 3,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "32c8a982e03c2fb35878c26a22fd7c258eefe8ff17966fb6b2c7fe46b3605384",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "416e1d5457f50582eabc739e037e5e5ea305fc7a8108d6c10612e59870feb99a",
+        "designated_pair_measured": null,
+        "card_ablation": {
+          "status": "unmeasured",
+          "split": "development",
+          "metric": "OWA",
+          "direction": "min",
+          "method_trial": 4,
+          "control_trial": null,
+          "method_score": 0.5161688705844107,
+          "reason": "probe_budget_exhausted"
+        }
+      },
+      "no-card": {
+        "elapsed_s": 11.449458122253418,
+        "model_calls": 5,
+        "probes": 4,
+        "model": "codex-current-session",
+        "budget_s": 120,
+        "winner": 4,
+        "winner_holdout": 0.5295267391702244,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "task_sha256": "f99a92778289fc7b19fa1981a6226bfd36d319fa94fc5266aa4e83277a39b757",
+        "predictions_sha256": "100c51032b1c6cad06752db859ab4d99cec585431c20fe6ec5b2bb1ea5942e8f",
+        "selection_sha256": "5bbcf5cf30ce04ea6028b39b2692b46e562869e1a32ff4a9ded0c2e3321fd313",
+        "designated_pair_measured": null
+      }
+    }
+  },
+  "open": {
+    "pair_dev": {
+      "method": 0.7049840764620023,
+      "control": 0.6423255094498103
+    },
+    "pair_holdout": {
+      "method": 0.7481458799277355,
+      "control": 0.6385129189957321
+    },
+    "winner": 4,
+    "winner_holdout": 0.6417505118336256,
+    "elapsed_s": 164.3743200302124,
+    "probes": 4,
+    "seed": 3167,
+    "budget_s": 600
+  },
+  "elapsed_medians_s": {
+    "control": 3.517749547958374,
+    "updated": 3.7054851055145264
+  },
+  "code_sha256": {
+    "code_research.py": "40cdfc388a1af3fa2adabce1e5babf940bcd620df6b24373ba1508201838909a",
+    "hard_forecast.py": "752551c24b9440bee09a3bb52c0ed70d630f6b7e951b466ed0227bc26127193a",
+    "research_worker.py": "7cb6dbb92ba68cf97e57e536b1ea60aa0fe0acc7879cfb0694f2f29eb318fbb0"
+  },
+  "tests": "........................................................                 [100%]\n56 passed in 20.43s",
+  "artifact_index_sha256": "1d67e77fc8ae9a9c620425614309899da8631bc18a27a02f98b7ea095f84cd4f",
+  "python": "3.10.14",
+  "numpy": "1.26.4",
+  "plan_sha256": "e3e184acdf3f458dd2613373a9ad69d826daaa1f0a207004359aef50f6d09aaa"
+}

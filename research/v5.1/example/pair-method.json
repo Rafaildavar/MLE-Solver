@@ -1,0 +1,20 @@
+{
+  "recipe": {
+    "family": "boosting",
+    "depth": 3
+  },
+  "labels_sha256": "db434284588ffa3944332abf5aa7a68d01274f7617cf9106cf915759cce88879",
+  "role": "method",
+  "split": "holdout",
+  "status": "measured",
+  "scores": {
+    "rmse": 1.1570787232456643,
+    "mae": 0.9245366801185596,
+    "rows": 240,
+    "sha256": "b158c3d9b8d2d52f60d8e312a5ed63ef10e44f7953c8175992238fa0b33b5d2b"
+  },
+  "value": 1.1570787232456643,
+  "elapsed_s": 0.21847704201354645,
+  "replay_s": 0.21515970898326486,
+  "reproduced": true
+}

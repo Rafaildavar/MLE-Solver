@@ -1,0 +1,31 @@
+{
+  "python": "3.10.14",
+  "implementation": "CPython",
+  "system": "Darwin",
+  "release": "25.0.0",
+  "machine": "arm64",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.13.1",
+    "catboost": "1.2.7",
+    "python-dotenv": "1.0.0",
+    "joblib": "1.4.2",
+    "threadpoolctl": "3.5.0",
+    "statsmodels": "0.14.2",
+    "plotly": "5.24.1",
+    "bokeh": "3.4.1",
+    "datashader": "0.16.3",
+    "holoviews": "1.19.1",
+    "pytest": "7.4.4"
+  },
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  }
+}

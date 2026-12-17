@@ -1,0 +1,312 @@
+{
+  "healthy": {
+    "digits-normal-2711": {
+      "control": {
+        "status": "ok",
+        "score": 0.016744186046511587,
+        "elapsed_s": 0.6113757499260828,
+        "metric": "research_error",
+        "split": "b877dd6b5f0dce3126b32735843f43596aa144601ed457f02d22b7a5af00bc76",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      },
+      "installed": {
+        "status": "ok",
+        "score": 0.016744186046511587,
+        "elapsed_s": 0.5375307078938931,
+        "metric": "research_error",
+        "split": "b877dd6b5f0dce3126b32735843f43596aa144601ed457f02d22b7a5af00bc76",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      }
+    },
+    "digits-normal-2741": {
+      "control": {
+        "status": "ok",
+        "score": 0.03224806201550386,
+        "elapsed_s": 0.5812306660227478,
+        "metric": "research_error",
+        "split": "b51f01e10c0f69f4bc08e61985d47c38974dd97c5f5e81890b0c92be233e6ea5",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      },
+      "installed": {
+        "status": "ok",
+        "score": 0.03224806201550386,
+        "elapsed_s": 0.5300790829351172,
+        "metric": "research_error",
+        "split": "b51f01e10c0f69f4bc08e61985d47c38974dd97c5f5e81890b0c92be233e6ea5",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      }
+    },
+    "digits-normal-2777": {
+      "control": {
+        "status": "ok",
+        "score": 0.024496124031007725,
+        "elapsed_s": 0.6419248330639675,
+        "metric": "research_error",
+        "split": "2bc19be24fc813657badc01b2d40f73a63ff7a1243232d4bfa909e0ee555cb43",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      },
+      "installed": {
+        "status": "ok",
+        "score": 0.024496124031007725,
+        "elapsed_s": 0.532129916944541,
+        "metric": "research_error",
+        "split": "2bc19be24fc813657badc01b2d40f73a63ff7a1243232d4bfa909e0ee555cb43",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      }
+    },
+    "car-normal-2711": {
+      "control": {
+        "status": "ok",
+        "score": 97.139,
+        "elapsed_s": 0.30107562500052154,
+        "metric": "mean_return",
+        "split": "c6952092cd7c7d7f28a4fd2778c03804fb6fd6210f303e7558d331518f4159d8",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 4
+      },
+      "installed": {
+        "status": "ok",
+        "score": 97.139,
+        "elapsed_s": 0.30191233300138265,
+        "metric": "mean_return",
+        "split": "c6952092cd7c7d7f28a4fd2778c03804fb6fd6210f303e7558d331518f4159d8",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 4
+      }
+    },
+    "car-normal-2741": {
+      "control": {
+        "status": "ok",
+        "score": 97.0475,
+        "elapsed_s": 0.2980904580326751,
+        "metric": "mean_return",
+        "split": "fcd89b0f7a9a0014cbe3134cfe19f520d001597e9f6909ff50494df0dc9c337f",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 4
+      },
+      "installed": {
+        "status": "ok",
+        "score": 97.0475,
+        "elapsed_s": 0.3251365419710055,
+        "metric": "mean_return",
+        "split": "fcd89b0f7a9a0014cbe3134cfe19f520d001597e9f6909ff50494df0dc9c337f",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 4
+      }
+    },
+    "car-normal-2777": {
+      "control": {
+        "status": "ok",
+        "score": 97.09375,
+        "elapsed_s": 0.2973515409976244,
+        "metric": "mean_return",
+        "split": "20c7831b85e43dc96290b91250f1c64354f8b4489e295a5bdb76f7b30a549599",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 4
+      },
+      "installed": {
+        "status": "ok",
+        "score": 97.09375,
+        "elapsed_s": 0.3465209580026567,
+        "metric": "mean_return",
+        "split": "20c7831b85e43dc96290b91250f1c64354f8b4489e295a5bdb76f7b30a549599",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 4
+      }
+    },
+    "m4-open-replay": {
+      "control": {
+        "status": "ok",
+        "elapsed_s": 2.358198881149292,
+        "measured": 4,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "metric": "OWA",
+        "model": "codex-current-session",
+        "budget": 120,
+        "score": 0.5295267391702244,
+        "selected": 4,
+        "program": "8f5abba390b3f02b1281ba7c6b6275b0b23b669021acd1347c2c8009a050ebc0",
+        "dev": 0.4871520565238422,
+        "baseline": 1.0,
+        "verified_comparisons": 0,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "a1ee607b10a4f3df541b92c318a3272a4edfffe894212bd662acb5ad468e4439"
+        },
+        "calls": 5
+      },
+      "installed": {
+        "status": "ok",
+        "elapsed_s": 2.630406141281128,
+        "measured": 4,
+        "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+        "metric": "OWA",
+        "model": "codex-current-session",
+        "budget": 120,
+        "score": 0.5295267391702244,
+        "selected": 4,
+        "program": "8f5abba390b3f02b1281ba7c6b6275b0b23b669021acd1347c2c8009a050ebc0",
+        "dev": 0.4871520565238422,
+        "baseline": 1.0,
+        "verified_comparisons": 4,
+        "solver_sha256": {
+          "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "c21438c23105db8798c21fad6bac0f99902e6e8a43e511d654c4ff448e618e0f"
+        },
+        "calls": 5
+      }
+    }
+  },
+  "open_search": {
+    "status": "ok",
+    "elapsed_s": 104.77696394920349,
+    "measured": 4,
+    "split": "984c537ef7fa8ed7125b91acc92b69af7fed16f94fc36be673fb9b35cae23304",
+    "metric": "OWA",
+    "model": "codex-current-session",
+    "budget": 1200,
+    "score": 0.5295267391702244,
+    "selected": 4,
+    "program": "8f5abba390b3f02b1281ba7c6b6275b0b23b669021acd1347c2c8009a050ebc0",
+    "dev": 0.4871520565238422,
+    "baseline": 1.0,
+    "verified_comparisons": 4,
+    "solver_sha256": {
+      "run.py": "0654744b4210d1fca9dac2449ac087b68c9541acbfa4b2a85bd4128e78939985",
+      "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+      "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+      "code_research.py": "c21438c23105db8798c21fad6bac0f99902e6e8a43e511d654c4ff448e618e0f"
+    },
+    "calls": 5
+  },
+  "open_holdout": {
+    "series": 207,
+    "windows": 207,
+    "mase": 0.9323256999580659,
+    "smape": 11.866242104772287,
+    "owa": null
+  },
+  "benchmarks_sha256": {
+    "code_research.py": "40cdfc388a1af3fa2adabce1e5babf940bcd620df6b24373ba1508201838909a",
+    "research_worker.py": "7cb6dbb92ba68cf97e57e536b1ea60aa0fe0acc7879cfb0694f2f29eb318fbb0",
+    "hard_forecast.py": "752551c24b9440bee09a3bb52c0ed70d630f6b7e951b466ed0227bc26127193a",
+    "benchmark.py": "7bdd4bfc72d66ce91f70f2785e0c29a935879702cebbab080c37ed788ac62e74",
+    "tasks.py": "465761c6667f2cb072e6e5981d2384d9004566a40b1d7f12740d58cc3df00435",
+    "search_tasks.py": "f75fe29974a77aed2ccc6713d5500eb2d5343cab18a63ed9ba55e42ed5ed8267",
+    "evaluation/replay.py": "44e0fdf5188a4f89a8cae83537ae9fb8999a4756e045e89b1ab7a84c5966bef3"
+  },
+  "manifest_sha256": "76cb169a8ce5e668c4751a8e1ad7b8c4f4d74251131e2818105a077537b16e13",
+  "total_episodes": 50,
+  "successful": 49,
+  "h5_testable_comparisons": 2,
+  "python": "3.10.14",
+  "numpy": "1.26.4",
+  "scikit-learn": "1.7.2",
+  "tests": ".....................................................                    [100%]\n53 passed in 9.50s"
+}

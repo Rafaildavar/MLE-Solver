@@ -1,0 +1,97 @@
+{
+  "model": "fixed-card-finish",
+  "task_kind": "tabular",
+  "trace": "solver_record.json",
+  "evidence": "evidence.json",
+  "selected": {
+    "family": "sparse_poly"
+  },
+  "development_score": 1.2402771900890548,
+  "submission": "submission.csv",
+  "submission_sha256": "225e91823c9a8a8c49441bc45c852aa5000e1e720461f9904b6cc78ad22e92cb",
+  "development_predictions": {
+    "status": "saved",
+    "path": "development.npz",
+    "rows": 240,
+    "order": "dev.csv",
+    "dev_sha256": "69d6f25569fe018e0becee81c48e12d03ffd32d2b1a86e6d298d58660c7114fb",
+    "trial_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sha256": "0e2808632c2d0e903d7e1bf794a653541cd1d15d0c444edf5c5d2335cdc86e35"
+  },
+  "recipe": "recipe.json",
+  "idea_card": {
+    "id": "E1-rmse",
+    "research_question": "Does this fixed recipe outperform the declared control?",
+    "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+    "recipe_pair": {
+      "method": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": {
+        "family": "linear"
+      }
+    }
+  },
+  "card_comparison": {
+    "status": "measured",
+    "split": "development",
+    "metric": "rmse",
+    "direction": "min",
+    "control_trial": 1,
+    "control_score": 2.0262147444284753,
+    "method_trial": 2,
+    "method_score": 1.352042728376701,
+    "gain": 0.6741720160517743,
+    "outcome": "better",
+    "gain_interval": {
+      "status": "estimated",
+      "split": "development",
+      "level": 0.95,
+      "seed": 15500,
+      "rows": 240,
+      "attempts": 1000,
+      "resamples": 1000,
+      "low": 0.43512414076979095,
+      "high": 0.9927238690252151,
+      "conditional": "Fixed predictions. No correction for model selection.",
+      "method": "paired_cluster_bootstrap",
+      "groups": 24,
+      "group_column": "site",
+      "assumption": "Independent development groups. Whole groups resampled with replacement.",
+      "predictions": "card_predictions.json",
+      "sha256": "c564b1f2a3f2ab248362cfc08c15bd961b39086fab432778ac55c3f65cc45cf5"
+    }
+  },
+  "planner_usage": {
+    "requests": 1,
+    "responses_with_metadata": 1,
+    "prompt_tokens": {
+      "known_sum": null,
+      "known_requests": 0,
+      "missing_requests": 1
+    },
+    "completion_tokens": {
+      "known_sum": null,
+      "known_requests": 0,
+      "missing_requests": 1
+    },
+    "reasoning_tokens": {
+      "known_sum": null,
+      "known_requests": 0,
+      "missing_requests": 1
+    }
+  },
+  "execution": {
+    "budget_s": 60,
+    "elapsed_s": 4.091757083981065,
+    "probes_used": 6
+  }
+}

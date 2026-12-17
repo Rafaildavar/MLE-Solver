@@ -1,0 +1,486 @@
+{
+  "included": {
+    "h1": true,
+    "h2": true,
+    "h3": true,
+    "h4": true,
+    "h5": true
+  },
+  "control": {
+    "m4-1": {
+      "status": "ok",
+      "elapsed_s": 0.9203341007232666,
+      "measured": 0,
+      "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+      "metric": "OWA",
+      "model": "qwen3.6-35b-a3b",
+      "budget": 120,
+      "score": 1.0,
+      "selected": 0,
+      "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+      "dev": 1.0,
+      "baseline": 1.0,
+      "verified_comparisons": 0,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+        "code_research.py": "a1ee607b10a4f3df541b92c318a3272a4edfffe894212bd662acb5ad468e4439"
+      },
+      "calls": 5
+    },
+    "m4-2": {
+      "status": "ok",
+      "elapsed_s": 1.1521849632263184,
+      "measured": 0,
+      "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+      "metric": "OWA",
+      "model": "qwen3.6-35b-a3b",
+      "budget": 120,
+      "score": 1.0,
+      "selected": 0,
+      "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+      "dev": 1.0,
+      "baseline": 1.0,
+      "verified_comparisons": 0,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+        "code_research.py": "a1ee607b10a4f3df541b92c318a3272a4edfffe894212bd662acb5ad468e4439"
+      },
+      "calls": 5
+    },
+    "m4-3": {
+      "status": "ok",
+      "elapsed_s": 1.0246069431304932,
+      "measured": 0,
+      "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+      "metric": "OWA",
+      "model": "qwen3.6-35b-a3b",
+      "budget": 120,
+      "score": 1.0,
+      "selected": 0,
+      "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+      "dev": 1.0,
+      "baseline": 1.0,
+      "verified_comparisons": 0,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+        "code_research.py": "a1ee607b10a4f3df541b92c318a3272a4edfffe894212bd662acb5ad468e4439"
+      },
+      "calls": 5
+    },
+    "m4-evidence": {
+      "status": "ok",
+      "elapsed_s": 2.918379068374634,
+      "measured": 2,
+      "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+      "metric": "OWA",
+      "model": "qwen3.6-35b-a3b",
+      "budget": 120,
+      "score": 0.75749846000976,
+      "selected": 3,
+      "program": "1a1d4e46d35c29cf7ece12cb724ad8e4c330013664ddd9d3596077d7134d44eb",
+      "dev": 0.8084647340045787,
+      "baseline": 1.0,
+      "verified_comparisons": 0,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+        "code_research.py": "a1ee607b10a4f3df541b92c318a3272a4edfffe894212bd662acb5ad468e4439"
+      },
+      "calls": 5
+    },
+    "m4-final": {
+      "status": "failed",
+      "elapsed_s": 2.898300886154175,
+      "measured": 2,
+      "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+      "metric": "OWA",
+      "model": "qwen3.6-35b-a3b",
+      "budget": 120,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+        "code_research.py": "a1ee607b10a4f3df541b92c318a3272a4edfffe894212bd662acb5ad468e4439"
+      },
+      "calls": 5
+    },
+    "digits-2711": {
+      "status": "ok",
+      "score": 0.028423772609819098,
+      "elapsed_s": 0.5991282500326633,
+      "metric": "research_error",
+      "split": "b877dd6b5f0dce3126b32735843f43596aa144601ed457f02d22b7a5af00bc76",
+      "selected": "trees",
+      "measured": 6,
+      "model": "qwen3.6-35b-a3b-noreason",
+      "budget": 120,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+      },
+      "calls": 7
+    },
+    "digits-2741": {
+      "status": "ok",
+      "score": 0.018087855297157507,
+      "elapsed_s": 0.647416083025746,
+      "metric": "research_error",
+      "split": "b51f01e10c0f69f4bc08e61985d47c38974dd97c5f5e81890b0c92be233e6ea5",
+      "selected": "trees",
+      "measured": 6,
+      "model": "qwen3.6-35b-a3b-noreason",
+      "budget": 120,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+      },
+      "calls": 7
+    },
+    "digits-2777": {
+      "status": "ok",
+      "score": 0.036175710594315236,
+      "elapsed_s": 0.5841845420654863,
+      "metric": "research_error",
+      "split": "2bc19be24fc813657badc01b2d40f73a63ff7a1243232d4bfa909e0ee555cb43",
+      "selected": "trees",
+      "measured": 6,
+      "model": "qwen3.6-35b-a3b-noreason",
+      "budget": 120,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+      },
+      "calls": 7
+    },
+    "car-2711": {
+      "status": "ok",
+      "score": 89.38281250000003,
+      "elapsed_s": 0.15744087507482618,
+      "metric": "mean_return",
+      "split": "c6952092cd7c7d7f28a4fd2778c03804fb6fd6210f303e7558d331518f4159d8",
+      "selected": "force100-coast75",
+      "measured": 1,
+      "model": "codex-session",
+      "budget": 120,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+      },
+      "calls": 2
+    },
+    "car-2741": {
+      "status": "ok",
+      "score": 89.36250000000004,
+      "elapsed_s": 0.1573756670113653,
+      "metric": "mean_return",
+      "split": "fcd89b0f7a9a0014cbe3134cfe19f520d001597e9f6909ff50494df0dc9c337f",
+      "selected": "force100-coast75",
+      "measured": 1,
+      "model": "codex-session",
+      "budget": 120,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+      },
+      "calls": 2
+    },
+    "car-2777": {
+      "status": "ok",
+      "score": 89.34375000000003,
+      "elapsed_s": 0.1518322080373764,
+      "metric": "mean_return",
+      "split": "20c7831b85e43dc96290b91250f1c64354f8b4489e295a5bdb76f7b30a549599",
+      "selected": "force100-coast75",
+      "measured": 1,
+      "model": "codex-session",
+      "budget": 120,
+      "solver_sha256": {
+        "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+        "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+        "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+      },
+      "calls": 2
+    }
+  },
+  "variants": {
+    "h1": {
+      "m4-1": {
+        "status": "ok",
+        "elapsed_s": 1.583103895187378,
+        "measured": 2,
+        "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+        "metric": "OWA",
+        "model": "qwen3.6-35b-a3b",
+        "budget": 120,
+        "score": 1.0,
+        "selected": 0,
+        "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+        "dev": 1.0,
+        "baseline": 1.0,
+        "verified_comparisons": 0,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "0d05bf6798b601503fd2d8b234703c327307b368d1a3886e14d65b5ddba6ffbe"
+        },
+        "calls": 5
+      },
+      "m4-2": {
+        "status": "ok",
+        "elapsed_s": 1.1473658084869385,
+        "measured": 0,
+        "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+        "metric": "OWA",
+        "model": "qwen3.6-35b-a3b",
+        "budget": 120,
+        "score": 1.0,
+        "selected": 0,
+        "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+        "dev": 1.0,
+        "baseline": 1.0,
+        "verified_comparisons": 0,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "0d05bf6798b601503fd2d8b234703c327307b368d1a3886e14d65b5ddba6ffbe"
+        },
+        "calls": 5
+      },
+      "m4-3": {
+        "status": "ok",
+        "elapsed_s": 0.9659459590911865,
+        "measured": 0,
+        "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+        "metric": "OWA",
+        "model": "qwen3.6-35b-a3b",
+        "budget": 120,
+        "score": 1.0,
+        "selected": 0,
+        "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+        "dev": 1.0,
+        "baseline": 1.0,
+        "verified_comparisons": 0,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "0d05bf6798b601503fd2d8b234703c327307b368d1a3886e14d65b5ddba6ffbe"
+        },
+        "calls": 5
+      }
+    },
+    "h2": {
+      "digits-2711": {
+        "status": "ok",
+        "score": 0.016989075450626653,
+        "elapsed_s": 0.562244875007309,
+        "metric": "research_error",
+        "split": "b877dd6b5f0dce3126b32735843f43596aa144601ed457f02d22b7a5af00bc76",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "bc904eb76bb634d90eacbddcf8661c267fc98ecdebc955b89e9d63cb3752908e",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      },
+      "digits-2741": {
+        "status": "ok",
+        "score": 0.00958513176852723,
+        "elapsed_s": 0.5517716659232974,
+        "metric": "research_error",
+        "split": "b51f01e10c0f69f4bc08e61985d47c38974dd97c5f5e81890b0c92be233e6ea5",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "bc904eb76bb634d90eacbddcf8661c267fc98ecdebc955b89e9d63cb3752908e",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      },
+      "digits-2777": {
+        "status": "ok",
+        "score": 0.022734686516290258,
+        "elapsed_s": 0.5355952079407871,
+        "metric": "research_error",
+        "split": "2bc19be24fc813657badc01b2d40f73a63ff7a1243232d4bfa909e0ee555cb43",
+        "selected": "trees",
+        "measured": 6,
+        "model": "qwen3.6-35b-a3b-noreason",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "bc904eb76bb634d90eacbddcf8661c267fc98ecdebc955b89e9d63cb3752908e",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 7
+      }
+    },
+    "h3": {
+      "m4-final": {
+        "status": "ok",
+        "elapsed_s": 1.9973270893096924,
+        "measured": 2,
+        "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+        "metric": "OWA",
+        "model": "qwen3.6-35b-a3b",
+        "budget": 120,
+        "score": 0.75749846000976,
+        "selected": 3,
+        "program": "1a1d4e46d35c29cf7ece12cb724ad8e4c330013664ddd9d3596077d7134d44eb",
+        "dev": 0.8084647340045787,
+        "baseline": 1.0,
+        "verified_comparisons": 0,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "29b1733d978d2ecdf72ce07672b34160bf0e8e674df733f6d112ac53a6c650bd"
+        },
+        "calls": 5
+      }
+    },
+    "h4": {
+      "car-2711": {
+        "status": "ok",
+        "score": 97.139,
+        "elapsed_s": 0.3339272500015795,
+        "metric": "mean_return",
+        "split": "c6952092cd7c7d7f28a4fd2778c03804fb6fd6210f303e7558d331518f4159d8",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "8d06ba2fd217c7d26aba7671fa518462c9a94b7375dff1684fe2241ecc31fcb7",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 5
+      },
+      "car-2741": {
+        "status": "ok",
+        "score": 97.0475,
+        "elapsed_s": 0.357976375031285,
+        "metric": "mean_return",
+        "split": "fcd89b0f7a9a0014cbe3134cfe19f520d001597e9f6909ff50494df0dc9c337f",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "8d06ba2fd217c7d26aba7671fa518462c9a94b7375dff1684fe2241ecc31fcb7",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 5
+      },
+      "car-2777": {
+        "status": "ok",
+        "score": 97.09375,
+        "elapsed_s": 0.3336958750151098,
+        "metric": "mean_return",
+        "split": "20c7831b85e43dc96290b91250f1c64354f8b4489e295a5bdb76f7b30a549599",
+        "selected": "force40-coast45",
+        "measured": 4,
+        "model": "codex-session",
+        "budget": 120,
+        "solver_sha256": {
+          "run.py": "8d06ba2fd217c7d26aba7671fa518462c9a94b7375dff1684fe2241ecc31fcb7",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd"
+        },
+        "calls": 5
+      }
+    },
+    "h5": {
+      "m4-1": {
+        "status": "ok",
+        "elapsed_s": 0.9063940048217773,
+        "measured": 0,
+        "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+        "metric": "OWA",
+        "model": "qwen3.6-35b-a3b",
+        "budget": 120,
+        "score": 1.0,
+        "selected": 0,
+        "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+        "dev": 1.0,
+        "baseline": 1.0,
+        "verified_comparisons": 4,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "e837d1477d225fcd37a89ef0736082b3c49db85454c36a43f4f05415ad694aed"
+        },
+        "calls": 5
+      },
+      "m4-2": {
+        "status": "ok",
+        "elapsed_s": 1.9202420711517334,
+        "measured": 0,
+        "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+        "metric": "OWA",
+        "model": "qwen3.6-35b-a3b",
+        "budget": 120,
+        "score": 1.0,
+        "selected": 0,
+        "program": "f6f481557cfbb6fa2809d5650670e7215099f5e91b2f535382c78fe6ef400ecb",
+        "dev": 1.0,
+        "baseline": 1.0,
+        "verified_comparisons": 4,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "e837d1477d225fcd37a89ef0736082b3c49db85454c36a43f4f05415ad694aed"
+        },
+        "calls": 5
+      },
+      "m4-evidence": {
+        "status": "ok",
+        "elapsed_s": 3.562458038330078,
+        "measured": 2,
+        "split": "bc05e52dbdabd3dbfe587077c0f35d623574515c0fdb2bfed5c43761c34364e9",
+        "metric": "OWA",
+        "model": "qwen3.6-35b-a3b",
+        "budget": 120,
+        "score": 0.75749846000976,
+        "selected": 3,
+        "program": "1a1d4e46d35c29cf7ece12cb724ad8e4c330013664ddd9d3596077d7134d44eb",
+        "dev": 0.8084647340045787,
+        "baseline": 1.0,
+        "verified_comparisons": 4,
+        "solver_sha256": {
+          "run.py": "edb1cec2ef7828b02f3f96e98a74fae43ea6b8f6d381823b879e7a64729bd591",
+          "provider.py": "d69f170947286f401962c4c5daea97fbaf7f5caf1bd53e86bb7ea72bd984472f",
+          "tabular.py": "d65edb7f895ec884109c58481d7bfe05f144c0f9491b30e8bf947789345c5bcd",
+          "code_research.py": "e837d1477d225fcd37a89ef0736082b3c49db85454c36a43f4f05415ad694aed"
+        },
+        "calls": 5
+      }
+    }
+  },
+  "plan_sha256": "580682ef98acb525392c5526e9e63f5b2e3184580e5a5af3203e806ca9d61a5a"
+}

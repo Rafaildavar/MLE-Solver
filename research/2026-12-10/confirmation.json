@@ -1,0 +1,41 @@
+{
+  "smooth": {
+    "metric": "rmse",
+    "control": {
+      "score": 1.2897090842444676,
+      "elapsed_s": 3.0857177500001853,
+      "reproduced": true
+    },
+    "installed": {
+      "score": 1.2443336089061654,
+      "elapsed_s": 2.6314604580002197,
+      "reproduced": true
+    }
+  },
+  "linear": {
+    "metric": "rmse",
+    "control": {
+      "score": 9.20925147960487,
+      "elapsed_s": 2.200034292000055,
+      "reproduced": true
+    },
+    "installed": {
+      "score": 9.23686570613674,
+      "elapsed_s": 2.678517707998253,
+      "reproduced": true
+    }
+  },
+  "binary": {
+    "metric": "auc",
+    "control": {
+      "score": 0.9691580994720757,
+      "elapsed_s": 2.586072209000122,
+      "reproduced": true
+    },
+    "installed": {
+      "score": 0.9691580994720757,
+      "elapsed_s": 2.053829415999644,
+      "reproduced": true
+    }
+  }
+}

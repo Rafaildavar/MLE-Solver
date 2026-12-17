@@ -1,0 +1,86 @@
+{
+  "m4": {
+    "forecast_adaptive": {
+      "valid_proposals": 4,
+      "turns": 5,
+      "ablations": [
+        {
+          "index": 3,
+          "parent": 2,
+          "parent_score": 0.42285093364153936,
+          "score": 0.42670730396405576,
+          "expected": "worse"
+        }
+      ],
+      "selected": 4,
+      "holdout": {
+        "metric": "OWA",
+        "value": 0.38220333494651704,
+        "baseline": 1.0
+      },
+      "elapsed_s": 275.80369305610657
+    },
+    "forecast_precommit": {
+      "valid_proposals": 4,
+      "turns": 5,
+      "ablations": [
+        {
+          "index": 3,
+          "parent": 2,
+          "parent_score": 0.4770333650197379,
+          "score": 0.7431112825255253,
+          "expected": "worse"
+        }
+      ],
+      "selected": 4,
+      "holdout": {
+        "metric": "OWA",
+        "value": 0.4500149133014436,
+        "baseline": 1.0
+      },
+      "elapsed_s": 264.6457259654999
+    }
+  },
+  "transfer": {
+    "last_day": {
+      "mae_kelvin": 2.9616666666666664,
+      "by_station": {
+        "atlanta": 3.206249999999997,
+        "denver": 3.365972222222224,
+        "fairbanks": 4.418055555555556,
+        "phoenix": 2.5531249999999974,
+        "singapore": 1.264930555555558
+      }
+    },
+    "m4_naive2": {
+      "mae_kelvin": 3.052780441618325,
+      "by_station": {
+        "atlanta": 2.7803136239489503,
+        "denver": 4.346935274488794,
+        "fairbanks": 4.57334813174023,
+        "phoenix": 2.291221731140949,
+        "singapore": 1.272083446772703
+      }
+    },
+    "forecast_precommit": {
+      "mae_kelvin": 2.5812894938482,
+      "by_station": {
+        "atlanta": 2.181560093908798,
+        "denver": 2.9627176065609433,
+        "fairbanks": 4.4721275626012895,
+        "phoenix": 2.2642776003788745,
+        "singapore": 1.0257646057910939
+      }
+    },
+    "forecast_adaptive": {
+      "mae_kelvin": 2.8776117019780307,
+      "by_station": {
+        "atlanta": 2.7506277121771636,
+        "denver": 2.8892308503333184,
+        "fairbanks": 5.464760969799048,
+        "phoenix": 2.2532321511738473,
+        "singapore": 1.0302068264067754
+      }
+    }
+  }
+}
