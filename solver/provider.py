@@ -1,0 +1,77 @@
+"""Chat Completions transport. A custom executable can adapt any other model API."""
+import json
+import os
+import re
+import shlex
+import subprocess
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+NEURALDEEP = "https://api.neuraldeep.ru/v1"
+DEFAULT_MODEL = "qwen3.6-35b-a3b"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class Chat:
+    def __init__(self, model, url, key, command=None, effort=None):
+        parts = urlsplit(url)
+        if (parts.scheme != "https" and not (parts.scheme == "http" and parts.hostname in
+                {"localhost", "127.0.0.1", "::1"})) or parts.username or parts.password or parts.query or parts.fragment:
+            raise ValueError("Use an HTTPS base URL or a loopback HTTP endpoint")
+        self.model, self.url, self.key = model, url.rstrip("/"), key
+        self.command, self.effort = command, effort
+        self.calls = []
+
+    def ask(self, messages, deadline):
+        payload = {"model": self.model, "messages": messages, "max_tokens": 4096}
+        if self.effort:
+            payload["reasoning_effort"] = self.effort
+        encoded = json.dumps(payload, ensure_ascii=False).encode()
+        timeout = min(120, deadline - time.monotonic())
+        if timeout <= 0:
+            raise TimeoutError("Solver budget exhausted before model call")
+        started = time.monotonic()
+        if self.command:
+            proc = subprocess.run(shlex.split(self.command), input=encoded, capture_output=True, timeout=timeout)
+            if proc.returncode:
+                raise RuntimeError(f"Model adapter exited with status {proc.returncode}")
+            response = json.loads(proc.stdout)
+        else:
+            headers = {"Content-Type":"application/json"}
+            if self.key:
+                headers["Authorization"] = "Bearer " + self.key
+            request = Request(self.url + "/chat/completions", data=encoded, headers=headers)
+            try:
+                with build_opener(NoRedirect()).open(request, timeout=timeout) as stream:
+                    response = json.load(stream)
+            except HTTPError as e:
+                raise RuntimeError(f"Model API returned HTTP {e.code}") from None
+            except URLError:
+                raise RuntimeError("Cannot reach the configured model API") from None
+        if "error" in response or not response.get("choices"):
+            raise RuntimeError("Model API returned no completion")
+        choice = response["choices"][0]
+        message = choice["message"]
+        usage = response.get("usage") or {}
+        reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+        content = message.get("content") or ""
+        self.calls.append({"model": response.get("model",self.model), "elapsed_s":time.monotonic()-started,
+                           "finish_reason":choice.get("finish_reason"),
+                           "prompt_tokens":usage.get("prompt_tokens"), "completion_tokens":usage.get("completion_tokens"),
+                           "reasoning_tokens":reasoning_tokens,
+                           "reasoning_observed":bool(message.get("reasoning_content") or message.get("reasoning") or
+                                                     reasoning_tokens or ("<think>" in content))})
+        content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+        if content.startswith("```") and content.endswith("```"):
+            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.I)
+        obj = json.loads(content)
+        if not isinstance(obj,dict):
+            raise ValueError("Model must return one JSON object")
+        return obj
