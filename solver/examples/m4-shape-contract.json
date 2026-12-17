@@ -1,0 +1,11 @@
+{
+  "idea_card": {
+    "id": "qwen-shape",
+    "research_question": "Do fitted seasonal adjustments improve OWA?",
+    "method": "Fit the supplied seasonal and local trend programs on the observed prefix.",
+    "shape_contract": {
+      "broadcast_mean": true,
+      "padded_trend": "left"
+    }
+  }
+}

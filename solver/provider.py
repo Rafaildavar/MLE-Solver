@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import math
 import re
 import shlex
 import subprocess
@@ -13,6 +14,57 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 NEURALDEEP = "https://api.neuraldeep.ru/v1"
 DEFAULT_MODEL = "qwen3.6-35b-a3b"
+
+
+def parse_response(text):
+    """Reject ambiguous fields and non-finite numbers before they enter the experiment."""
+    def fields(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate key in planner response")
+            result[key] = value
+        return result
+
+    def finite(raw):
+        number = float(raw)
+        if not math.isfinite(number):
+            raise ValueError("Non-finite number in planner response")
+        return number
+
+    def integer(raw):
+        # Bound conversions in downstream floating-point checks such as isfinite.
+        if len(raw.lstrip("-")) > 308:
+            raise ValueError("Oversized integer in planner response")
+        return int(raw)
+
+    try:
+        obj = json.loads(text, object_pairs_hook=fields, parse_constant=finite, parse_float=finite, parse_int=integer)
+    except RecursionError as exc:
+        raise ValueError("Planner response is too deeply nested") from exc
+    if not isinstance(obj, dict):
+        raise ValueError("Model must return one JSON object")
+    return obj
+
+
+def token_usage(calls, attempts):
+    """Count only what the transport reported. A missing count is not a zero."""
+    result = {"requests": attempts, "responses_with_metadata": len(calls)}
+    for name in ("prompt_tokens", "completion_tokens", "reasoning_tokens"):
+        counts = [row[name] for row in calls if type(row.get(name)) is int and row[name] >= 0]
+        result[name] = {"known_sum": sum(counts) if counts else None, "known_requests": len(counts),
+                        "missing_requests": attempts - len(counts)}
+    return result
+
+
+def _text_content(content):
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list) and content and all(
+            isinstance(part, dict) and part.get("type") == "text" and isinstance(part.get("text"), str)
+            for part in content):
+        return "".join(part["text"] for part in content)
+    raise ValueError("Expected text in the planner reply")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -28,7 +80,7 @@ def post_json(request, deadline):
             raise TimeoutError("Solver budget exhausted before model call")
         try:
             with opener.open(request, timeout=min(120, remaining)) as stream:
-                return json.load(stream)
+                return parse_response(stream.read())
         except HTTPError as exc:
             delay = exc.headers.get("Retry-After", "")
             if (
@@ -107,41 +159,54 @@ class Chat:
             )
             if proc.returncode:
                 raise RuntimeError(f"Model adapter exited with status {proc.returncode}")
-            response = json.loads(proc.stdout)
+            response = parse_response(proc.stdout)
         else:
             headers = {"Content-Type": "application/json"}
             if self.key:
                 headers["Authorization"] = "Bearer " + self.key
             request = Request(self.url + "/chat/completions", data=encoded, headers=headers)
             response = post_json(request, deadline)
-        if "error" in response or not response.get("choices"):
+        if not isinstance(response, dict) or "error" in response or not response.get("choices"):
             raise RuntimeError("Model API returned no completion")
-        choice = response["choices"][0]
-        message = choice["message"]
-        usage = response.get("usage") or {}
-        reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
-        content = message.get("content") or ""
+        choices = response["choices"]
+        if not isinstance(choices, list) or not isinstance(choices[0], dict):
+            raise ValueError("Malformed planner choice")
+        choice = choices[0]
+        message = choice.get("message")
+        if not isinstance(message, dict):
+            raise ValueError("Malformed planner message")
+        usage = response.get("usage")
+        usage = usage if isinstance(usage, dict) else {}
+        def count(obj, key):
+            v = obj.get(key) if isinstance(obj, dict) else None
+            return v if type(v) is int and v >= 0 else None
+        reasoning_tokens = count(usage.get("completion_tokens_details"), "reasoning_tokens")
+        raw = message.get("content")
+        reason = choice.get("finish_reason")
+        if reason is not None and not isinstance(reason, str):
+            raise ValueError("Malformed finish reason")
         self.calls.append(
             {
-                "model": response.get("model", self.model),
+                "model": response["model"] if isinstance(response.get("model"), str) else self.model,
                 "elapsed_s": time.monotonic() - started,
-                "finish_reason": choice.get("finish_reason"),
-                "prompt_tokens": usage.get("prompt_tokens"),
-                "completion_tokens": usage.get("completion_tokens"),
+                "finish_reason": reason,
+                "prompt_tokens": count(usage, "prompt_tokens"),
+                "completion_tokens": count(usage, "completion_tokens"),
                 "reasoning_tokens": reasoning_tokens,
                 "reasoning_observed": bool(
                     message.get("reasoning_content")
                     or message.get("reasoning")
                     or reasoning_tokens
-                    or ("<think>" in content)
+                    or (isinstance(raw, str) and "<think>" in raw)
                 ),
             }
         )
+        result["metadata"] = self.calls[-1]
+        content = _text_content(raw)
         content = re.sub(r"<think>.*?(?:</think>|$)", "", content, flags=re.S).strip()
-        result.update(content=content, metadata=self.calls[-1])
+        result["content"] = content
+        if reason in ("length", "content_filter", "tool_calls"):
+            raise ValueError("Incomplete planner completion")
         if content.startswith("```") and content.endswith("```"):
             content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.I)
-        obj = json.loads(content)
-        if not isinstance(obj, dict):
-            raise ValueError("Model must return one JSON object")
-        return obj
+        return parse_response(content)

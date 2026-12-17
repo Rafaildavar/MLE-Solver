@@ -1,0 +1,15 @@
+{
+  "idea_card": {
+    "id": "pure-15901",
+    "research_question": "Does category_ridge lower RMSE versus impact on unseen rows?",
+    "method": "category_ridge",
+    "recipe_pair": {
+      "control": {
+        "family": "impact"
+      },
+      "method": {
+        "family": "category_ridge"
+      }
+    }
+  }
+}

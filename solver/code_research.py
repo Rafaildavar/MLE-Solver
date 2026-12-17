@@ -7,6 +7,9 @@ import json
 import subprocess
 import time
 
+from program_tools import equivalent, planned_variants, repair_shapes, statement_control
+from progress import checkpoint
+
 
 def message(obj, role="user"):
     return {
@@ -274,13 +277,8 @@ def materialize_program(proposal, sources):
 
 
 def same_program(left, right):
-    """Identical parsed programs cannot establish a component ablation."""
-    if not isinstance(left, str) or not isinstance(right, str):
-        return False
-    try:
-        return ast.dump(ast.parse(left)) == ast.dump(ast.parse(right))
-    except (ValueError, SyntaxError, RecursionError):
-        return False
+    """Formatting and function documentation cannot establish a component ablation."""
+    return equivalent(left, right)
 
 
 def prepare_card_control(proposal, trial, remaining, observation):
@@ -298,7 +296,16 @@ def prepare_card_control(proposal, trial, remaining, observation):
         return None, "invalid_control_plan"
     control = {"parent": trial, "kind": "ablation", "expected": expected, "hypothesis": hypothesis,
                "evidence": "Control declared in the parent proposal before scoring."}
-    if "source" in plan:
+    if "statements" in plan:
+        if "source" in plan or "edits" in plan:
+            return None, "invalid_control_plan"
+        try:
+            control["source"] = statement_control(proposal.get("source"), plan["statements"])
+        except ValueError as exc:
+            return None, str(exc)
+        except (SyntaxError, RecursionError):
+            return None, "invalid_statement_syntax"
+    elif "source" in plan:
         if "edits" in plan or not isinstance(plan["source"], str) or not plan["source"].strip():
             return None, "invalid_control_plan"
         control["source"] = plan["source"]
@@ -346,6 +353,28 @@ def interrupted_card_result(spec, record):
                                 progress.get("control_trial"), progress.get("reason") or "run_interrupted")
 
 
+def normalize_source(source, spec):
+    """Use exactly the same transformations for the proposal, control preview and verifier."""
+    interface = spec.get("python_interface", {})
+    if not interface.get("numpy") or spec.get("research_profile") == "arc-repair":
+        return source, []
+    changes = []
+    normalized = use_provided_numpy(source)
+    if normalized != source:
+        changes.append("use_provided_numpy")
+    if spec.get("mode") in ("adaptive", "precommit"):
+        adjusted = numeric_compatibility(normalized, interface)
+        if adjusted != normalized:
+            changes.append("numeric_compatibility")
+        card = spec.get("idea_card")
+        corrected = repeat_last_period(adjusted, card)
+        if corrected != adjusted:
+            changes.append("repeat_last_period")
+        normalized, shapes = repair_shapes(corrected, card, interface)
+        changes.extend(shapes)
+    return normalized, changes
+
+
 def run(work, spec, chat, record, deadline, observe, propose):
     instructions = (
         "You are the research engineer. Write executable algorithms for the task using solve(train, query). "
@@ -390,7 +419,7 @@ def run(work, spec, chat, record, deadline, observe, propose):
             raise ValueError("idea_card requires a research_question and method")
         instructions += " Implement the one selected idea_card within its stated question, method and experiment plan."
     ablation = card is not None and "ablation" in card
-    pair_enabled = ablation and profile in (None, "adaptive")
+    pair_enabled = ablation and profile in (None, "adaptive", "slice-hypothesis", "repair-feedback")
     if ablation and (not isinstance(card["ablation"], str) or not card["ablation"].strip()):
         raise ValueError("idea_card.ablation must describe the requested control")
     if pair_enabled:
@@ -399,11 +428,21 @@ def run(work, spec, chat, record, deadline, observe, propose):
             "In the method proposal include paired_control with edits (literal replacements on that method), "
             "hypothesis and expected (better or worse for the control relative to the method). "
             "For a complete control program, supply source instead of edits in paired_control. "
+            "For a block of whole assignments or returns use statements with a list of {function, old, new} "
+            "in place of edits. Each sequence of statements must occur exactly once in the named function. "
             "Alternatively set paired_control to {existing_trial: N} if that earlier program is the card's "
             "exact control on this run (0 is the supplied baseline). "
             "The first declaration fixes the comparison. The solver uses the next probe to run that control. "
             "Distinct benchmark winners can be explored within the remaining budget."
         )
+        if profile == "slice-hypothesis":
+            instructions += (" In paired_control, also provide slice, reason and mase_direction for the "
+                             "prospective control versus the method. Use a slice available in the baseline.")
+    sweep = (card or {}).get("parameter_sweep")
+    if sweep is not None and pair_enabled and profile in (None, "adaptive"):
+        instructions += (" The runner will vary the card's parameter after the fixed pair. Assign that name "
+                         "once to a numeric literal in solve. Leave one probe per authorized value.")
+    variants = []
     sources = {0: spec["baseline_source"]} if isinstance(spec.get("baseline_source"), str) else {}
     method_trial = control_trial = pending_control = None
     pair_reason = "control_not_declared" if pair_enabled else "profile_manages_probes"
@@ -422,24 +461,19 @@ def run(work, spec, chat, record, deadline, observe, propose):
         if pending_control is not None:
             action, pending_control = pending_control, None
             control_trial = i
+        elif variants:
+            action = variants.pop(0)
+            record["parameter_sweep"]["trials"].append(i)
         elif i == 1 and "initial_proposal" in spec:
             action = spec["initial_proposal"]
         else:
             action = propose(chat, messages, deadline)
-        if spec.get("python_interface", {}).get("numpy") and profile != "arc-repair" and "source" in action:
-            source = use_provided_numpy(action["source"])
-            if source != action["source"]:
-                record.setdefault("program_adaptations", []).append({"trial": i, "change": "use_provided_numpy"})
+        if "source" in action:
+            source, changes = normalize_source(action["source"], spec)
+            if changes:
+                record.setdefault("program_adaptations", []).extend(
+                    {"trial": i, "change": change} for change in changes)
                 action = dict(action, source=source)
-            if spec.get("mode") in ("adaptive", "precommit"):
-                normalized = numeric_compatibility(source, spec["python_interface"])
-                if normalized != source:
-                    record.setdefault("program_adaptations", []).append({"trial": i, "change": "numeric_compatibility"})
-                    action = dict(action, source=normalized)
-                fixed = repeat_last_period(normalized, card)
-                if fixed != normalized:
-                    record.setdefault("program_adaptations", []).append({"trial": i, "change": "repeat_last_period"})
-                    action = dict(action, source=fixed)
         observation = observe(
             work, i, {"action": "experiment", "proposal": action}, record, deadline
         )
@@ -461,20 +495,28 @@ def run(work, spec, chat, record, deadline, observe, propose):
                 method = dict(action, source=sources.get(i)) if "edits" in action else action
                 # Resolving an existing source is still possible on the final probe.
                 pending_control, pair_reason = prepare_card_control(method, i, 1, observation)
+            if pending_control is not None and profile == "slice-hypothesis":
+                slices = observation.get("diagnostics", {}).get("error_slices", {})
+                if (not isinstance(plan.get("slice"), str) or plan["slice"] not in slices
+                        or not isinstance(plan.get("reason"), str) or not plan["reason"].strip()
+                        or plan.get("mase_direction") not in ("lower", "higher")):
+                    pending_control, pair_reason = None, "missing_slice_prediction"
+                else:
+                    pending_control.update({k: plan[k] for k in ("slice", "reason", "mase_direction")})
             if pending_control is not None and i in sources:
                 target = materialize_program(pending_control, sources)
                 if target is not None:
-                    if "source" in pending_control and spec.get("python_interface", {}).get("numpy"):
-                        target = use_provided_numpy(target)
-                        if spec.get("mode") in ("adaptive", "precommit"):
-                            target = numeric_compatibility(target, spec["python_interface"])
-                            target = repeat_last_period(target, card)
+                    if "source" in pending_control:
+                        target, _ = normalize_source(target, spec)
                     prior = next((k for k, code in sources.items() if k < i and code == target), None)
+                    if prior is None:
+                        prior = next((k for k, code in sources.items() if k < i and same_program(code, target)), None)
                     if same_program(sources[i], target):
                         pending_control, pair_reason = None, "identical_method_control"
                     elif prior is not None:
                         control_trial, pending_control = prior, None
-                        record["reused_control"] = {"trial": prior, "basis": "exact_source"}
+                        basis = "exact_source" if sources[prior] == target else "equivalent_ast"
+                        record["reused_control"] = {"trial": prior, "basis": basis}
             if pending_control is not None and i == spec["max_probes"]:
                 pending_control, pair_reason = None, "probe_budget_exhausted"
             if control_trial is not None and same_program(sources.get(i), sources.get(control_trial)):
@@ -482,6 +524,18 @@ def run(work, spec, chat, record, deadline, observe, propose):
         if ablation:
             record["card_progress"] = {"method_trial": method_trial, "control_trial": control_trial,
                                        "reason": pair_reason}
+        if (sweep is not None and profile in (None, "adaptive") and method_trial in sources
+                and control_trial in sources and "parameter_sweep" not in record):
+            try:
+                variants = planned_variants(sweep, sources[method_trial], method_trial, spec["max_probes"] - i)
+                if any(same_program(v["source"], code) for v in variants for code in sources.values()):
+                    raise ValueError("duplicate_sweep_program")
+                record["parameter_sweep"] = {"name": sweep["name"], "values": sweep["values"],
+                                             "method_trial": method_trial, "trials": []}
+            except (ValueError, SyntaxError, RecursionError, OverflowError) as exc:
+                variants = []
+                record["parameter_sweep"] = {"status": "unavailable", "reason": str(exc)[:120]}
+        checkpoint(work, spec, record)
         messages.extend([message(action, "assistant"), message(observation)])
     card_result = None
     if ablation:
@@ -538,4 +592,14 @@ def run(work, spec, chat, record, deadline, observe, propose):
         handoff["idea_card"] = card
     if card_result is not None:
         handoff["card_ablation"] = card_result
+        if profile == "slice-hypothesis" and card_result["status"] == "measured":
+            obs = record["trials"][control_trial-1] if control_trial else None
+            if obs and obs["action"]["proposal"].get("parent") == method_trial and "slice_result" in obs["observation"]:
+                handoff["control_slice"] = dict(obs["observation"]["slice_result"], comparison="control_vs_method")
+    if "parameter_sweep" in record:
+        audit = dict(record["parameter_sweep"])
+        if "trials" in audit:
+            audit["scores"] = [measured.get(n) for n in audit["trials"]]
+            audit["status"] = "measured" if len(audit["trials"]) == len(audit["values"]) and None not in audit["scores"] else "incomplete"
+        handoff["parameter_sweep"] = audit
     return i + 1, finish, handoff

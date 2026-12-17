@@ -42,6 +42,9 @@ def summarize(work, expected=None, *, check_dev=False):
     if kind == "tabular":
         failed = [t["id"] for t in trials if "error" in t]
         links.update(selected="recipe.json", predictions="submission.csv")
+        archive = hand.get("development_predictions", {})
+        if archive.get("status") == "saved":
+            links["development_predictions"] = archive["path"]
     elif kind == "code-research":
         failed = [r["index"] for r in trials[-1]["observation"]["development"] if "error" in r]
         if f"program-{chosen}.py" in lock["files"]:
@@ -96,6 +99,10 @@ def summarize(work, expected=None, *, check_dev=False):
             caveat = auc_interval_caveat(pair)
             if caveat:
                 faults.append(caveat)
+            if interval.get("conservative", {}).get("sparse_errors"):
+                faults.append({"type": "interval_caution", "reason": "rare_ranking_errors",
+                               "detail": "Few independent ranking errors. Inspect the conservative bounds too.",
+                               "source": "handoff.json"})
     brief = {
         "scope": "development", "kind": kind, "model": hand["model"],
         "question": card.get("research_question"), "method": card.get("method"), "card_id": card.get("id"),
@@ -106,6 +113,13 @@ def summarize(work, expected=None, *, check_dev=False):
     }
     if pair:
         brief["tested"] = roles
+    for key in ("factorial_comparison", "parameter_sweep", "control_slice", "forecast_basis"):
+        if key in hand:
+            brief[key] = hand[key]
+    if "dev_fitting" in record:
+        brief["cost"]["dev_fitting"] = record["dev_fitting"]
+    if "planner_usage" in hand:
+        brief["cost"]["usage"] = hand["planner_usage"]
     return brief
 
 
@@ -113,7 +127,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workspace", type=Path)
     parser.add_argument("--sha256", help="Independently retained evidence.json digest")
-    parser.add_argument("--recompute-dev", action="store_true", help="Recompute available paired tabular scores and CI")
+    parser.add_argument("--recompute-dev", action="store_true", help="Re-score tabular trials, choice and pair interval")
     args = parser.parse_args()
     try:
         result = summarize(args.workspace, args.sha256, check_dev=args.recompute_dev)

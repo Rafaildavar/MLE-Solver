@@ -1,0 +1,17 @@
+{
+  "idea_card": {
+    "id": "tune-adaptive-live",
+    "research_question": "Does the declared adjustment lower M4 OWA on unseen series?",
+    "method": "Use the stated adjustment to a seasonal template.",
+    "ablation": "Remove the adjustment.",
+    "parameter_sweep": {
+      "name": "alpha",
+      "values": [
+        0.25,
+        0.5
+      ],
+      "expected": "better",
+      "hypothesis": "Damping the weekly correction should reduce the error of atypical weeks."
+    }
+  }
+}

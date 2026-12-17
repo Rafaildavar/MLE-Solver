@@ -1,0 +1,18 @@
+{
+  "dev_sampling": "grouped",
+  "group_column": "site",
+  "idea_card": {
+    "id": "E1-rmse",
+    "research_question": "Does this fixed recipe outperform the declared control?",
+    "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+    "recipe_pair": {
+      "method": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": {
+        "family": "linear"
+      }
+    }
+  }
+}

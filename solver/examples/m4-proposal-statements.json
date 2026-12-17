@@ -1,0 +1,19 @@
+{
+  "parent": 0,
+  "kind": "method",
+  "hypothesis": "A recent seasonal profile improves development OWA.",
+  "evidence": "The forecasting contract supplies the full observed prefix.",
+  "expected": "better",
+  "source": "def solve(train, query):\n    p = query['period']\n    h = query['horizon']\n    daily = np.tile(train[-p:], 2)\n    weekly = np.asarray(train[-7*p:-7*p+h])\n    alpha = 0.8\n    fit = (daily + alpha *\n           (weekly - daily))\n    return fit.tolist()\n",
+  "paired_control": {
+    "hypothesis": "Disable the weekly adjustment.",
+    "expected": "worse",
+    "statements": [
+      {
+        "function": "solve",
+        "old": "alpha=0.8\nfit=daily+alpha*(weekly-daily)",
+        "new": "alpha = 0.0\nfit = daily + alpha * (weekly - daily)"
+      }
+    ]
+  }
+}

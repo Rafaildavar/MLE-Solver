@@ -1,0 +1,22 @@
+{
+  "search_profile": "hypothesis",
+  "idea_card": {
+    "id": "factor-0",
+    "research_question": "Do force and coast_speed interact in mlgym-mountaincar?",
+    "method": "force80-coast45",
+    "candidate_pair": {
+      "control": "force100-coast75",
+      "method": "force80-coast45",
+      "expected": "better",
+      "reason": "The joint intervention should improve the development metric."
+    },
+    "factorial": {
+      "first": "force80-coast75",
+      "second": "force100-coast45",
+      "first_expected": "better",
+      "first_reason": "Change force only to isolate its contribution.",
+      "second_expected": "better",
+      "second_reason": "Change coast_speed only to isolate its contribution."
+    }
+  }
+}

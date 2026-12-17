@@ -1,0 +1,19 @@
+{
+  "dev_sampling": "temporal",
+  "time_column": "when",
+  "block_rows": 8,
+  "idea_card": {
+    "id": "E2-rmse",
+    "research_question": "Does this fixed recipe outperform the declared control?",
+    "method": "{\"depth\": 3, \"family\": \"boosting\"}",
+    "recipe_pair": {
+      "method": {
+        "family": "boosting",
+        "depth": 3
+      },
+      "control": {
+        "family": "linear"
+      }
+    }
+  }
+}

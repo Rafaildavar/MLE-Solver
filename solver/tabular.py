@@ -21,6 +21,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, StandardScaler
 from functools import partial
 
+import recipes
+import sampling
+
 
 FAMILIES = ("linear", "polynomial", "rbf", "boosting", "trees")
 
@@ -32,8 +35,13 @@ class Table:
         if spec["metric"] not in ("auc", "rmse"):
             raise ValueError("Supported tabular metrics are auc and rmse")
         self.binary = spec["metric"] == "auc"
+        # A mixed type in a single CSV must not let an ID or group cross the split.
+        group = spec.get("group_column")
+        key_types = {spec["id"]: "string"}
+        if isinstance(group, str):
+            key_types[group] = "string"
         self.fit, self.dev, self.test = [
-            pd.read_csv(work / f"{s}.csv").set_index(spec["id"]) for s in ("fit", "dev", "test")
+            pd.read_csv(work / f"{s}.csv", dtype=key_types).set_index(spec["id"]) for s in ("fit", "dev", "test")
         ]
         self.cols = list(self.test.columns)
         if self.target in self.cols or any(
@@ -41,8 +49,18 @@ class Table:
         ):
             raise ValueError("Feature/target columns differ across partitions")
         ids = self.fit.index.append([self.dev.index, self.test.index])
-        if ids.hasnans or not ids.is_unique:
+        if ids.hasnans or not ids.str.strip().is_unique or (ids.str.strip() == "").any():
             raise ValueError("Partitions require disjoint unique IDs")
+        if not all(len(part) for part in (self.fit, self.dev, self.test)):
+            raise ValueError("Expected three nonempty partitions")
+        for data in (self.fit, self.dev):
+            if not np.isfinite(data[self.target].to_numpy(dtype=float)).all():
+                raise ValueError("Non-finite training or development labels")
+        if self.binary:
+            classes = set(self.fit[self.target])
+            if len(classes) != 2 or set(self.dev[self.target]) != classes:
+                raise ValueError("AUC needs the same two classes on fit and dev")
+        sampling.check_partitions(self)
         self.numeric = list(self.fit[self.cols].select_dtypes("number").columns)
         self.cat = [c for c in self.cols if c not in self.numeric]
 
@@ -82,6 +100,10 @@ class Table:
         }:
             raise ValueError("Unexpected recipe fields")
         family = recipe.get("family")
+        if family in recipes.FAMILIES:
+            if set(recipe) != {"family"} or not recipes.available(self, family):
+                raise ValueError(f"{family} takes no parameters and requires a compatible data profile")
+            return {"family": family}
         if family in ("sparse_poly", "catboost", "linear_missing", "linear_wide"):
             if set(recipe) != {"family"}:
                 raise ValueError(f"{family} takes no parameters")
@@ -275,7 +297,9 @@ class Table:
             first, second = recipe["members"]
             weight = recipe.get("weight", 0.5)
             return self.predict(first, train, x) * weight + self.predict(second, train, x) * (1 - weight)
-        if recipe["family"] == "catboost":
+        if recipe["family"] in recipes.FAMILIES:
+            pred = recipes.predict(self, recipe["family"], train, x)
+        elif recipe["family"] == "catboost":
             pred = self.native_categories(train, x)
         else:
             model = self.pipeline(recipe, train).fit(train[self.cols], train[self.target])
@@ -344,7 +368,9 @@ class Table:
         return selected, score, audit
 
     def paired_interval(self, method, control, remaining_s):
-        """Conditional dev uncertainty for two fixed predictions on the same IID rows."""
+        """Conditional uncertainty for two fixed predictions on the declared dev units."""
+        if getattr(self, "spec", {}).get("dev_sampling", "iid") != "iid":
+            return sampling.dependent_interval(self, method, control, remaining_s)
         y = self.dev[self.target].to_numpy()
         if len(y) < 20:
             return {"status": "unavailable", "reason": "small_dev"}
@@ -382,11 +408,15 @@ class Table:
             rows = draw(min(batch, draws - start))
             samples.extend(score(method, rows) - score(control, rows))
         low, high = np.percentile(samples, [2.5, 97.5])
-        return {"status": "estimated", "split": "development", "level": 0.95,
+        result = {"status": "estimated", "split": "development", "level": 0.95,
                 "method": "paired_percentile_bootstrap", "stratified": self.binary,
                 "assumption": "Independent dev rows, conditional on both fitted recipes. No selection adjustment.",
                 "seed": self.seed, "resamples": draws, "batch": batch, "rows": n,
                 "low": float(low), "high": float(high)}
+        if self.binary:
+            result["conservative"] = sampling.auc_sensitivity(
+                self.score(y, method), self.score(y, control), int(min(counts)))
+        return result
 
     def submit(self, recipe):
         pred = self.predict(recipe, pd.concat([self.fit, self.dev]), self.test)
