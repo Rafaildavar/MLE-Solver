@@ -215,14 +215,22 @@ def configuration_search(work, spec, chat, record, deadline):
     prompt = ('Choose one configuration at a time to optimize the stated metric on new data. '
               'Return {"candidate":"ID"} from the available list, or {"finish":true} after a probe. '
               'The runner returns dev scores and submits the best measured configuration.')
+    hypothesis = spec.get("search_profile") == "hypothesis"
+    if hypothesis:
+        prompt += (' Use the first probe as an anchor. After that, test a change against the best observed '
+                   'candidate. Include "expected":"better" or "worse" and a short "reason" before seeing '
+                   'the result. A tie refutes either strict prediction. Prefer changing one setting. '
+                   'After a refutation, use the evidence to revise the next hypothesis.')
     public = {key: spec[key] for key in ("instruction", "metric", "direction", "default", "candidates", "max_probes")}
     messages = [{"role": "system", "content": prompt}, user_message(public)]
     scores = {}
+    choose = max if spec["direction"] == "max" else min
     for step in range(1, spec["max_probes"] + 1):
         remaining = [name for name in spec["candidates"] if name not in scores]
         if not remaining:
             break
         messages.append(user_message({"available": remaining, "observed": scores, "probes_left": spec["max_probes"] - len(scores)}))
+        action = {"action": "probe"}
         try:
             answer = propose(chat, messages, deadline - 2)
             if answer.get("finish") is True and scores:
@@ -230,21 +238,29 @@ def configuration_search(work, spec, chat, record, deadline):
             name = answer.get("candidate")
             if not isinstance(name, str) or name not in remaining:
                 raise ValueError("Invalid search proposal")
+            if hypothesis and scores:
+                reason, expected = answer.get("reason"), answer.get("expected")
+                if expected not in ("better", "worse") or not isinstance(reason, str) or not reason.strip():
+                    raise ValueError("Missing prospective search prediction")
+                action["hypothesis"] = dict(parent=choose(scores, key=scores.get), expected=expected,
+                                            reason=reason.strip())
         except PLANNER_ERRORS as exc:
             record["recovery"] = {"strategy": "best_observed" if scores else "probe_default",
                                   "cause": type(exc).__name__}
             if scores:
                 break
             name = spec["default"]
-        action = {"action": "probe", "candidate": name}
+        action["candidate"] = name
         observation = observe(work, step, action, record, deadline)
         if observation.get("candidate") != name or not math.isfinite(observation["value"]):
             raise ValueError("Invalid search observation")
         scores[name] = observation["value"]
-        messages.append({"role": "assistant", "content": json.dumps({"candidate": name})})
+        messages.append({"role": "assistant", "content": json.dumps(
+            answer if "hypothesis" in action else {"candidate": name})})
+        if "comparison" in observation:
+            messages.append(user_message(observation["comparison"]))
         if "recovery" in record:
             break
-    choose = max if spec["direction"] == "max" else min
     winner = choose(scores, key=scores.get)
     final = {"action": "finish", "candidate": winner}
     return len(scores) + 1, final, dict(selected=winner, config=spec["candidates"][winner],
